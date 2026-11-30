@@ -270,6 +270,10 @@ window.RREGIONS = [
  { k:"es", fr:"Espagne", en:"Spain" },
  { k:"it", fr:"Italie", en:"Italy" },
  { k:"gr", fr:"Grèce", en:"Greece" },
+ { k:"fr", fr:"France", en:"France" },
+ { k:"uk", fr:"Royaume-Uni & Irlande", en:"UK & Ireland" },
+ { k:"bnl", fr:"Benelux", en:"Benelux" },
+ { k:"nord", fr:"Pays nordiques", en:"Nordics" },
  { k:"ce", fr:"Europe centrale", en:"Central Europe" },
  { k:"ea", fr:"Balkans & au-delà", en:"Balkans & beyond" },
  { k:"far", fr:"Maroc & long-courrier", en:"Morocco & long-haul" }
@@ -573,7 +577,7 @@ window.HUBS = [
  { n:{fr:"Berlin",en:"Berlin"}, c:[52.36,13.50] }, { n:{fr:"Amsterdam",en:"Amsterdam"}, c:[52.31,4.76] }, { n:{fr:"Lisbonne",en:"Lisbon"}, c:[38.77,-9.13] }
 ];
 /* cost factor by retreat region, used by the budget calculator (1 = Portugal) */
-window.RFACTOR = { pt:1, es:1.1, it:1.15, gr:1.05, ce:0.9, ea:0.85, far:1.1 };
+window.RFACTOR = { pt:1, es:1.1, it:1.15, gr:1.05, fr:1.25, uk:1.35, bnl:1.2, nord:1.4, ce:0.9, ea:0.85, far:1.1 };
 
 /* ---------- EVENT TYPES (one page each) ---------- */
 window.EVENTS = [
