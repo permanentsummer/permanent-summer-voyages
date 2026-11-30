@@ -275,7 +275,9 @@ for (const lg of ["fr", "en"]) for (const key of keys) {
 { const r = renderPage("404", "en", "/"); const m = { title: `Page not found | ${BRAND}`, desc: "This page doesn't exist.", image: "hero_sandboard", noindex: true };
   fs.writeFileSync(path.join(OUT, "404.html"), head("home", "en", "/", m).replace(/<link rel="canonical"[^>]*>\n/, "") + body("404", "en", "/", r)); }
 
-/* old addresses (French at the root, English under /en/) redirect to the new ones */
+/* old addresses (French at the root, English under /en/) redirect to the new ones.
+   No noindex on these stubs: an instant meta refresh counts as a permanent redirect for Google,
+   and noindex would stop it from passing the old address on to the new one (duplicate-canonical issue). */
 let redirects = 0;
 for (const lg of ["fr", "en"]) for (const key of keys) {
   if (isBlogKey(key)) continue;
@@ -285,7 +287,7 @@ for (const lg of ["fr", "en"]) for (const key of keys) {
   if (fs.existsSync(file)) continue;
   const to = SITE_URL + now;
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `<!doctype html><html lang="${lg}"><head><meta charset="utf-8"><title>${BRAND}</title><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head><body><a href="${to}">${to}</a></body></html>\n`);
+  fs.writeFileSync(file, `<!doctype html><html lang="${lg}"><head><meta charset="utf-8"><title>${BRAND}</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head><body><a href="${to}">${to}</a></body></html>\n`);
   redirects++;
 }
 /* pages that were removed: send their old address to the closest page that exists now (no 404s in Search Console) */
@@ -316,7 +318,7 @@ for (const [old, now] of Object.entries(LEGACY)) {
   if (fs.existsSync(file) || !fs.existsSync(path.join(OUT, now, "index.html"))) continue;
   const to = SITE_URL + now, lg = /^(en\/|$)/.test(old) || !/^fr\//.test(now) ? "en" : "fr";
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `<!doctype html><html lang="${lg}"><head><meta charset="utf-8"><title>${BRAND}</title><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head><body><a href="${to}">${to}</a></body></html>\n`);
+  fs.writeFileSync(file, `<!doctype html><html lang="${lg}"><head><meta charset="utf-8"><title>${BRAND}</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head><body><a href="${to}">${to}</a></body></html>\n`);
   redirects++;
 }
 console.log("redirects:", redirects);
