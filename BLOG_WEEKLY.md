@@ -36,6 +36,7 @@ Body rules:
 - Find photos with WebFetch on `https://unsplash.com/s/photos/<query>?license=free&orientation=landscape` (ask for image URLs + alt). Download from `images.unsplash.com/photo-<id>?w=2400&q=82&fm=jpg`, then `convert in.jpg -resize 2400x\> -strip -interlace Plane -quality 80 docs/img/blNNa.jpg` (next free NN).
 - Look at a thumbnail before using it. Rules: **no swimsuits/swimwear** (surf wetsuits are fine), **no alcohol** unless it's wine tasting in a wine region, outdoor groups and real activities preferred, nothing that looks AI-generated.
 - **Never reuse a photo**: check `source/blog/used-photos.txt` and append the new IDs.
+- **Every new article gets two fresh Unsplash photos.** Never copy or reuse an image already in `docs/img/` (activity, event, destination or blog photos) as a fallback. If Unsplash can't be reached, do not publish: prepare the article, then notify the owner that photos are missing.
 
 ## 4. Build, check, publish
 ```

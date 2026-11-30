@@ -5,7 +5,7 @@ desc: Where AI really helps when planning a company retreat, from shortlists to 
 cat: guide
 date: 2026-11-30
 cover: bl33a
-coverAlt: A small team planning around a whiteboard covered in sticky notes, laptops open
+coverAlt: Two colleagues planning together with sticky notes on a glass wall
 keyword: AI to plan a company retreat
 related: how-to-plan-a-company-retreat, company-retreat-planning-checklist, diy-offsite-vs-agency
 ---
@@ -38,7 +38,7 @@ Pre-retreat surveys, packing lists, invitation emails, FAQ pages for participant
 ### 5. Making sense of feedback
 After the event, AI can summarise open-ended survey answers and highlight recurring themes. That makes it easier to [follow the planning checklist](#post-company-retreat-planning-checklist) next time and measure what worked.
 
-![A group sitting together under a wooden pergola surrounded by greenery, talking during a retreat](bl33b)
+![A group of hikers with backpacks walking a mountain trail together](bl33b)
 
 ## Where AI falls short
 
