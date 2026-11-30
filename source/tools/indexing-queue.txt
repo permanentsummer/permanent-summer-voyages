@@ -1,3 +1,6 @@
+https://permanentsummervoyages.com/retraites/zakopane/
+https://permanentsummervoyages.com/retraites/serbie/
+https://permanentsummervoyages.com/retraites/prague/
 # One URL path per line, in priority order. The indexing task requests these in Search Console, ~10 per day.
 https://permanentsummervoyages.com/fr/retraites/istanbul/
 https://permanentsummervoyages.com/fr/retraites/zakopane/
