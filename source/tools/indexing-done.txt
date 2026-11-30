@@ -9,3 +9,13 @@
 2026-11-26	https://permanentsummervoyages.com/company-retreats/istanbul/
 2026-11-26	https://permanentsummervoyages.com/company-retreats/lisbon/
 2026-11-26	https://permanentsummervoyages.com/company-retreats/mallorca/
+2026-11-30	https://permanentsummervoyages.com/fr/retraites/istanbul/
+2026-11-30	https://permanentsummervoyages.com/fr/retraites/zakopane/
+2026-11-30	https://permanentsummervoyages.com/fr/retraites/algarve/
+2026-11-30	https://permanentsummervoyages.com/fr/retraites/serbie/
+2026-11-30	https://permanentsummervoyages.com/fr/retraites/prague/
+2026-11-30	https://permanentsummervoyages.com/company-retreats/cascais/
+2026-11-30	https://permanentsummervoyages.com/company-retreats/peniche/
+2026-11-30	https://permanentsummervoyages.com/company-retreats/sesimbra-arrabida/
+2026-11-30	https://permanentsummervoyages.com/company-retreats/madrid/
+2026-11-30	https://permanentsummervoyages.com/company-retreats/costa-brava-catalonia/
