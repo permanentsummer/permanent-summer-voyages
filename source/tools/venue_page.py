@@ -20,10 +20,14 @@ def main(spec):
     # clear old objects for this slug
     old=s3.list_objects_v2(Bucket=bk,Prefix=f'venues/{slug}/').get('Contents',[])
     if old: s3.delete_objects(Bucket=bk,Delete={'Objects':[{'Key':o['Key']} for o in old]})
-    n=0
-    for i,p in enumerate(s['photos'][:30]):
+    n=0; seen=[]
+    for i,p in enumerate(s['photos']):
+        if n>=30: break
         im=Image.open(p)
         if p in s.get('crops',{}): im=im.crop(tuple(s['crops'][p]))
+        g=im.convert('L').resize((17,16)); px=list(g.getdata()); h=[px[r*17+c]<px[r*17+c+1] for r in range(16) for c in range(16)]
+        if any(sum(a!=b for a,b in zip(h,x))<40 for x in seen): print('skip duplicate',p,file=sys.stderr); continue
+        seen.append(h)
         n+=1
         s3.put_object(Bucket=bk,Key=f'venues/{slug}/{n:02d}.webp',Body=webp(im,1600),ContentType='image/webp',CacheControl='public, max-age=31536000, immutable')
         if n==1:
