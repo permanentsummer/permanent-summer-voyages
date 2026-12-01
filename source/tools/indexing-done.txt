@@ -20,3 +20,13 @@
 2026-11-30	https://permanentsummervoyages.com/company-retreats/madrid/
 2026-11-30	https://permanentsummervoyages.com/company-retreats/costa-brava-catalonia/
 2026-11-30	https://permanentsummervoyages.com/retraites/istanbul/
+2026-12-01	https://permanentsummervoyages.com/retraites/zakopane/
+2026-12-01	https://permanentsummervoyages.com/retraites/serbie/
+2026-12-01	https://permanentsummervoyages.com/retraites/prague/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/malaga-costa-del-sol/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/valencia/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/tenerife/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/ibiza/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/gran-canaria/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/menorca/
+2026-12-01	https://permanentsummervoyages.com/company-retreats/lanzarote/
