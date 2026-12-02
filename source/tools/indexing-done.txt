@@ -30,3 +30,4 @@
 2026-12-01	https://permanentsummervoyages.com/company-retreats/gran-canaria/
 2026-12-01	https://permanentsummervoyages.com/company-retreats/menorca/
 2026-12-01	https://permanentsummervoyages.com/company-retreats/lanzarote/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/fuerteventura/
