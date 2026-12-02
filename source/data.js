@@ -881,7 +881,7 @@ window.PSVCALC = (function(){
     lines.forEach((l,j) => { l.shown = [loR[j], hiR[j]]; });
     const totalShown = [loR.reduce((s,v)=>s+v,0), hiR.reduce((s,v)=>s+v,0)];
     const perPerson = [Math.round(totalShown[0]/pax), Math.round(totalShown[1]/pax)];
-    const detailed = i.destKnown && (i.month || i.exactDates) && (!i.flights || (i.origins||[]).some(o=>Number(o.pax)>0));
+    const detailed = priced && i.destKnown && (i.month || i.exactDates) && (!i.flights || ((i.origins||[]).some(o=>Number(o.pax)>0) && !errors.includes("origins_total")));
     return { ok: errors.length === 0, errors, pax, nights, lines, total, totalShown, perPerson, onRequest, assumptions,
              confidence: detailed ? "detailed" : "broad", partial: onRequest.length > 0, priced };
   }

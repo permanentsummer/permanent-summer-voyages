@@ -19,7 +19,7 @@ ok("no flights", () => { const r = C({...base, flights:false}); assert.ok(!r.lin
 ok("multiple departure cities must match group size", () => {
   const good = C({...base, origins:[{city:"London",zone:"europe",pax:15},{city:"Paris",zone:"europe",pax:10},{city:"Berlin",zone:"europe",pax:5}]});
   assert.ok(good.ok); consistent(good);
-  const bad = C({...base, origins:[{city:"London",zone:"europe",pax:10}]}); assert.ok(bad.errors.includes("origins_total")); assert.ok(!bad.lines.some(l=>l.key==="flights")); assert.ok(bad.onRequest.includes("flights_fix")); consistent(bad); });
+  const bad = C({...base, origins:[{city:"London",zone:"europe",pax:10}]}); assert.ok(bad.errors.includes("origins_total")); assert.ok(!bad.lines.some(l=>l.key==="flights")); assert.ok(bad.onRequest.includes("flights_fix")); assert.strictEqual(bad.confidence,"broad"); consistent(bad); });
 ok("origin outside Europe is priced on request", () => { const r = C({...base, origins:[{city:"Other",zone:"other",pax:5},{city:"Paris",zone:"europe",pax:25}]}); assert.ok(r.onRequest.includes("flights_some")); consistent(r); });
 ok("unpriced (long-haul) destination never uses European prices", () => { const r = C({...base, region:"far"}); assert.strictEqual(r.priced, false); assert.strictEqual(r.lines.length, 0); assert.ok(r.onRequest.includes("stay") && r.onRequest.includes("flights")); });
 ok("missing destination region is on request", () => { const r = C({...base, region:undefined, destKnown:false}); assert.strictEqual(r.priced, false); });
