@@ -576,8 +576,6 @@ window.HUBS = [
  { n:{fr:"Paris",en:"Paris"}, c:[49.01,2.55] }, { n:{fr:"Londres",en:"London"}, c:[51.47,-0.45] },
  { n:{fr:"Berlin",en:"Berlin"}, c:[52.36,13.50] }, { n:{fr:"Amsterdam",en:"Amsterdam"}, c:[52.31,4.76] }, { n:{fr:"Lisbonne",en:"Lisbon"}, c:[38.77,-9.13] }
 ];
-/* cost factor by retreat region, used by the budget calculator (1 = Portugal) */
-window.RFACTOR = { pt:1, es:1.1, it:1.15, gr:1.05, fr:1.25, uk:1.35, bnl:1.2, nord:1.4, ce:0.9, ea:0.85, far:1.1 };
 
 /* ---------- EVENT TYPES (one page each) ---------- */
 window.EVENTS = [
@@ -755,6 +753,140 @@ window.HOMEFAQ = [
    The section stays hidden until at least one real video is listed here. Never add placeholder videos.
    { src:"videos/file.mp4", poster:"img/file.jpg", vertical:true|false, t:{fr:"…",en:"…"}, sample:true if it is a concept, not a real event } */
 window.VIDEOS = [];
+
+/* ======================================================================
+   BUDGET CALCULATOR: pricing configuration + calculation engine
+   All amounts in EUR, per person, as [low, high] ranges.
+   Everything marked "ASSUMPTION" is a planning assumption, not a supplier
+   price: replace with your own reference prices when you have them.
+   ====================================================================== */
+window.PRICING = {
+  updated: "2026-12-02",
+  currency: "EUR",
+  /* planning & coordination, included in every figure (not shown as a separate line) */
+  fee: { pct: 0.15 },                                   // owner decision: default 15%, included in the price
+  /* accommodation incl. breakfast, per person per night, sharing a double/twin room (ASSUMPTION) */
+  stay: [[65,100],[110,170],[200,330]],                 // simple · comfort/boutique · premium
+  singleFactor: 1.7,                                    // single occupancy, per person vs sharing (ASSUMPTION)
+  /* meals per person per day, by venue level (lunch and dinner references from the Hotel Explorer) */
+  lunch:  [[20,35],[28,45],[40,70]],
+  dinner: [[28,45],[38,65],[60,110]],
+  specialDinner: [50,110],                              // welcome or private dinner, per person per event (ASSUMPTION)
+  /* meeting space, per person per meeting day */
+  meeting: { none:[0,0], main:[10,25], av:[15,35], breakout:[25,50], fullday:[35,65] },
+  /* activities, per person per trip (bespoke = priced on request) */
+  act: { light:[40,90], daily:[110,200], full:[220,380], bespoke:null },
+  /* airport transfers, return, per person */
+  transfer: { shared:[25,55], private:[45,95] },
+  localTransport: [15,35],                              // per person per day, when requested (ASSUMPTION)
+  large: { from: 61, factor: 0.95 },                    // group-size effect on accommodation
+  /* regional cost factor vs Portugal (1). Regions without a factor are priced on request. */
+  region: { pt:1, es:1.1, it:1.15, gr:1.05, fr:1.25, uk:1.35, bnl:1.2, nord:1.4, ce:0.9, ea:0.85, eu_avg:1.15 },   // eu_avg: "open to ideas in Europe" (ASSUMPTION: mid-range)
+  /* seasonality by month 1-12: neutral (1) until real seasonal data is added */
+  season: { 1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1 },
+  /* return flights per person by route type. Routes not listed are priced on request. */
+  flights: { "europe>europe": [130,280] },
+  /* departure cities offered in the form, with their zone */
+  origins: [
+    ["London","europe"],["Paris","europe"],["Berlin","europe"],["Amsterdam","europe"],["Lisbon","europe"],["Madrid","europe"],
+    ["Barcelona","europe"],["Brussels","europe"],["Munich","europe"],["Frankfurt","europe"],["Zurich","europe"],["Geneva","europe"],
+    ["Milan","europe"],["Rome","europe"],["Vienna","europe"],["Prague","europe"],["Warsaw","europe"],["Copenhagen","europe"],
+    ["Stockholm","europe"],["Oslo","europe"],["Helsinki","europe"],["Dublin","europe"],["Athens","europe"],["Porto","europe"]
+  ]
+};
+
+window.PSVCALC = (function(){
+  const P = () => window.PRICING;
+  const zoneOfRegion = r => (P().region[r] != null ? "europe" : "other");
+  const add = (a, b) => [a[0]+b[0], a[1]+b[1]];
+  const mul = (a, k) => [a[0]*k, a[1]*k];
+  /* round a list of values to `unit` so the rounded parts add up exactly to the rounded total (largest remainder) */
+  function allocate(values, unit){
+    const total = Math.round(values.reduce((s,v)=>s+v,0) / unit);
+    const floors = values.map(v => Math.floor(v / unit)), rem = values.map((v,i) => v/unit - floors[i]);
+    let left = total - floors.reduce((s,v)=>s+v,0);
+    const order = rem.map((r,i)=>[r,i]).sort((a,b)=>b[0]-a[0]);
+    for (let k = 0; k < order.length && left > 0; k++, left--) floors[order[k][1]]++;
+    return floors.map(v => v * unit);
+  }
+  /* input:
+     { pax, nights, level 0-2, region, month 1-12|null, exactDates bool, destKnown bool,
+       rooming: "shared"|"single"|"mixed"|"unknown", board: "bb"|"half"|"full"|"selected", selectedDinners n,
+       specialDinners n, meeting: key, meetingDays n, act: key, transfer: "shared"|"private", localTransport bool,
+       flights: bool, origins: [{city, zone, pax}] (empty = unknown) } */
+  function compute(i){
+    const p = P(), errors = [];
+    const pax = Math.floor(Number(i.pax)), nights = Math.floor(Number(i.nights));
+    if (!(pax >= 1)) errors.push("pax"); if (!(nights >= 1)) errors.push("nights");
+    if (errors.length) return { ok:false, errors };
+    const level = Math.max(0, Math.min(2, Number(i.level) || 0));
+    const rf = p.region[i.region];
+    const priced = rf != null;                        // destination priced from our reference data?
+    const season = i.month ? (p.season[i.month] || 1) : 1;
+    const days = nights + 1, f = priced ? rf * season : 0;
+    const lines = [], onRequest = [], assumptions = [];
+    const line = (key, label, perPerson /* [lo,hi] per person */) => lines.push({ key, label, group: mul(perPerson, pax) });
+
+    if (!priced) onRequest.push("stay","meals","meeting","activities","transfers");
+    else {
+      /* accommodation */
+      const shareFrac = i.rooming === "single" ? 0 : i.rooming === "mixed" ? 0.5 : 1;
+      const occ = shareFrac + (1 - shareFrac) * p.singleFactor;
+      const large = pax >= p.large.from ? p.large.factor : 1;
+      line("stay", "accommodation", mul(p.stay[level], nights * f * occ * large));
+      if (i.rooming === "unknown" || !i.rooming) assumptions.push("rooms_shared");
+      /* meals (breakfast is in the accommodation) */
+      let meals = [0,0];
+      if (i.board === "half") meals = mul(p.dinner[level], nights);
+      else if (i.board === "full") meals = mul(add(p.lunch[level], p.dinner[level]), nights);
+      else if (i.board === "selected") meals = mul(p.dinner[level], Math.max(0, Math.min(nights, Number(i.selectedDinners)||0)));
+      meals = add(meals, mul(p.specialDinner, Math.max(0, Number(i.specialDinners)||0)));
+      if (meals[1] > 0) line("meals", "meals", mul(meals, f));
+      /* meeting space */
+      const m = p.meeting[i.meeting] || p.meeting.none, md = Math.max(0, Math.min(nights, Number(i.meetingDays)||0));
+      if (m[1] > 0 && md > 0) line("meeting", "meeting", mul(m, md * f));
+      /* activities */
+      if (i.act === "bespoke") onRequest.push("activities");
+      else if (p.act[i.act]) line("activities", "activities", mul(p.act[i.act], f));
+      /* transfers & local transport */
+      line("transfers", "transfers", mul(p.transfer[i.transfer] || p.transfer.shared, f));
+      if (i.localTransport) line("local", "local", mul(p.localTransport, days * f));
+    }
+    /* flights */
+    let flightPax = 0;
+    if (i.flights){
+      const destZone = zoneOfRegion(i.region);
+      const groups = (i.origins || []).filter(o => Number(o.pax) > 0);
+      flightPax = groups.reduce((s,o)=>s+Number(o.pax),0);
+      if (groups.length && flightPax !== pax) errors.push("origins_total");
+      if (!priced) onRequest.push("flights");
+      else if (groups.length && flightPax !== pax) onRequest.push("flights_fix");   // never price flights for the wrong number of people
+      else if (!groups.length){
+        const r = p.flights["europe>" + destZone];
+        if (r && priced){ line("flights", "flights", r); assumptions.push("origins_unknown"); }
+        else onRequest.push("flights");
+      } else {
+        let g = [0,0], missing = 0;
+        groups.forEach(o => { const r = p.flights[(o.zone||"other") + ">" + destZone]; if (r) g = add(g, mul(r, Number(o.pax))); else missing += Number(o.pax); });
+        if (g[1] > 0) lines.push({ key:"flights", label:"flights", group:g });
+        if (missing) onRequest.push("flights_some");
+      }
+    }
+    /* planning & coordination included: every line carries the fee, so the lines add up to the total */
+    const k = 1 + p.fee.pct;
+    lines.forEach(l => { l.group = mul(l.group, k); });
+    const total = lines.reduce((s,l)=>add(s,l.group),[0,0]);
+    /* display rounding: lines to €10 that add up exactly to the total */
+    const loR = allocate(lines.map(l=>l.group[0]), 10), hiR = allocate(lines.map(l=>l.group[1]), 10);
+    lines.forEach((l,j) => { l.shown = [loR[j], hiR[j]]; });
+    const totalShown = [loR.reduce((s,v)=>s+v,0), hiR.reduce((s,v)=>s+v,0)];
+    const perPerson = [Math.round(totalShown[0]/pax), Math.round(totalShown[1]/pax)];
+    const detailed = i.destKnown && (i.month || i.exactDates) && (!i.flights || (i.origins||[]).some(o=>Number(o.pax)>0));
+    return { ok: errors.length === 0, errors, pax, nights, lines, total, totalShown, perPerson, onRequest, assumptions,
+             confidence: detailed ? "detailed" : "broad", partial: onRequest.length > 0, priced };
+  }
+  return { compute, allocate };
+})();
 
 /* ---------- Retreat destinations · batch 1 (Portugal, Spain, Italy, Greece, Turkey) ---------- */
 window.RETREATS.push(

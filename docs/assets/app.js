@@ -7,7 +7,7 @@ const STATIC = !!window.SITE;
 const ROOT = STATIC ? (window.SITE.root || "") : "";
 let lang = STATIC ? window.SITE.lang : "en";
 if (!STATIC) { try { const l = localStorage.getItem("ps-lang"); if (l === "en" || l === "fr") lang = l; } catch(e){} }
-const state = { prefill:{}, megaOpen:null, megaRegion:"eu", rRegion:"pt", rfilter:"all", drawer:false, acat:"all", calc:{ pax:25, nights:3, level:1, region:"pt", fly:"eu", act:1 } };
+const state = { prefill:{}, megaOpen:null, megaRegion:"eu", rRegion:"pt", rfilter:"all", drawer:false, acat:"all", calc:{ pax:25, nights:3, level:1, dest:"", region:"", month:"", flights:1, act:"daily", ev:"retreat", dateIn:"", dateOut:"", origins:[{city:"",pax:""}], rooming:"unknown", board:"full", specials:1, selDinners:2, meeting:"av", meetDays:2, transfer:"shared", local:0, open:false } };
 const t = o => (o && typeof o === "object") ? (o[lang] ?? o.fr) : o;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* phones get the 900px version, larger screens the full one */
@@ -287,7 +287,7 @@ function home(){
       <h1 class="display">${t({fr:"Vos retraites d'entreprise, vols compris.",en:"Company retreats, flights included."})}</h1>
       <div class="lower">
         <p class="sub">${t({fr:"En Europe et partout dans le monde : le lieu, le programme et le vol de chaque participant, même depuis des villes différentes. Une seule équipe s'occupe de tout.",en:"In Europe and around the world: the venue, the programme and every participant's flight, even from different cities. One team handles it all."})}</p>
-        <div class="ctas"><a class="btn accent" href="#appel" data-ev="hero_talk">${t(U.book)}</a><a class="btn light" href="#budget" data-ev="hero_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
+        <div class="ctas"><a class="btn accent" href="#appel" data-track="hero_talk">${t(U.book)}</a><a class="btn light" href="#budget" data-track="hero_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
         <p class="reassure">${t({fr:"Conseil personnalisé. Propositions sur mesure. Sans engagement.",en:"Personal advice. Tailored proposals. No commitment."})}</p>
       </div>
       <form class="mini hero-mini" data-form="minibrief" aria-label="${t({fr:"Commencez ici",en:"Start here"})}">
@@ -380,7 +380,7 @@ function home(){
   <section class="section surface"><div class="wrap finalcta">
     <h2 class="h2">${t({fr:"Votre prochaine retraite commence par une conversation.",en:"Your next company retreat starts with one conversation."})}</h2>
     <p class="lede">${t({fr:"Parlez-nous de votre équipe, de vos idées de destination et de vos objectifs. Nous construisons l'expérience qui vous ressemble, avec une seule équipe pour tout gérer, des vols aux derniers détails.",en:"Tell us about your team, your destination ideas and what you want to achieve. We'll help you build the right experience, with one team handling everything from flights to the final details."})}</p>
-    <div class="ctas"><a class="btn accent" href="#appel" data-ev="final_talk">${t(U.book)}</a><a class="btn ghost" href="#budget" data-ev="final_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
+    <div class="ctas"><a class="btn accent" href="#appel" data-track="final_talk">${t(U.book)}</a><a class="btn ghost" href="#budget" data-track="final_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
   </div></section>`;
 }
 
@@ -1223,57 +1223,136 @@ function eventPage(k){
   </div></section>`;
 }
 
-/* ---------- budget calculator (indicative ranges, per person) ---------- */
-const CALC = {
-  stay:[[90,140],[150,230],[260,420]],      // room + meals, per night
-  room:[10,25],                               // meeting space & equipment, per night
-  act:[[40,90],[110,200],[220,380]],          // activities, per trip
-  transfer:[25,55],
-  fly:{ none:[0,0], eu:[130,280], mix:[250,490] }
+/* ---------- budget calculator (engine and pricing in data.js: PRICING, PSVCALC) ---------- */
+const CL = {
+  stay:{fr:"Hébergement (petit-déjeuner inclus)",en:"Accommodation (breakfast included)"}, meals:{fr:"Repas et dîners",en:"Meals and dinners"},
+  meeting:{fr:"Salles et matériel",en:"Meeting rooms and equipment"}, activities:{fr:"Activités",en:"Activities"},
+  transfers:{fr:"Transferts aéroport",en:"Airport transfers"}, local:{fr:"Transport sur place",en:"Local transport"}, flights:{fr:"Vols aller-retour",en:"Return flights"}
 };
-function calcNumbers(){
-  const c = state.calc, f = (window.RFACTOR||{})[c.region] || 1, disc = c.pax > 60 ? .95 : 1;
-  const lines = [
-    [{fr:"Hébergement & repas",en:"Accommodation & meals"}, CALC.stay[c.level].map(x => x*c.nights*f*disc)],
-    [{fr:"Salles & matériel",en:"Meeting space & equipment"}, CALC.room.map(x => x*c.nights*f)],
-    [{fr:"Activités",en:"Activities"}, CALC.act[c.act].map(x => x*f)],
-    [{fr:"Transferts sur place",en:"Local transfers"}, CALC.transfer],
-    [{fr:"Vols aller-retour",en:"Return flights"}, CALC.fly[c.fly]]
-  ];
-  const lo = lines.reduce((s,l)=>s+l[1][0],0), hi = lines.reduce((s,l)=>s+l[1][1],0);
-  return { lines, lo, hi };
+const eur = n => (lang==='fr' ? Math.round(n).toLocaleString('fr-FR') + " €" : "€" + Math.round(n).toLocaleString('en-GB'));
+function calcInput(){
+  const c = state.calc, r = c.dest && c.dest[0] !== "@" ? byR(c.dest) : null;
+  const region = r ? r.r : (c.dest === "@world" ? null : "eu_avg");
+  const month = c.dateIn ? (new Date(c.dateIn).getMonth()+1) : (Number(c.month) || null);
+  let nights = c.nights;
+  if (c.dateIn && c.dateOut){ const d = Math.round((new Date(c.dateOut) - new Date(c.dateIn)) / 864e5); if (d > 0) nights = d; }
+  const zone = city => { const o = PRICING.origins.find(x => x[0] === city); return o ? o[1] : "other"; };
+  return { pax:c.pax, nights, level:c.level, region, month, exactDates: !!(c.dateIn && c.dateOut), destKnown: !!r,
+    rooming:c.rooming, board:c.board, selectedDinners:c.selDinners, specialDinners:c.specials, meeting:c.meeting, meetingDays:c.meetDays,
+    act:c.act, transfer:c.transfer, localTransport:c.local, flights:c.flights,
+    origins: c.flights ? c.origins.filter(o => o.city && Number(o.pax) > 0).map(o => ({ city:o.city, zone:zone(o.city), pax:Number(o.pax) })) : [] };
 }
-const eur = n => (lang==='fr' ? (Math.round(n/10)*10).toLocaleString('fr-FR') + " €" : "€" + (Math.round(n/10)*10).toLocaleString('en-GB'));
 function calcOut(){
-  const c = state.calc, r = calcNumbers();
-  return `<span class="eyebrow">${t({fr:"Budget estimé par personne",en:"Estimated budget per person"})}</span>
-    <div class="big">${eur(r.lo)} – ${eur(r.hi)}</div>
-    <div class="note">${t({fr:"Pour le groupe",en:"For the group"})} : <b style="font-weight:400;color:var(--ink)">${eur(r.lo*c.pax)} – ${eur(r.hi*c.pax)}</b> · ${c.pax} ${t({fr:"personnes",en:"people"})}, ${c.nights} ${t({fr:"nuits",en:"nights"})}</div>
-    <div class="lines">${r.lines.filter(l=>l[1][1]>0).map(([l,v])=>`<div><span>${t(l)}</span><span>${eur(v[0])} – ${eur(v[1])}</span></div>`).join("")}</div>
-    <p class="note">${t({fr:"Fourchette indicative, hors honoraires d'organisation (précisés dans votre proposition). Les prix réels dépendent des dates et des disponibilités.",en:"Indicative range, excluding our planning fee (stated in your proposal). Actual prices depend on dates and availability."})}</p>
-    <a class="btn accent" href="#brief" data-pax="${c.pax}" data-nights="${Math.min(c.nights,6) >= 6 ? "6+" : c.nights}">${t({fr:"Préparer cette retraite",en:"Plan this retreat"})}</a>`;
+  const L = lang === 'fr', i = calcInput(), r = PSVCALC.compute(i), c = state.calc;
+  if (r.errors.includes("pax") || r.errors.includes("nights")) return `<p class="note">${t({fr:"Indiquez au moins 1 participant et 1 nuit.",en:"Enter at least 1 person and 1 night."})}</p>`;
+  const req = r.onRequest, reqTxt = [];
+  if (!r.priced) reqTxt.push(t({fr:"cette destination (hébergement, repas, salles, activités, transferts)",en:"this destination (accommodation, meals, meeting rooms, activities, transfers)"}));
+  if (req.includes("activities") && r.priced) reqTxt.push(t({fr:"le programme d'activités sur mesure",en:"the bespoke activity programme"}));
+  if (req.includes("flights")) reqTxt.push(t({fr:"les vols",en:"the flights"}));
+  if (req.includes("flights_fix")) reqTxt.push(t({fr:"les vols (vérifiez le nombre de voyageurs)",en:"the flights (check the number of travellers)"}));
+  if (req.includes("flights_some")) reqTxt.push(t({fr:"les vols depuis les villes hors Europe",en:"flights from cities outside Europe"}));
+  const flightErr = r.errors.includes("origins_total");
+  const conf = { broad:{fr:"Estimation large : informations limitées",en:"Broad estimate: limited information"}, detailed:{fr:"Estimation détaillée : destination, dates et villes de départ renseignées",en:"More detailed estimate: destination, dates and departure cities supplied"} }[r.confidence];
+  const head = r.lines.length ? `<span class="eyebrow">${t({fr:"Budget total estimé pour le groupe",en:"Total estimated group budget"})}</span>
+    <div class="big">${eur(r.totalShown[0])} – ${eur(r.totalShown[1])}</div>
+    <div class="pp"><span>${t({fr:"Par personne",en:"Per person"})}</span><b>${eur(r.perPerson[0])} – ${eur(r.perPerson[1])}</b></div>
+    <div class="note">${r.pax} ${t({fr:"personnes",en:"people"})}, ${r.nights} ${t({fr:"nuits",en:"nights"})} · ${t({fr:"organisation et coordination comprises",en:"planning and coordination included"})}</div>
+    <div class="lines">${r.lines.map(l=>`<div><span>${t(CL[l.key])}</span><span>${eur(l.shown[0])} – ${eur(l.shown[1])}</span></div>`).join("")}</div>`
+    : `<span class="eyebrow">${t({fr:"Estimation sur mesure",en:"Tailored estimate"})}</span><div class="big" style="font-size:clamp(26px,3vw,36px)">${t({fr:"Sur demande",en:"On request"})}</div>`;
+  return `${head}
+    ${flightErr ? `<p class="warn">${t({fr:"Le total des voyageurs par ville de départ doit être égal au nombre de participants",en:"The travellers per departure city must add up to the number of people"})} (${c.origins.reduce((s,o)=>s+(Number(o.pax)||0),0)} / ${r.pax}).</p>` : ""}
+    ${reqTxt.length ? `<p class="note"><b style="font-weight:500;color:var(--ink)">${t({fr:"Sur demande, non inclus dans le total",en:"On request, not included in the total"})} :</b> ${reqTxt.join(", ")}. ${t({fr:"Nous les chiffrons dans votre proposition.",en:"We price them in your proposal."})}</p>` : ""}
+    <p class="conf">${t(conf)}</p>
+    <details class="assume"><summary>${t({fr:"Hypothèses de calcul",en:"How we calculated this"})}</summary><ul>
+      <li>${t({fr:"Prix de référence moyens par personne, ajustés selon la région et le niveau du lieu. Mis à jour le",en:"Average reference prices per person, adjusted for the region and venue level. Updated"})} ${esc(PRICING.updated)}.</li>
+      <li>${t({fr:"Chambres",en:"Rooms"})} : ${t({shared:{fr:"partagées (double ou twin)",en:"shared (double or twin)"},single:{fr:"individuelles",en:"single occupancy"},mixed:{fr:"moitié individuelles, moitié partagées",en:"half single, half shared"},unknown:{fr:"partagées par défaut (à préciser)",en:"shared by default (to be confirmed)"}}[c.rooming])}.</li>
+      ${c.flights ? `<li>${r.assumptions.includes("origins_unknown") ? t({fr:"Villes de départ inconnues : fourchette de vols intra-Europe aller-retour, bagage cabine.",en:"Departure cities unknown: return flights within Europe, cabin baggage."}) : t({fr:"Vols aller-retour depuis chaque ville indiquée, classe économique, bagage cabine. Les tarifs réels dépendent des dates et des disponibilités.",en:"Return flights from each city entered, economy, cabin baggage. Actual fares depend on dates and availability."})}</li>` : ""}
+      <li>${t({fr:"Nos honoraires d'organisation sont compris dans chaque montant.",en:"Our planning fee is included in every figure."})}</li>
+      <li>${t({fr:"Taxes de séjour et pourboires non inclus.",en:"Tourist taxes and gratuities not included."})}</li>
+    </ul></details>
+    <p class="note">${t({fr:"Ceci est une estimation indicative, pas un devis confirmé. Les prix finaux dépendent des disponibilités des prestataires, des dates, des tarifs aériens et du programme final.",en:"This is an indicative planning estimate, not a confirmed quotation. Final prices depend on supplier availability, travel dates, flight fares and the final programme."})}</p>
+    <button type="button" class="btn accent" data-scroll="calc-lead" data-track="calc_proposal">${t({fr:"Transformer cette estimation en proposition",en:"Turn this estimate into your proposal"})}</button>`;
+}
+function calcSummary(){
+  const c = state.calc, i = calcInput(), r = PSVCALC.compute(i), L = lang === 'fr', d = c.dest && c.dest[0] !== "@" ? byR(c.dest) : null;
+  const dest = d ? t(d.n) : (c.dest === "@world" ? (L?"Ouvert aux idées, hors Europe":"Open to ideas, outside Europe") : (L?"Ouvert aux idées, en Europe":"Open to ideas, in Europe"));
+  return [
+    `${L?"Type":"Type"} : ${t((CEVENTS.find(e=>e[0]===c.ev)||CEVENTS[0])[1])}`,
+    `${L?"Participants":"People"} : ${i.pax} · ${L?"Nuits":"Nights"} : ${i.nights}`,
+    `${L?"Destination":"Destination"} : ${dest}`,
+    `${L?"Dates":"Dates"} : ${c.dateIn && c.dateOut ? c.dateIn+" → "+c.dateOut : (i.month ? MONTHS[lang][i.month-1] : (L?"Flexibles":"Flexible"))}`,
+    `${L?"Niveau":"Level"} : ${["Simple","Comfort","Premium"][i.level]} · ${L?"Chambres":"Rooms"} : ${c.rooming} · ${L?"Repas":"Meals"} : ${c.board}`,
+    `${L?"Salles":"Meeting"} : ${c.meeting} × ${c.meetDays} · ${L?"Activités":"Activities"} : ${c.act} · ${L?"Transferts":"Transfers"} : ${c.transfer}`,
+    `${L?"Vols":"Flights"} : ${c.flights ? (i.origins.length ? i.origins.map(o=>o.city+" ("+o.pax+")").join(", ") : (L?"villes inconnues":"cities unknown")) : (L?"non":"no")}`,
+    r.lines.length ? `${L?"Estimation":"Estimate"} : ${eur(r.totalShown[0])} – ${eur(r.totalShown[1])} (${eur(r.perPerson[0])} – ${eur(r.perPerson[1])} ${L?"par personne":"per person"})` : `${L?"Estimation":"Estimate"} : ${L?"sur demande":"on request"}`
+  ].join("\n");
+}
+const CEVENTS = [["retreat",{fr:"Retraite d'entreprise",en:"Company retreat"}],["offsite",{fr:"Séminaire",en:"Company offsite"}],["teambuilding",{fr:"Team building",en:"Team-building retreat"}],["leadership",{fr:"Séminaire de direction",en:"Leadership retreat"}],["kickoff",{fr:"Kick-off commercial",en:"Sales kickoff"}],["incentive",{fr:"Voyage incentive",en:"Incentive trip"}],["clients",{fr:"Événement clients et partenaires",en:"Client and partner event"}],["other",{fr:"Autre",en:"Other"}]];
+const MONTHS = { fr:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"], en:["January","February","March","April","May","June","July","August","September","October","November","December"] };
+function originRows(){
+  const c = state.calc;
+  return c.origins.map((o,k)=>`<div class="orow"><select data-orig="${k}" data-f="city" aria-label="${t({fr:"Ville de départ",en:"Departure city"})}"><option value="">${t({fr:"Ville de départ",en:"Departure city"})}</option>${PRICING.origins.map(([n])=>`<option ${o.city===n?"selected":""}>${n}</option>`).join("")}<option value="Other" ${o.city==="Other"?"selected":""}>${t({fr:"Autre (hors liste)",en:"Other (not listed)"})}</option></select><input type="number" min="1" max="2000" value="${esc(o.pax||"")}" data-orig="${k}" data-f="pax" aria-label="${t({fr:"Voyageurs",en:"Travellers"})}" placeholder="${t({fr:"Pers.",en:"People"})}"><button type="button" class="x" data-orig-del="${k}" aria-label="${t({fr:"Retirer",en:"Remove"})}">×</button></div>`).join("");
 }
 function budgetPage(){
-  const c = state.calc;
+  const c = state.calc, L = lang === 'fr';
   const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-calc="${key}" data-v="${v}" aria-pressed="${String(c[key])===String(v)}">${t(l)}</button>`).join("")}</div>`;
+  const sel = (key, opts, label) => `<select data-calc="${key}" aria-label="${esc(t(label))}">${opts.map(([v,l])=>`<option value="${v}" ${String(c[key])===String(v)?"selected":""}>${t(l)}</option>`).join("")}</select>`;
+  const regionOpts = `<option value="" ${!c.dest?"selected":""}>${t({fr:"Ouvert aux idées, en Europe",en:"Open to ideas, in Europe"})}</option><option value="@world" ${c.dest==="@world"?"selected":""}>${t({fr:"Ouvert aux idées, hors Europe",en:"Open to ideas, outside Europe"})}</option>` + RREGIONS.map(g=>`<optgroup label="${esc(t(g))}">${RETREATS.filter(r=>r.r===g.k).map(r=>`<option value="${r.s}" ${r.s===c.dest?"selected":""}>${esc(t(r.n))}</option>`).join("")}</optgroup>`).join("");
   return `
   <section class="section"><div class="wrap">
     <span class="eyebrow">${t(U.calc)}</span>
-    <h1 class="display" style="font-size:clamp(38px,5vw,64px);margin:12px 0 14px">${t({fr:"Combien coûte un séminaire, vols compris ?",en:"How much does an offsite cost, flights included?"})}</h1>
-    <p class="lede" style="margin-bottom:40px">${t({fr:"Une première fourchette en 30 secondes, basée sur nos prix habituels en Europe. Le seul calculateur qui inclut les vols de chaque participant.",en:"A first range in 30 seconds, based on our usual prices in Europe. The only calculator that includes every participant's flights."})}</p>
+    <h1 class="display" style="font-size:clamp(38px,5vw,64px);margin:12px 0 14px">${t({fr:"Combien coûte une retraite d'entreprise, vols compris ?",en:"How much does a company retreat cost, flights included?"})}</h1>
+    <p class="lede" style="margin-bottom:40px">${t({fr:"Une première estimation en 30 secondes, puis plus de détails si vous le souhaitez : villes de départ, chambres, repas, salles. Nos prix de référence couvrent l'Europe ; les autres destinations sont chiffrées sur demande.",en:"A first estimate in 30 seconds, then more detail if you want it: departure cities, rooms, meals, meeting rooms. Our reference prices cover Europe; other destinations are priced on request."})}</p>
     <div class="calc">
-      <div class="form" style="grid-template-columns:1fr">
-        <div class="field"><span>${t({fr:"Participants",en:"People"})} · <b class="rv" id="cv-pax">${c.pax}</b></span><input type="range" min="10" max="300" step="5" value="${c.pax}" data-calc="pax" aria-label="${t({fr:'Participants',en:'People'})}"></div>
-        <div class="field"><span>${t({fr:"Nuits",en:"Nights"})}</span>${seg("nights",[[2,{fr:"2",en:"2"}],[3,{fr:"3",en:"3"}],[4,{fr:"4",en:"4"}],[5,{fr:"5",en:"5"}],[6,{fr:"6",en:"6"}]])}</div>
-        <div class="field"><span>${t({fr:"Niveau du lieu",en:"Venue level"})}</span>${seg("level",[[0,{fr:"Simple & convivial",en:"Simple & friendly"}],[1,{fr:"Confort (4★, boutique)",en:"Comfort (4★, boutique)"}],[2,{fr:"Premium (5★, privatisé)",en:"Premium (5★, exclusive)"}]])}</div>
-        <div class="field"><span>${t({fr:"Région",en:"Region"})}</span>${seg("region",RREGIONS.map(g=>[g.k,g]))}</div>
-        <div class="field"><span>${t({fr:"D'où partent les participants ?",en:"Where are people flying from?"})}</span>${seg("fly",[["eu",{fr:"D'Europe",en:"Within Europe"}],["mix",{fr:"Europe + quelques long-courriers",en:"Europe + some long-haul"}],["none",{fr:"Pas de vols",en:"No flights"}]])}</div>
-        <div class="field"><span>${t({fr:"Activités",en:"Activities"})}</span>${seg("act",[[0,{fr:"Légères",en:"Light"}],[1,{fr:"Une par jour",en:"One a day"}],[2,{fr:"Programme complet",en:"Full programme"}]])}</div>
+      <div class="form" style="grid-template-columns:1fr" data-track="calc_start">
+        <div class="field"><span>${t({fr:"Participants",en:"People"})} · <b class="rv" id="cv-pax">${c.pax}</b></span><input type="range" min="10" max="300" step="1" value="${c.pax}" data-calc="pax" aria-label="${t({fr:'Participants',en:'People'})}"></div>
+        <label class="field"><span>${t({fr:"Destination",en:"Destination"})}</span><select data-calc="dest">${regionOpts}</select></label>
+        <div class="two">
+          <label class="field"><span>${t({fr:"Mois",en:"Month"})}</span>${sel("month",[["",{fr:"Flexible",en:"Flexible"}],...MONTHS.en.map((m,k)=>[k+1,{fr:MONTHS.fr[k],en:m}])],{fr:"Mois",en:"Month"})}</label>
+          <div class="field"><span>${t({fr:"Nuits",en:"Nights"})}</span>${seg("nights",[[1,{fr:"1",en:"1"}],[2,{fr:"2",en:"2"}],[3,{fr:"3",en:"3"}],[4,{fr:"4",en:"4"}],[5,{fr:"5",en:"5"}],[6,{fr:"6",en:"6"}]])}</div>
+        </div>
+        <div class="field"><span>${t({fr:"Niveau d'hébergement",en:"Accommodation level"})}</span>${seg("level",[[0,{fr:"Simple & convivial",en:"Simple & friendly"}],[1,{fr:"Confort / boutique",en:"Comfort / boutique"}],[2,{fr:"Premium / luxe",en:"Premium / luxury"}]])}</div>
+        <div class="field"><span>${t({fr:"Vols compris ?",en:"Flights needed?"})}</span>${seg("flights",[[1,{fr:"Oui",en:"Yes"}],[0,{fr:"Non",en:"No"}]])}</div>
+        <div class="field"><span>${t({fr:"Activités",en:"Activities"})}</span>${seg("act",[["light",{fr:"Légères",en:"Light"}],["daily",{fr:"Une par jour",en:"One a day"}],["full",{fr:"Programme complet",en:"Full programme"}],["bespoke",{fr:"Sur mesure",en:"Bespoke"}]])}</div>
+        <details class="more" ${c.open?"open":""} data-calc-more><summary>${t({fr:"Affiner l'estimation",en:"Refine the estimate"})} <small>${t({fr:"villes de départ, chambres, repas, salles, transferts",en:"departure cities, rooms, meals, meeting rooms, transfers"})}</small></summary>
+          <label class="field"><span>${t({fr:"Type d'événement",en:"Type of event"})}</span>${sel("ev",CEVENTS,{fr:"Type d'événement",en:"Type of event"})}</label>
+          <div class="two">
+            <label class="field"><span>${t({fr:"Arrivée",en:"Arrival"})}</span><input type="date" data-calc="dateIn" value="${esc(c.dateIn)}"></label>
+            <label class="field"><span>${t({fr:"Départ",en:"Departure"})}</span><input type="date" data-calc="dateOut" value="${esc(c.dateOut)}"></label>
+          </div>
+          ${c.flights ? `<div class="field"><span>${t({fr:"Villes de départ et nombre de voyageurs",en:"Departure cities and travellers"})}</span><div id="origins">${originRows()}</div><button type="button" class="btn ghost sm" data-orig-add style="align-self:flex-start">+ ${t({fr:"Ajouter une ville",en:"Add a city"})}</button><small class="note">${t({fr:"Laissez vide si vous ne savez pas encore.",en:"Leave empty if you don't know yet."})}</small></div>` : ""}
+          <label class="field"><span>${t({fr:"Chambres",en:"Rooms"})}</span>${sel("rooming",[["unknown",{fr:"Je ne sais pas encore",en:"Not sure yet"}],["shared",{fr:"Partagées (double ou twin)",en:"Shared (double or twin)"}],["single",{fr:"Individuelles",en:"Single occupancy"}],["mixed",{fr:"Mixte",en:"Mixed"}]],{fr:"Chambres",en:"Rooms"})}</label>
+          <div class="two">
+            <label class="field"><span>${t({fr:"Repas",en:"Meals"})}</span>${sel("board",[["bb",{fr:"Petit-déjeuner seulement",en:"Breakfast only"}],["half",{fr:"Demi-pension",en:"Half board"}],["full",{fr:"Pension complète",en:"Full board"}],["selected",{fr:"Quelques dîners de groupe",en:"Selected group dinners"}]],{fr:"Repas",en:"Meals"})}</label>
+            <label class="field"><span>${t({fr:"Dîners spéciaux (bienvenue, privé)",en:"Special dinners (welcome, private)"})}</span>${sel("specials",[[0,{fr:"Aucun",en:"None"}],[1,{fr:"1",en:"1"}],[2,{fr:"2",en:"2"}],[3,{fr:"3",en:"3"}]],{fr:"Dîners spéciaux",en:"Special dinners"})}</label>
+          </div>
+          ${c.board==="selected" ? `<label class="field"><span>${t({fr:"Nombre de dîners de groupe",en:"Number of group dinners"})}</span>${sel("selDinners",[[1,{fr:"1",en:"1"}],[2,{fr:"2",en:"2"}],[3,{fr:"3",en:"3"}],[4,{fr:"4",en:"4"}]],{fr:"Dîners",en:"Dinners"})}</label>` : ""}
+          <div class="two">
+            <label class="field"><span>${t({fr:"Salles de réunion",en:"Meeting rooms"})}</span>${sel("meeting",[["none",{fr:"Pas de salle",en:"No meeting room"}],["main",{fr:"Une salle principale",en:"One main room"}],["av",{fr:"Salle avec matériel audiovisuel",en:"Main room with AV"}],["breakout",{fr:"Plénière + salles de sous-commission",en:"Plenary + breakout rooms"}],["fullday",{fr:"Ateliers à la journée",en:"Full-day workshop facilities"}]],{fr:"Salles",en:"Meeting rooms"})}</label>
+            <label class="field"><span>${t({fr:"Jours de réunion",en:"Meeting days"})}</span>${sel("meetDays",[[1,{fr:"1",en:"1"}],[2,{fr:"2",en:"2"}],[3,{fr:"3",en:"3"}],[4,{fr:"4",en:"4"}],[5,{fr:"5",en:"5"}]],{fr:"Jours de réunion",en:"Meeting days"})}</label>
+          </div>
+          <div class="two">
+            <label class="field"><span>${t({fr:"Transferts aéroport",en:"Airport transfers"})}</span>${sel("transfer",[["shared",{fr:"Partagés",en:"Shared"}],["private",{fr:"Privés",en:"Private"}]],{fr:"Transferts",en:"Transfers"})}</label>
+            <label class="field"><span>${t({fr:"Transport sur place",en:"Local transport"})}</span>${sel("local",[[0,{fr:"Non",en:"No"}],[1,{fr:"Oui, chaque jour",en:"Yes, every day"}]],{fr:"Transport sur place",en:"Local transport"})}</label>
+          </div>
+        </details>
       </div>
       <div class="out" id="calcout" aria-live="polite">${calcOut()}</div>
     </div>
   </div></section>
-  <section class="section surface"><div class="wrap">${promiseBox()}</div></section>`;
+  <section class="section surface" id="calc-lead"><div class="wrap split">
+    <div class="text"><span class="eyebrow">${t({fr:"Étape suivante",en:"Next step"})}</span><h2 class="h2">${t({fr:"Transformez cette estimation en proposition",en:"Turn this estimate into your retreat proposal"})}</h2>
+      <p class="lede">${t({fr:"Nous recevons votre estimation avec vos choix, puis nous en parlons avec vous avant de vous envoyer des propositions sur mesure. Sans engagement.",en:"We receive your estimate with your choices, then talk it through with you before sending tailored proposals. No commitment."})}</p></div>
+    <form class="form stepper-free" data-form="calclead">
+      <label class="field"><span>${t({fr:"Nom",en:"Name"})}</span><input id="cl-name" required autocomplete="name"></label>
+      <label class="field"><span>${t({fr:"Entreprise",en:"Company"})}</span><input id="cl-co" required autocomplete="organization"></label>
+      <label class="field"><span>${t({fr:"Email professionnel",en:"Work email"})}</span><input id="cl-mail" type="email" required autocomplete="email"></label>
+      <label class="field"><span>${t({fr:"Téléphone (facultatif)",en:"Phone (optional)"})}</span><input id="cl-tel" type="tel" autocomplete="tel"></label>
+      <label class="field full"><span>${t({fr:"Commentaires (facultatif)",en:"Comments (optional)"})}</span><textarea id="cl-msg" rows="3"></textarea></label>
+      <label class="consent full"><input type="checkbox" required id="cl-ok"> <span>${t({fr:"J'accepte que Permanent Summer Voyages utilise ces informations pour me recontacter au sujet de ce projet.",en:"I agree that Permanent Summer Voyages may use this information to contact me about this project."})}</span></label>
+      <button class="btn accent full" type="submit">${t({fr:"Recevoir ma proposition",en:"Get my proposal"})}</button>
+    </form>
+  </div></section>`;
 }
 
 /* ---------- team-building library ---------- */
@@ -1474,7 +1553,7 @@ function callNext(data){
 }
 function sendForm(f, data, msg, okText){
   const L = lang==='fr';
-  const withCall = ["brief","quote"].includes(f.dataset.form);
+  const withCall = ["brief","quote","calclead"].includes(f.dataset.form);
   const fallback = (note) => { f.outerHTML = (withCall ? callNext(data) : "") + `<div class="done">
       <b style="font-weight:400;font-size:22px">${L?"Votre demande est prête":"Your request is ready"}</b>
       <p class="note">${note || (L?"Envoyez-la sur WhatsApp en un clic, ou copiez le texte et envoyez-le à ":"Send it on WhatsApp in one click, or copy the text and email it to ")+esc(C.email)+"."}</p>
@@ -1566,6 +1645,15 @@ document.addEventListener("submit", e => {
     sendForm(f, data, msg, L ? "Merci ! Nous revenons vers vous sous quelques jours." : "Thank you! We'll be in touch within a few days.");
     return;
   }
+  if (f.dataset.form === "calclead"){
+    const v = id => (f.querySelector("#"+id)||{}).value || ""; const L = lang==='fr';
+    const summary = calcSummary();
+    const data = { form:"calculator", lang, name:v("cl-name"), company:v("cl-co"), email:v("cl-mail"), phone:v("cl-tel"), notes:v("cl-msg"), people:state.calc.pax, estimate:summary };
+    const msg = [L?"Bonjour, voici mon estimation de retraite :":"Hello, here is my retreat estimate:", summary, data.notes, `— ${data.name} · ${data.company} · ${data.email}${data.phone?" · "+data.phone:""}`].filter(Boolean).join("\n");
+    track("calc_lead_submit");
+    sendForm(f, data, msg, L ? "Merci ! Nous revenons vers vous très vite." : "Thank you! We'll get back to you shortly.");
+    return;
+  }
   if (f.dataset.form === "news"){
     const em = (f.querySelector("input")||{}).value || "";
     const link = wa((lang==='fr'?"Bonjour, je souhaite recevoir vos offres de voyage. Mon email : ":"Hello, I'd like to receive your travel offers. My email: ") + em);
@@ -1596,11 +1684,25 @@ document.addEventListener("submit", e => {
   }
 });
 function setCalc(k, v){
-  state.calc[k] = (k === "region" || k === "fly") ? v : Number(v);
+  const NUM = ["pax","nights","level","flights","specials","selDinners","meetDays","local"];
+  state.calc[k] = NUM.includes(k) ? Number(v) : v;
+  if (k === "board" || k === "flights") { const m = document.querySelector("details.more"); if (m) state.calc.open = m.open; render(true); return; }
   const o = document.getElementById("calcout"); if (o) o.innerHTML = linkify(calcOut());
   const pv = document.getElementById("cv-pax"); if (pv) pv.textContent = state.calc.pax;
+  track("calc_change", { field:k });
 }
-document.addEventListener("input", e => { const el = e.target; if (el.dataset && el.dataset.calc) setCalc(el.dataset.calc, el.value); });
+function track(name, params){ try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event:name }, params||{})); } catch(e){} }
+document.addEventListener("input", e => { const el = e.target; if (el.dataset && el.dataset.orig != null){ const o = state.calc.origins[+el.dataset.orig]; if (o){ o[el.dataset.f] = el.value; const out = document.getElementById("calcout"); if (out) out.innerHTML = linkify(calcOut()); } } });
+document.addEventListener("change", e => { const el = e.target; if (el.tagName === "SELECT" && el.dataset && el.dataset.calc) setCalc(el.dataset.calc, el.value); });
+document.addEventListener("click", e => {
+  const sc = e.target.closest("[data-scroll]"); if (sc){ const t2 = document.getElementById(sc.dataset.scroll); if (t2) t2.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  const ev = e.target.closest("[data-track]"); if (ev && ev.tagName !== "DIV") track(ev.dataset.track);
+  const wl = e.target.closest("a[href*='wa.me'],a[href^='mailto:']"); if (wl) track(wl.href.startsWith("mailto:") ? "email_click" : "whatsapp_click");
+  const add = e.target.closest("[data-orig-add]"), del = e.target.closest("[data-orig-del]");
+  if (add){ const m = document.querySelector("details.more"); if (m) state.calc.open = m.open; state.calc.origins.push({city:"",pax:""}); track("calc_origin_add"); render(true); }
+  if (del){ const m = document.querySelector("details.more"); if (m) state.calc.open = m.open; state.calc.origins.splice(+del.dataset.origDel, 1); if (!state.calc.origins.length) state.calc.origins.push({city:"",pax:""}); render(true); }
+});
+document.addEventListener("input", e => { const el = e.target; if (el.dataset && el.dataset.calc && el.tagName !== "SELECT") setCalc(el.dataset.calc, el.value); });
 if (!STATIC) window.addEventListener("hashchange", () => { state.megaOpen = null; state.drawer = false; render(); });
 window.addEventListener("scroll", onScroll, { passive:true });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && (state.megaOpen || state.drawer || state.video != null)) { state.megaOpen=null; state.drawer=false; state.video=null; render(true); } });
