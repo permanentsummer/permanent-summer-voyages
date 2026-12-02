@@ -82,25 +82,25 @@ const keys = ["home", "voyages", "comment", "partenaires", "retraites", ...RETRE
 function meta(key, lg) {
   const fr = lg === "fr", L = (a, b) => fr ? a : b;
   let title, desc, image = "hero_sandboard", crumbs = null, noindex = false;
-  if (key === "home") { title = L(`Retraites d'entreprise dans le monde, vols compris | ${BRAND}`, `Company Retreats Worldwide, Flights Included | ${BRAND}`);
-    desc = L(`Retraites d'entreprise partout dans le monde : lieux, activités, hébergement et vol de chaque participant, même depuis des villes de départ différentes.`,
+  if (key === "home") { title = L(`Séminaires d'entreprise dans le monde, vols compris | ${BRAND}`, `Company Retreats Worldwide, Flights Included | ${BRAND}`);
+    desc = L(`Séminaires et événements d'entreprise partout dans le monde : lieux, activités, hébergement et vol de chaque participant, même depuis des villes de départ différentes.`,
              `Plan company retreats anywhere in the world. We organise venues, activities, accommodation and every participant's flights, even from different departure cities.`); }
   else if (key === "voyages") { title = L("Voyages sur mesure, vols compris", "Tailor-made travel, flights included");
     desc = L("En couple, en famille ou entre amis : voyages sur mesure avec vols, hôtels et assistance 7j/7. Un seul interlocuteur, du devis au retour.",
              "As a couple, a family or with friends: tailor-made trips with flights, hotels and 7-day support. One contact, from quote to coming home."); image = "travel_couple"; }
-  else if (key === "comment") { title = L("Comment ça marche : retraites d'entreprise avec vols de groupe", "How it works: company retreats with group flights");
-    desc = L("Un échange avec notre expert, des propositions sur mesure, vols de chaque participant réservés et coordonnés, assistance 7j/7 pendant la retraite.",
+  else if (key === "comment") { title = L("Comment ça marche : séminaires d'entreprise avec vols de groupe", "How it works: company retreats with group flights");
+    desc = L("Un échange avec notre expert, des propositions sur mesure, vols de chaque participant réservés et coordonnés, assistance 7j/7 pendant le séminaire.",
              "A call with our expert, tailored proposals, every participant's flights booked and coordinated, 7-day support during the retreat."); image = "team_sail"; }
-  else if (key === "partenaires") { title = L("Proposer votre lieu pour des retraites d'entreprise", "List your venue for company retreats");
-    desc = L("Hôtels, villas, domaines : accueillez des retraites d'entreprise en semaine. Rejoignez plus de 2 500 lieux partenaires dans plus de 70 pays. Groupes de 10 à 150 personnes, réservés à l’avance. Inscription gratuite.",
+  else if (key === "partenaires") { title = L("Proposer votre lieu pour des séminaires d'entreprise", "List your venue for company retreats");
+    desc = L("Hôtels, villas, domaines : accueillez des séminaires d'entreprise en semaine. Rejoignez plus de 2 500 lieux partenaires dans plus de 70 pays. Groupes de 10 à 150 personnes, réservés à l’avance. Inscription gratuite.",
              "Hotels, villas, estates: host company retreats on weekdays. Join 2,500+ partner venues in 70+ countries. Groups of 10 to 150, booked well ahead. Free listing."); image = "venue_manor"; }
-  else if (key === "retraites") { title = L("Retraites d'entreprise en Europe et dans le monde", "Company retreat destinations in Europe and worldwide");
+  else if (key === "retraites") { title = L("Séminaires d'entreprise en Europe et dans le monde", "Company retreat destinations in Europe and worldwide");
     desc = L(`${RETREATS.length} destinations de séminaire et d'offsite : Algarve, Lisbonne, Ericeira, Majorque, Toscane, Marrakech, Croatie… Dès 10 personnes, vols compris.`,
              `${RETREATS.length} offsite and retreat destinations: Algarve, Lisbon, Ericeira, Mallorca, Tuscany, Marrakech, Croatia… From 10 people, flights included.`); image = "team_villa2"; }
   else if (key.startsWith("retraite-")) { const r = RETREATS.find(x => x.s === key.slice(9)); const n = T(r.n, lg);
-    title = L(`Séminaire d'entreprise ${n} : retraite et team building`, `Company Retreat in ${n}: Corporate Offsites & Team Building`); desc = clip(`${T(r.t, lg)} ${T(r.d, lg)}`); image = r.img[0];
-    crumbs = [[L("Retraites d'entreprise", "Company retreats"), "retraites"], [n, key]]; }
-  else if (key === "brief") { title = L("Organiser une retraite d'entreprise", "Plan a company retreat");
+    title = L(`Séminaire d'entreprise ${n} : offsite et team building`, `Company Retreat in ${n}: Corporate Offsites & Team Building`); desc = clip(`${T(r.t, lg)} ${T(r.d, lg)}`); image = r.img[0];
+    crumbs = [[L("Séminaires d'entreprise", "Company retreats"), "retraites"], [n, key]]; }
+  else if (key === "brief") { title = L("Organiser un séminaire d'entreprise", "Plan a company retreat");
     desc = L("Quelques questions rapides et un échange avec notre expert, puis des propositions complètes : lieu, programme, activités, vols et budget par personne.",
              "A few quick questions and a call with our expert, then complete proposals: venue, programme, activities, flights and budget per person."); image = "act_cooking"; }
   else if (key === "evenements") { title = L("Séminaires, team building, incentives et voyages de groupe", "Offsites, team building, incentives and group trips");
@@ -130,8 +130,8 @@ function meta(key, lg) {
   else if (key.startsWith("theme-")) { const th = THEMES.find(x => x.k === key.slice(6)); const n = T(th, lg);
     title = L(`${n} : idées de voyages`, `${n}: travel ideas`); desc = clip(T(th.d, lg)); image = th.img;
     crumbs = [["Inspiration", "inspiration"], [n, key]]; }
-  else if (key === "offres") { title = L("Offres séminaires et formules de retraite clés en main", "Offsite offers and turnkey retreats");
-    desc = L("Séminaires négociés à prix connu et retraites clés en main : Algarve, Cracovie, Crète, Ericeira, Porto, Marrakech. Vols de chaque participant sur devis.",
+  else if (key === "offres") { title = L("Offres séminaires et formules de séminaire clés en main", "Offsite offers and turnkey retreats");
+    desc = L("Séminaires négociés à prix connu et événements clés en main : Algarve, Cracovie, Crète, Ericeira, Porto, Marrakech. Vols de chaque participant sur devis.",
              "Negotiated offsites at a set price and turnkey retreats: Algarve, Kraków, Crete, Ericeira, Porto, Marrakech. Every participant's flights quoted."); image = "venue_hotel"; }
   else if (key.startsWith("offre-")) { const o = OFFERS.find(x => x.id === key.slice(6)); const n = T(o.title, lg);
     title = `${n}, ${L("dès", "from")} ${o.price}`; desc = clip(`${T(o.valid, lg)}. ${L("Inclus", "Included")} : ${T(o.inc, lg).join(", ")}.`); image = o.img;
@@ -146,10 +146,10 @@ function meta(key, lg) {
     desc = L("Billets, hôtels, factures et assistance 7j/7 pour les PME, startups et équipes internationales, avec un interlocuteur unique qui connaît vos voyageurs.",
              "Tickets, hotels, invoices and 7-day support for SMEs, startups and international teams, with one contact who knows your travellers."); image = "plane"; }
   else if (key === "a-propos") { title = L("À propos : Jennifer & Christopher Kwo", "About us: Jennifer & Christopher Kwo");
-    desc = L("Deux experts, un seul interlocuteur : 35 ans d'expérience en agence de voyage, l'hôtellerie internationale et les retraites d'entreprise, au service des équipes et des groupes.",
+    desc = L("Deux experts, un seul interlocuteur : 35 ans d'expérience en agence de voyage, l'hôtellerie internationale et les séminaires d'entreprise, au service des équipes et des groupes.",
              "Two experts, one point of contact: 35 years in travel agencies plus international hospitality and company retreats, serving teams and groups."); image = "team"; }
   else if (key === "appel") { title = L("Réserver un appel", "Book a call");
-    desc = L("Choisissez un créneau pour parler avec notre expert de votre retraite ou de votre voyage de groupe : dates, budget, envies.",
+    desc = L("Choisissez un créneau pour parler avec notre expert de votre séminaire ou de votre voyage de groupe : dates, budget, envies.",
              "Pick a slot to talk with our expert about your retreat or group trip: dates, budget, wishes."); image = "plane2"; }
   else if (key === "devis") { title = L("Demander un devis de voyage de groupe", "Request a group trip quote");
     desc = L("Décrivez votre voyage de groupe et recevez un devis personnalisé : vols, hébergement, transferts, activités.",

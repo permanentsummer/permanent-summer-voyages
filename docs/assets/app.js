@@ -47,8 +47,8 @@ const U = {
   dest:{fr:"Destinations",en:"Destinations"}, insp:{fr:"Inspiration",en:"Inspiration"}, groups:{fr:"Groupes",en:"Groups"},
   corp:{fr:"Entreprises",en:"Business"}, about:{fr:"À propos",en:"About"}, book:{fr:"Parler à un expert",en:"Talk to our expert"},
   quote:{fr:"Demander un devis",en:"Request a quote"}, contact:{fr:"Contact",en:"Contact"},
-  retreats:{fr:"Retraites",en:"Retreats"}, retreatsLong:{fr:"Retraites d'entreprise",en:"Company retreats"}, plan:{fr:"Organiser une retraite",en:"Plan a retreat"},
-  getProposal:{fr:"Commencer",en:"Get started"}, allRetreats:{fr:"Toutes les destinations de retraite",en:"All retreat destinations"},
+  retreats:{fr:"Séminaires",en:"Retreats"}, retreatsLong:{fr:"Séminaires d'entreprise",en:"Company retreats"}, plan:{fr:"Organiser un séminaire",en:"Plan a retreat"},
+  getProposal:{fr:"Commencer",en:"Get started"}, allRetreats:{fr:"Toutes les destinations de séminaire",en:"All retreat destinations"},
   leisure:{fr:"Voyages sur mesure",en:"Tailor-made travel"}, events:{fr:"Événements",en:"Events"}, res:{fr:"Ressources",en:"Resources"},
   calc:{fr:"Calculateur de budget",en:"Budget calculator"}, lib:{fr:"Activités de team building",en:"Team-building activities"}, guide:{fr:"Guide : organiser un séminaire",en:"Guide: planning an offsite"},
   promise:{fr:"Un échange avec notre expert, puis des propositions sur mesure",en:"A call with our expert, then tailored proposals"},
@@ -195,7 +195,7 @@ function footer(){
     </div>
     <div class="legal"><span>© 2026 Permanent Summer Lda · Portugal</span><span>${t({fr:"Billets d'avion émis par notre partenaire agréé",en:"Flight tickets issued by our licensed partner"})}</span><span><a href="#mentions">${t({fr:"Confidentialité",en:"Privacy"})}</a> · <a href="#mentions">${t({fr:"Conditions",en:"Terms"})}</a></span></div>
   </div></footer>
-  <a class="wa" href="${wa(lang==='fr'?'Bonjour, je souhaite organiser une retraite ou un voyage de groupe.':'Hello, I would like to plan a retreat or group trip.')}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp</span></a>`;
+  <a class="wa" href="${wa(lang==='fr'?'Bonjour, je souhaite organiser un séminaire ou un voyage de groupe.':'Hello, I would like to plan a retreat or group trip.')}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp</span></a>`;
 }
 
 /* ---------- pieces ---------- */
@@ -242,14 +242,14 @@ const eventTiles = () => `<div class="evtiles">${EVENTS.map(e=>`<a href="#event-
 function casesSection(){
   if (!CASES.length) return "";
   return `<section class="section"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"Études de cas",en:"Case studies"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Retraites récentes",en:"Recent retreats"})}</h2></div></div>
+    <div class="head"><div><span class="eyebrow">${t({fr:"Études de cas",en:"Case studies"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Séminaires récents",en:"Recent retreats"})}</h2></div></div>
     <div class="grid three">${CASES.map(c=>`<article class="card wide"><div class="ph">${img(c.img, c.co)}</div><div><span class="eyebrow">${esc(c.co)}</span><h3 style="margin-top:6px">${c.pax} ${t({fr:"personnes",en:"people"})} · ${c.nights} ${t({fr:"nuits",en:"nights"})} · ${c.cities} ${t({fr:"villes de départ",en:"departure cities"})}</h3><p class="meta" style="margin-top:6px">${t(c.t)}</p>${c.quote?`<p class="it" style="margin-top:10px">« ${t(c.quote)} »</p><p class="note">${esc(c.who||"")}</p>`:""}</div></article>`).join("")}</div>
   </div></section>`;
 }
 function guideStrip(){
   return `<section class="section surface"><div class="wrap split">
     <div class="text"><span class="eyebrow">${t({fr:"Guide gratuit",en:"Free guide"})}</span><h2 class="h2">${t({fr:"Organiser un séminaire : la checklist complète, de J-6 mois au retour",en:"Planning an offsite: the complete checklist, from 6 months out to back home"})}</h2>
-      <p class="lede">${t({fr:"Budget, choix du lieu, vols, programme, communication aux participants : tout ce qu'on vérifie pour chaque retraite, étape par étape.",en:"Budget, venue, flights, programme, participant comms: everything we check for every retreat, step by step."})}</p>
+      <p class="lede">${t({fr:"Budget, choix du lieu, vols, programme, communication aux participants : tout ce qu'on vérifie pour chaque séminaire, étape par étape.",en:"Budget, venue, flights, programme, participant comms: everything we check for every retreat, step by step."})}</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#guide">${t({fr:"Lire le guide",en:"Read the guide"})}</a><a class="btn ghost" href="#budget">${t(U.calc)}</a></div></div>
     <div class="media ph">${img("act_workshop2", t({fr:"Atelier d'équipe pendant un séminaire",en:"Team workshop during a company offsite"}))}</div>
   </div></section>`;
@@ -261,7 +261,7 @@ function routeDiagram(){
   const D = [214,182];
   return `<figure class="routes" aria-hidden="true"><svg viewBox="0 0 300 230" role="img">
     ${C.map(([n,x,y])=>`<path d="M${x} ${y} Q ${(x+D[0])/2+30} ${(y+D[1])/2-40} ${D[0]} ${D[1]}" class="arc"/><circle cx="${x}" cy="${y}" r="4" class="city"/><text x="${x+8}" y="${n==="Lisbon" ? y+18 : y-6}">${esc(t({fr:{London:"Londres",Lisbon:"Lisbonne",Amsterdam:"Amsterdam",Berlin:"Berlin",Paris:"Paris"}[n],en:n}))}</text>`).join("")}
-    <circle cx="${D[0]}" cy="${D[1]}" r="9" class="dest"/><text x="${D[0]-62}" y="${D[1]+28}" class="dl">${t({fr:"Votre retraite",en:"Your retreat"})}</text>
+    <circle cx="${D[0]}" cy="${D[1]}" r="9" class="dest"/><text x="${D[0]-62}" y="${D[1]+28}" class="dl">${t({fr:"Votre séminaire",en:"Your retreat"})}</text>
   </svg></figure>`;
 }
 function homeFaq(){
@@ -274,7 +274,7 @@ function videoSection(){
   const V = (window.VIDEOS || []).filter(v => v && v.src && v.poster);
   if (!V.length) return "";
   return `<section class="section"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"En vidéo",en:"On video"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Inspirez-vous. Votre prochaine retraite commence ici.",en:"Get inspired. Your next retreat starts here."})}</h2></div></div>
+    <div class="head"><div><span class="eyebrow">${t({fr:"En vidéo",en:"On video"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Inspirez-vous. Votre prochain séminaire commence ici.",en:"Get inspired. Your next retreat starts here."})}</h2></div></div>
     <div class="vids">${V.map(v=>`<figure class="vid ${v.vertical?"v":""}"><video controls muted playsinline preload="none" poster="${ROOT}${esc(v.poster)}"><source src="${ROOT}${esc(v.src)}" type="video/mp4"></video><figcaption>${esc(t(v.t))}${v.sample?` · <span class="note">${t({fr:"Exemple de concept",en:"Sample concept"})}</span>`:""}</figcaption></figure>`).join("")}</div>
   </div></section>`;
 }
@@ -284,7 +284,7 @@ function home(){
   <section class="hero center hero-search">
     <div class="ph"><picture><source media="(max-width:820px)" srcset="${ROOT}img/p/hero_sandboard.jpg"><img src="${ROOT}img/hero_sandboard.jpg" alt="${t({fr:"Une équipe fait du sandboard sur les dunes",en:"A team sandboarding on the dunes"})}" fetchpriority="high" decoding="async"></picture></div>
     <div class="wrap">
-      <h1 class="display">${t({fr:"Vos retraites d'entreprise, vols compris.",en:"Company retreats, flights included."})}</h1>
+      <h1 class="display">${t({fr:"Vos séminaires d'entreprise, vols compris.",en:"Company retreats, flights included."})}</h1>
       <div class="lower">
         <p class="sub">${t({fr:"En Europe et partout dans le monde : le lieu, le programme et le vol de chaque participant, même depuis des villes différentes. Une seule équipe s'occupe de tout.",en:"In Europe and around the world: the venue, the programme and every participant's flight, even from different cities. One team handles it all."})}</p>
         <div class="ctas"><a class="btn accent" href="#appel" data-track="hero_talk">${t(U.book)}</a><a class="btn light" href="#budget" data-track="hero_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
@@ -302,12 +302,12 @@ function home(){
   <section class="section"><div class="wrap">
     <div class="split trust">
       <div class="text">
-        <span class="eyebrow">${t({fr:"Qui organise votre retraite",en:"Who plans your retreat"})}</span>
+        <span class="eyebrow">${t({fr:"Qui organise votre séminaire",en:"Who plans your retreat"})}</span>
         <h2 class="h2">${t({fr:"L'expertise du voyage, l'expérience de l'hôtellerie, une seule équipe.",en:"Travel expertise. Hospitality experience. One team."})}</h2>
-        <p class="lede">${t({fr:"Des décennies d'expérience en agence de voyage et une expertise de l'hôtellerie internationale, réunies pour organiser votre retraite de la première idée jusqu'au retour de chacun.",en:"Decades of travel experience and international hospitality expertise, brought together to organise company retreats from the first idea until everyone is home."})}</p>
+        <p class="lede">${t({fr:"Des décennies d'expérience en agence de voyage et une expertise de l'hôtellerie internationale, réunies pour organiser votre séminaire de la première idée jusqu'au retour de chacun.",en:"Decades of travel experience and international hospitality expertise, brought together to organise company retreats from the first idea until everyone is home."})}</p>
         <a class="link" href="#a-propos">${t({fr:"Rencontrer l'équipe",en:"Meet the team"})}</a>
       </div>
-      <div>${statsBar()}<p class="note" style="margin-top:14px">${t({fr:"Disponibles du lundi au samedi pour préparer votre projet, assistance voyage 7j/7 pendant la retraite.",en:"Available Monday to Saturday to plan your project, with travel support 7 days a week during the retreat."})}</p></div>
+      <div>${statsBar()}<p class="note" style="margin-top:14px">${t({fr:"Disponibles du lundi au samedi pour préparer votre projet, assistance voyage 7j/7 pendant le séminaire.",en:"Available Monday to Saturday to plan your project, with travel support 7 days a week during the retreat."})}</p></div>
     </div>
   </div></section>
 
@@ -315,14 +315,14 @@ function home(){
     <div class="text">
       <span class="eyebrow">${t({fr:"Le problème que nous réglons",en:"The problem we solve"})}</span>
       <h2 class="h2">${t({fr:"Faire venir tout le monde au même endroit ne devrait pas être un second métier.",en:"Getting everyone to the same destination shouldn't be another full-time job."})}</h2>
-      <p class="lede">${t({fr:"Une entreprise, cinq villes de départ, une seule retraite. Nous coordonnons les vols, les heures d'arrivée, les transferts, l'hébergement et le programme, pour que toute l'équipe arrive le même jour, au même endroit.",en:"One company. Five departure cities. One coordinated retreat. We coordinate the flights, arrival times, transfers, accommodation and programme, so the whole team lands on the same day, in the same place."})}</p>
+      <p class="lede">${t({fr:"Une entreprise, cinq villes de départ, un seul séminaire. Nous coordonnons les vols, les heures d'arrivée, les transferts, l'hébergement et le programme, pour que toute l'équipe arrive le même jour, au même endroit.",en:"One company. Five departure cities. One coordinated retreat. We coordinate the flights, arrival times, transfers, accommodation and programme, so the whole team lands on the same day, in the same place."})}</p>
       <ul class="inc">
         <li>${t({fr:"Le vol de chaque participant, depuis sa propre ville",en:"Every participant's flight, from their own city"})}</li>
         <li>${t({fr:"Des arrivées regroupées et des transferts calés sur les vols",en:"Grouped arrivals and transfers timed to the flights"})}</li>
         <li>${t({fr:"Un seul budget et un seul interlocuteur",en:"One budget and one point of contact"})}</li>
       </ul>
     </div>
-    <div>${routeDiagram()}<p class="note" style="text-align:center">${t({fr:"Exemple illustratif : Londres, Paris, Berlin, Amsterdam et Lisbonne vers une même retraite.",en:"Illustrative example: London, Paris, Berlin, Amsterdam and Lisbon to one retreat."})}</p></div>
+    <div>${routeDiagram()}<p class="note" style="text-align:center">${t({fr:"Exemple illustratif : Londres, Paris, Berlin, Amsterdam et Lisbonne vers un même séminaire.",en:"Illustrative example: London, Paris, Berlin, Amsterdam and Lisbon to one retreat."})}</p></div>
   </div></section>
 
   <section class="section"><div class="wrap">
@@ -352,7 +352,7 @@ function home(){
   <section class="section"><div class="wrap">
     <div class="head"><div><span class="eyebrow">${t({fr:"Exemples de programmes",en:"Example retreat programmes"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Ce que nous pourrions créer pour votre équipe",en:"An idea of what we could create for your team"})}</h2></div><a class="link" href="#activites">${t(U.lib)}</a></div>
     <div class="acts">${(window.PROGRAMS||[]).map(g=>{ const r = byR(g.r); return r ? `<a class="act" href="#retraite-${r.s}"><div class="ph">${img(g.img, t(r.n))}</div><span class="eyebrow">${t(r.n)} · ${g.pax} ${t({fr:"personnes",en:"people"})} · ${g.nights} ${t({fr:"nuits",en:"nights"})}</span><p style="color:var(--ink)">${t(g.t)}</p><span class="link" style="align-self:flex-start">${t({fr:"Voir la destination",en:"See the destination"})}</span></a>` : ""; }).join("")}</div>
-    <p class="note" style="margin-top:18px">${t({fr:"Programmes d'exemple pour vous inspirer : chaque retraite est construite sur mesure.",en:"Sample programmes for inspiration: every retreat is built to measure."})}</p>
+    <p class="note" style="margin-top:18px">${t({fr:"Programmes d'exemple pour vous inspirer : chaque séminaire est construit sur mesure.",en:"Sample programmes for inspiration: every retreat is built to measure."})}</p>
   </div></section>
 
   <section class="section surface"><div class="wrap split">
@@ -367,7 +367,7 @@ function home(){
       </ul>
       <a class="link" href="#comment">${t(U.how)}</a>
     </div>
-    <div class="media ph">${img("team_sail", t({fr:"Équipe en voilier pendant une retraite d'entreprise",en:"Team sailing during a company retreat"}))}</div>
+    <div class="media ph">${img("team_sail", t({fr:"Équipe en voilier pendant un séminaire d'entreprise",en:"Team sailing during a company retreat"}))}</div>
   </div></section>
 
   ${videoSection()}
@@ -378,7 +378,7 @@ function home(){
   </div></section>
 
   <section class="section surface"><div class="wrap finalcta">
-    <h2 class="h2">${t({fr:"Votre prochaine retraite commence par une conversation.",en:"Your next company retreat starts with one conversation."})}</h2>
+    <h2 class="h2">${t({fr:"Votre prochain séminaire commence par une conversation.",en:"Your next company retreat starts with one conversation."})}</h2>
     <p class="lede">${t({fr:"Parlez-nous de votre équipe, de vos idées de destination et de vos objectifs. Nous construisons l'expérience qui vous ressemble, avec une seule équipe pour tout gérer, des vols aux derniers détails.",en:"Tell us about your team, your destination ideas and what you want to achieve. We'll help you build the right experience, with one team handling everything from flights to the final details."})}</p>
     <div class="ctas"><a class="btn accent" href="#appel" data-track="final_talk">${t(U.book)}</a><a class="btn ghost" href="#budget" data-track="final_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
   </div></section>`;
@@ -488,7 +488,7 @@ function partnersPage(){
                  ["ericeira2",{fr:"Surf houses & hôtels de plage",en:"Surf houses & beach hotels"},{fr:"Pour les équipes qui veulent bouger.",en:"For teams who want to get active."}]];
   return `
   <section class="hero lean"><div class="ph">${img("venue_manor", t({fr:"Un manoir avec jardins",en:"A manor house with gardens"}), true)}</div><div class="wrap">
-    <h1 class="display">${t({fr:"Remplissez vos semaines avec des retraites d'entreprise.",en:"Fill your weekdays with company retreats."})}</h1>
+    <h1 class="display">${t({fr:"Remplissez vos semaines avec des séminaires d'entreprise.",en:"Fill your weekdays with company retreats."})}</h1>
     <p class="sub">${t({fr:"Rejoignez un réseau de plus de 2 500 hôtels, villas et lieux partenaires. Des équipes entières, plusieurs nuits, chambres, repas et salles réservés ensemble. Inscription gratuite.",en:"Join a network of over 2,500 partner hotels, villas and venues. Whole teams, several nights, rooms, meals and meeting space booked together. Free to list."})}</p>
     <div class="ctas"><a class="btn accent" href="#partenaires/vform">${t(U.host)}</a><a class="btn light ghost" href="#appel">${t(U.book)}</a></div>
   </div></section>
@@ -499,14 +499,14 @@ function partnersPage(){
     <div><b>2,500+</b><span>${t({fr:"lieux partenaires dans plus de 70 pays, à vos côtés",en:"partner venues in 70+ countries, alongside yours"})}</span></div>
   </div></div></section>
   <section class="section" style="padding-top:24px"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"Une réservation, plusieurs revenus",en:"One booking, several revenue lines"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Ce qu'une retraite apporte à votre lieu",en:"What a retreat brings to your venue"})}</h2></div></div>
+    <div class="head"><div><span class="eyebrow">${t({fr:"Une réservation, plusieurs revenus",en:"One booking, several revenue lines"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Ce qu'un séminaire apporte à votre lieu",en:"What a retreat brings to your venue"})}</h2></div></div>
     <div class="why">
       <div><b>${t({fr:"Toutes les chambres, d'un coup",en:"Every room, in one go"})}</b><span>${t({fr:"Souvent en privatisation, sur vos jours les plus calmes.",en:"Often exclusive use, on your quietest days."})}</span></div>
       <div><b>${t({fr:"Pension complète",en:"Full board"})}</b><span>${t({fr:"Petits-déjeuners, déjeuners, pauses café et dîners pour tout le groupe.",en:"Breakfasts, lunches, coffee breaks and dinners for the whole group."})}</span></div>
       <div><b>${t({fr:"Salles et matériel",en:"Meeting space and equipment"})}</b><span>${t({fr:"Plénière, sous-commissions, vidéoprojecteur : facturés à la journée.",en:"Plenary, breakouts, AV: charged by the day."})}</span></div>
       <div><b>${t({fr:"Activités et soirées",en:"Activities and evenings"})}</b><span>${t({fr:"Spa, dîner privé, cours de cuisine, bar : les équipes dépensent sur place.",en:"Spa, private dinner, cooking class, bar: teams spend on site."})}</span></div>
       <div><b>${t({fr:"Des arrivées groupées",en:"Grouped arrivals"})}</b><span>${t({fr:"Nous réservons les vols de chacun : un seul check-in, pas quarante.",en:"We book everyone's flights: one check-in, not forty."})}</span></div>
-      <div><b>${t({fr:"Des clients qui reviennent",en:"Clients who come back"})}</b><span>${t({fr:"Une retraite réussie devient souvent un rendez-vous annuel.",en:"A great retreat often becomes an annual event."})}</span></div>
+      <div><b>${t({fr:"Des clients qui reviennent",en:"Clients who come back"})}</b><span>${t({fr:"Un séminaire réussi devient souvent un rendez-vous annuel.",en:"A great retreat often becomes an annual event."})}</span></div>
     </div>
   </div></section>
   <section class="section surface"><div class="wrap">
@@ -625,8 +625,8 @@ function retreatsPage(){
         ].map(([q,a])=>`<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("")}
     </div>
     <aside class="aside">
-      <div class="ph" style="aspect-ratio:4/3;border-radius:2px;overflow:hidden">${img("act_workshop", t({fr:"Séance de travail en groupe lors d'une retraite",en:"Group working session at a company retreat"}))}</div>
-      <h3>${t({fr:"Un projet de retraite ?",en:"Planning a retreat?"})}</h3>
+      <div class="ph" style="aspect-ratio:4/3;border-radius:2px;overflow:hidden">${img("act_workshop", t({fr:"Séance de travail en groupe lors d'un séminaire",en:"Group working session at a company retreat"}))}</div>
+      <h3>${t({fr:"Un projet de séminaire ?",en:"Planning a retreat?"})}</h3>
       <p class="note">${t({fr:"Quelques questions rapides, un échange avec notre expert, puis des propositions complètes, vols compris.",en:"A few quick questions, a call with our expert, then complete proposals, flights included."})}</p>
       <a class="btn accent" href="#brief">${t(U.plan)}</a>
       <a class="btn ghost" href="#budget">${t(U.calc)}</a>
@@ -663,7 +663,7 @@ function retreatPage(sl){
   const name = t(r.n), vs = (window.VSTATS||{})[r.s], vOk = vs && vs.n >= 3;
   const faq = [
     ...(vOk ? [[{fr:`Combien de lieux proposez-vous à ${name} ?`,en:`How many venues do you have in ${name}?`}, {fr:`Notre réseau compte ${vs.n} hôtels, villas et lieux adaptés aux groupes à ${name}${vs.cap ? `, avec des salles de réunion jusqu'à ${vs.cap.toLocaleString("fr-FR")} personnes` : ""}. Nous en sélectionnons quelques-uns selon vos dates, votre budget et la taille de l'équipe.`,en:`Our network has ${vs.n} group-friendly hotels, villas and venues in ${name}${vs.cap ? `, with meeting rooms for up to ${vs.cap.toLocaleString("en-GB")} people` : ""}. We shortlist a few based on your dates, budget and team size.`}]] : []),
-    [{fr:`Pourquoi choisir ${name} pour une retraite ?`,en:`Why choose ${name} for a retreat?`}, r.t],
+    [{fr:`Pourquoi choisir ${name} pour un séminaire ?`,en:`Why choose ${name} for a retreat?`}, r.t],
     [{fr:`Comment s'y rendre ?`,en:`How do we get there?`}, {fr:r.fly.fr+" Nous réservons les vols de chaque participant depuis sa ville et coordonnons les arrivées.",en:r.fly.en+" We book every participant's flights from their own city and coordinate arrivals."}],
     [{fr:"Quelle est la meilleure période ?",en:"When is the best time to go?"}, r.when],
     [{fr:"Où loger un groupe ?",en:"Where can a group stay?"}, {fr:r.stay.fr+". Au-delà de 60 personnes, nous combinons plusieurs lieux ou privatisons un hôtel.",en:r.stay.en+". Above 60 people, we combine venues or book out a whole hotel."}],
@@ -673,7 +673,7 @@ function retreatPage(sl){
   return `
   <section class="hero short"><div class="ph">${img(r.img[0], name, true)}</div><div class="wrap">
     <div class="crumbs"><a href="#retraites">${t(U.retreatsLong)}</a> / ${t(g)}</div>
-    <h1 class="display">${t({fr:"Retraite d'entreprise : ",en:"Company retreat: "})}${name}</h1>
+    <h1 class="display">${t({fr:"Séminaire d'entreprise : ",en:"Company retreat: "})}${name}</h1>
     <p class="sub">${t(r.t)}</p>
   </div></section>
   <section class="section"><div class="wrap dgrid">
@@ -696,14 +696,14 @@ function retreatPage(sl){
       <div class="row"><span>${t({fr:"Où dormir",en:"Where to stay"})}</span><span>${t(r.stay)}</span></div>
       <div class="row"><span>${t({fr:"Y aller",en:"Getting there"})}</span><span>${t(r.fly)}</span></div>
       <div class="row"><span>${t(U.when)}</span><span>${t(r.when)}</span></div>
-      <a href="#brief" class="btn accent" data-rpre="${r.s}">${t({fr:"Préparer ma retraite : ",en:"Plan my retreat: "})}${name}</a>
+      <a href="#brief" class="btn accent" data-rpre="${r.s}">${t({fr:"Préparer mon séminaire : ",en:"Plan my retreat: "})}${name}</a>
       <a href="#appel" class="btn ghost">${t(U.book)}</a>
       ${advisor()}
       <p class="note">${t({fr:"Un échange avec notre expert, puis des propositions : lieux, programme, vols et budget par personne.",en:"A call with our expert, then tailored proposals: venues, programme, flights and budget per person."})}</p>
     </aside>
   </div></section>
   <section class="section surface"><div class="wrap">
-    <div class="head"><h2 class="h2">${t({fr:"Autres idées de retraite",en:"More retreat ideas"})}</h2><a class="link" href="#retraites">${t(U.allRetreats)}</a></div>
+    <div class="head"><h2 class="h2">${t({fr:"Autres idées de séminaire",en:"More retreat ideas"})}</h2><a class="link" href="#retraites">${t(U.allRetreats)}</a></div>
     <div class="grid">${near.concat(more).map(retreatCard).join("")}</div>
   </div></section>`;
 }
@@ -916,7 +916,7 @@ function about(){
       "My name is Jennifer Kwo. For thirty-five years I've organised travel for international corporations, B2B partners and leisure travellers: flights, hotels, groups, business trips and, above all, the unexpected.",
       "After decades inside large agencies, I chose independence to get back to what matters: knowing every client, answering the phone myself and following every booking until you're home."]};
   const K = {fr:[
-      "Je suis Christopher. J'ai fait mes armes dans l'hôtellerie internationale, dans certains des établissements les plus prestigieux de Hong Kong et de Suisse. J'ai ensuite travaillé avec des startups et des entreprises internationales. Aujourd'hui, je suis spécialiste des retraites d'entreprise, voyageur et digital nomad : je sais ce qu'une équipe attend d'un lieu pour travailler, décrocher et se retrouver.",
+      "Je suis Christopher. J'ai fait mes armes dans l'hôtellerie internationale, dans certains des établissements les plus prestigieux de Hong Kong et de Suisse. J'ai ensuite travaillé avec des startups et des entreprises internationales. Aujourd'hui, je suis spécialiste des séminaires d'entreprise, voyageur et digital nomad : je sais ce qu'une équipe attend d'un lieu pour travailler, décrocher et se retrouver.",
       "Voyageur dans l'âme, je cherche toujours les adresses confidentielles : la table que personne ne connaît, la plage au bout du chemin, l'hôtel qui fait la différence. Ces pépites, je les partage avec nos clients.",
       "De l'hôtellerie, je garde un regard de l'intérieur sur ce qui fait un séjour réussi, et je l'apporte à chaque voyage que nous organisons."],
     en:[
@@ -933,7 +933,7 @@ function about(){
     <div class="text">
       <span class="eyebrow">${t({fr:"Notre histoire",en:"Our story"})}</span>
       <h1 class="display" style="font-size:clamp(42px,5.6vw,76px)">${t({fr:"Deux experts, un seul interlocuteur",en:"Two experts, one point of contact"})}</h1>
-      <p class="lede">${t({fr:"Trente-cinq ans d'agence de voyage d'un côté, l'hôtellerie internationale et les retraites d'entreprise de l'autre, et la même envie : que chaque voyage se passe comme prévu, ou mieux.",en:"Thirty-five years in travel agencies on one side, international hospitality and company retreats on the other, and the same goal: that every trip goes to plan, or better."})}</p>
+      <p class="lede">${t({fr:"Trente-cinq ans d'agence de voyage d'un côté, l'hôtellerie internationale et les séminaires d'entreprise de l'autre, et la même envie : que chaque voyage se passe comme prévu, ou mieux.",en:"Thirty-five years in travel agencies on one side, international hospitality and company retreats on the other, and the same goal: that every trip goes to plan, or better."})}</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#appel" class="btn accent">${t(U.book)}</a><a href="${wa()}" target="_blank" rel="noopener" class="btn ghost">${t(U.whatsapp)}</a></div>
     </div>
     <figure class="pisa"><div class="ph">${img("team","Jennifer & Christopher Kwo",true)}</div><figcaption>${t({fr:"Pise. La tour penche depuis plus de 800 ans. Nous, on a tenu trois secondes.",en:"Pisa. The tower has been leaning for over 800 years. We managed about three seconds."})}</figcaption></figure>
@@ -941,12 +941,12 @@ function about(){
   <section class="section surface"><div class="wrap team">
     ${profile("jennifer","Jennifer Kwo",{fr:"Fondatrice & conseillère voyage",en:"Founder & travel advisor"},J,
       `<p class="it" style="font-size:21px;color:var(--ink)">${t({fr:"« Un voyage réussi, c'est souvent celui où l'on n'a pas eu à penser aux détails. »",en:"“A good trip is often one where you never had to think about the details.”"})}</p>`)}
-    ${profile("christopher","Christopher Kwo",{fr:"Co-fondateur · Retraites d'entreprise",en:"Co-founder · Company retreats"},K)}
+    ${profile("christopher","Christopher Kwo",{fr:"Co-fondateur · Séminaires d'entreprise",en:"Co-founder · Company retreats"},K)}
   </div></section>
   <section class="section tight"><div class="wrap">
     <dl class="facts">
       <div><dt>${t({fr:"Expérience",en:"Experience"})}</dt><dd>${t({fr:"35 ans en agence, et l'hôtellerie internationale",en:"35 years in agencies, plus international hospitality"})}</dd></div>
-      <div><dt>${t({fr:"Services",en:"Services"})}</dt><dd>${t({fr:"Retraites, séminaires, groupes, vols",en:"Retreats, offsites, groups, flights"})}</dd></div>
+      <div><dt>${t({fr:"Services",en:"Services"})}</dt><dd>${t({fr:"Séminaires, événements, groupes, vols",en:"Retreats, offsites, groups, flights"})}</dd></div>
       <div><dt>${t({fr:"Langues",en:"Languages"})}</dt><dd>Français · English</dd></div>
     </dl>
   </div></section>
@@ -1059,14 +1059,14 @@ function offersPage(){
   <section class="hero short"><div class="ph">${img("venue_hotel","",true)}</div><div class="wrap">
     <div class="eyebrow" style="color:#fff">${t(U.offers)}</div>
     <h1 class="display" style="margin-top:12px">${t({fr:"Offres & formules clés en main",en:"Offers & turnkey retreats"})}</h1>
-    <p class="sub">${t({fr:"Nos retraites les plus demandées, prêtes à adapter à votre équipe. Devis avec les vols de chaque participant.",en:"Our most requested retreats, ready to adapt to your team. Quote with every participant's flights."})}</p>
+    <p class="sub">${t({fr:"Nos séminaires les plus demandés, prêtes à adapter à votre équipe. Devis avec les vols de chaque participant.",en:"Our most requested retreats, ready to adapt to your team. Quote with every participant's flights."})}</p>
   </div></section>
   ${list.length ? `<section class="section"><div class="wrap">
     <div class="head"><div><span class="eyebrow">${t(U.offers)}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Offres du moment",en:"Current offers"})}</h2></div></div>
     <div class="offers-grid">${list.map(offerCard).join("")}</div>
   </div></section>` : ""}
   <section class="section ${list.length ? "surface" : ""}"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"Formules clés en main",en:"Turnkey retreats"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Nos retraites les plus demandées",en:"Our most requested retreats"})}</h2></div></div>
+    <div class="head"><div><span class="eyebrow">${t({fr:"Formules clés en main",en:"Turnkey retreats"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Nos séminaires les plus demandés",en:"Our most requested retreats"})}</h2></div></div>
     <div class="grid">${PACKAGES.map(packageCard).join("")}</div>
   </div></section>
   <section class="section"><div class="wrap">${promiseBox()}</div></section>`;
@@ -1287,7 +1287,7 @@ function calcSummary(){
     r.lines.length ? `${L?"Estimation":"Estimate"} : ${eur(r.totalShown[0])} – ${eur(r.totalShown[1])} (${eur(r.perPerson[0])} – ${eur(r.perPerson[1])} ${L?"par personne":"per person"})` : `${L?"Estimation":"Estimate"} : ${L?"sur demande":"on request"}`
   ].join("\n");
 }
-const CEVENTS = [["retreat",{fr:"Retraite d'entreprise",en:"Company retreat"}],["offsite",{fr:"Séminaire",en:"Company offsite"}],["teambuilding",{fr:"Team building",en:"Team-building retreat"}],["leadership",{fr:"Séminaire de direction",en:"Leadership retreat"}],["kickoff",{fr:"Kick-off commercial",en:"Sales kickoff"}],["incentive",{fr:"Voyage incentive",en:"Incentive trip"}],["clients",{fr:"Événement clients et partenaires",en:"Client and partner event"}],["other",{fr:"Autre",en:"Other"}]];
+const CEVENTS = [["retreat",{fr:"Séminaire résidentiel",en:"Company retreat"}],["offsite",{fr:"Séminaire",en:"Company offsite"}],["teambuilding",{fr:"Team building",en:"Team-building retreat"}],["leadership",{fr:"Séminaire de direction",en:"Leadership retreat"}],["kickoff",{fr:"Kick-off commercial",en:"Sales kickoff"}],["incentive",{fr:"Voyage incentive",en:"Incentive trip"}],["clients",{fr:"Événement clients et partenaires",en:"Client and partner event"}],["other",{fr:"Autre",en:"Other"}]];
 const MONTHS = { fr:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"], en:["January","February","March","April","May","June","July","August","September","October","November","December"] };
 function originRows(){
   const c = state.calc;
@@ -1301,7 +1301,7 @@ function budgetPage(){
   return `
   <section class="section"><div class="wrap">
     <span class="eyebrow">${t(U.calc)}</span>
-    <h1 class="display" style="font-size:clamp(38px,5vw,64px);margin:12px 0 14px">${t({fr:"Combien coûte une retraite d'entreprise, vols compris ?",en:"How much does a company retreat cost, flights included?"})}</h1>
+    <h1 class="display" style="font-size:clamp(38px,5vw,64px);margin:12px 0 14px">${t({fr:"Combien coûte un séminaire d'entreprise, vols compris ?",en:"How much does a company retreat cost, flights included?"})}</h1>
     <p class="lede" style="margin-bottom:40px">${t({fr:"Une première estimation en 30 secondes, puis plus de détails si vous le souhaitez : villes de départ, chambres, repas, salles. Nos prix de référence couvrent l'Europe ; les autres destinations sont chiffrées sur demande.",en:"A first estimate in 30 seconds, then more detail if you want it: departure cities, rooms, meals, meeting rooms. Our reference prices cover Europe; other destinations are priced on request."})}</p>
     <div class="calc">
       <div class="form" style="grid-template-columns:1fr" data-track="calc_start">
@@ -1396,7 +1396,7 @@ function guidePage(){
   <section class="hero short"><div class="ph">${img("team_garden","",true)}</div><div class="wrap">
     <div class="eyebrow" style="color:#fff">${t({fr:"Guide gratuit",en:"Free guide"})}</div>
     <h1 class="display" style="margin-top:12px">${t({fr:"Organiser un séminaire d'entreprise : la checklist complète",en:"How to plan a company offsite: the complete checklist"})}</h1>
-    <p class="sub">${t({fr:"Tout ce que nous vérifions pour chaque retraite, de J-6 mois au retour, vols compris.",en:"Everything we check for every retreat, from six months out to back home, flights included."})}</p>
+    <p class="sub">${t({fr:"Tout ce que nous vérifions pour chaque séminaire, de J-6 mois au retour, vols compris.",en:"Everything we check for every retreat, from six months out to back home, flights included."})}</p>
   </div></section>
   <section class="section"><div class="wrap dgrid">
     <div style="min-width:0"><ol class="check">${steps.map(([w,h,l])=>`<li><b>${t(w)}</b><div><h2 class="h2" style="font-size:24px">${t(h)}</h2><ul>${t(l).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></li>`).join("")}</ol></div>
@@ -1421,7 +1421,7 @@ function legal(){
       <p><b style="font-weight:400">Permanent Summer Lda</b><br>${t({fr:"Société de droit portugais",en:"Portuguese company"})} · NIF / NIPC 516416804<br>Casas da Alcaria, Lote 81, 8950-413 Altura, Portugal<br>${esc(C.email)} · ${esc(C.phone)}</p>
       <p>${t({fr:"Hébergement : GitHub Pages (GitHub, Inc.), avec Cloudflare pour le domaine.",en:"Hosting: GitHub Pages (GitHub, Inc.), with Cloudflare for the domain."})}</p>
       ${H({fr:"Notre rôle",en:"Our role"})}
-      <p>${t({fr:"Permanent Summer Lda conçoit et coordonne les retraites, séminaires et voyages. Le client règle l'ensemble du voyage à Permanent Summer Lda, qui paie les lieux, hébergements, activités et autres prestataires. Les billets d'avion sont émis par notre partenaire agence agréé.",en:"Permanent Summer Lda designs and coordinates retreats, offsites and trips. The client pays Permanent Summer Lda for the whole trip, and Permanent Summer Lda pays the venues, accommodation, activities and other suppliers. Flight tickets are issued by our licensed travel agency partner."})}</p>
+      <p>${t({fr:"Permanent Summer Lda conçoit et coordonne les séminaires, événements et voyages. Le client règle l'ensemble du voyage à Permanent Summer Lda, qui paie les lieux, hébergements, activités et autres prestataires. Les billets d'avion sont émis par notre partenaire agence agréé.",en:"Permanent Summer Lda designs and coordinates retreats, offsites and trips. The client pays Permanent Summer Lda for the whole trip, and Permanent Summer Lda pays the venues, accommodation, activities and other suppliers. Flight tickets are issued by our licensed travel agency partner."})}</p>
       ${H({fr:"Conditions",en:"Terms"})}
       <p>${t({fr:"Nos propositions et devis sont gratuits et sans engagement. Une réservation n'est confirmée qu'après accord écrit du client et, le cas échéant, versement de l'acompte demandé par le prestataire. Les conditions de modification et d'annulation sont celles de chaque prestataire et des tarifs aériens choisis ; elles figurent dans la proposition. Nos honoraires d'organisation sont fixés à l'avance et facturés par Permanent Summer Lda.",en:"Our proposals and quotes are free and non-binding. A booking is confirmed only after the client's written agreement and, where applicable, payment of the deposit requested by the supplier. Change and cancellation terms are those of each supplier and of the chosen air fares; they are set out in the proposal. Our planning fees are agreed upfront and invoiced by Permanent Summer Lda."})}</p>
       ${H({fr:"Données personnelles",en:"Personal data"})}
@@ -1628,7 +1628,7 @@ document.addEventListener("submit", e => {
     const L = lang==='fr';
     const data = { form:"retreat-brief", lang, type:txt("b-type"), company:v("b-co"), name:v("b-name"), email:v("b-mail"), phone:v("b-tel"), people:v("b-pax"), nights:v("b-nights"),
       period:txt("b-month"), destination:txt("b-dest"), departure_cities:v("b-cities"), budget:txt("b-budget"), flights:txt("b-flights"), goals:multi("goal"), activities:multi("act"), notes:v("b-msg") };
-    const msg = [ L?"Bonjour, voici notre brief de retraite :":"Hello, here is our retreat brief:",
+    const msg = [ L?"Bonjour, voici notre brief de séminaire :":"Hello, here is our retreat brief:",
       `Type : ${data.type}`, `${L?"Entreprise":"Company"} : ${data.company}`, `${L?"Participants":"People"} : ${data.people} · ${L?"Nuits":"Nights"} : ${data.nights}`,
       `${L?"Période":"Period"} : ${data.period} · Destination : ${data.destination}`, `${L?"Villes de départ":"Departure cities"} : ${data.departure_cities||"-"}`,
       `Budget : ${data.budget} · ${L?"Vols":"Flights"} : ${data.flights}`, `${L?"Objectifs":"Goals"} : ${data.goals||"-"}`, `${L?"Activités":"Activities"} : ${data.activities||"-"}`,
@@ -1649,7 +1649,7 @@ document.addEventListener("submit", e => {
     const v = id => (f.querySelector("#"+id)||{}).value || ""; const L = lang==='fr';
     const summary = calcSummary();
     const data = { form:"calculator", lang, name:v("cl-name"), company:v("cl-co"), email:v("cl-mail"), phone:v("cl-tel"), notes:v("cl-msg"), people:state.calc.pax, estimate:summary };
-    const msg = [L?"Bonjour, voici mon estimation de retraite :":"Hello, here is my retreat estimate:", summary, data.notes, `— ${data.name} · ${data.company} · ${data.email}${data.phone?" · "+data.phone:""}`].filter(Boolean).join("\n");
+    const msg = [L?"Bonjour, voici mon estimation de séminaire :":"Hello, here is my retreat estimate:", summary, data.notes, `— ${data.name} · ${data.company} · ${data.email}${data.phone?" · "+data.phone:""}`].filter(Boolean).join("\n");
     track("calc_lead_submit");
     sendForm(f, data, msg, L ? "Merci ! Nous revenons vers vous très vite." : "Thank you! We'll get back to you shortly.");
     return;
