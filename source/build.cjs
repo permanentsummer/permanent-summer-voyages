@@ -82,9 +82,9 @@ const keys = ["home", "voyages", "comment", "partenaires", "retraites", ...RETRE
 function meta(key, lg) {
   const fr = lg === "fr", L = (a, b) => fr ? a : b;
   let title, desc, image = "hero_sandboard", crumbs = null, noindex = false;
-  if (key === "home") { title = L(`Séminaires et retraites d'entreprise, vols compris | ${BRAND}`, `Company Retreats in Europe, Flights Included | ${BRAND}`);
-    desc = L(`Séminaires, team building et voyages incentive : plus de 200 destinations et 2 500 lieux, de l'Algarve à Tbilissi. Propositions sur mesure, vols de chaque participant compris.`,
-             `Offsites, team building and incentive trips: 200+ destinations and 2,500+ venues, from the Algarve to Tbilisi. Tailored proposals, every participant's flights included.`); }
+  if (key === "home") { title = L(`Retraites d'entreprise dans le monde, vols compris | ${BRAND}`, `Company Retreats Worldwide, Flights Included | ${BRAND}`);
+    desc = L(`Retraites d'entreprise partout dans le monde : lieux, activités, hébergement et vol de chaque participant, même depuis des villes de départ différentes.`,
+             `Plan company retreats anywhere in the world. We organise venues, activities, accommodation and every participant's flights, even from different departure cities.`); }
   else if (key === "voyages") { title = L("Voyages sur mesure, vols compris", "Tailor-made travel, flights included");
     desc = L("En couple, en famille ou entre amis : voyages sur mesure avec vols, hôtels et assistance 7j/7. Un seul interlocuteur, du devis au retour.",
              "As a couple, a family or with friends: tailor-made trips with flights, hotels and 7-day support. One contact, from quote to coming home."); image = "travel_couple"; }
@@ -165,8 +165,8 @@ const abs = (key, lg) => SITE_URL + PSV.pathFor(key, lg);
 const agency = {
   "@context": "https://schema.org", "@type": "TravelAgency", "@id": SITE_URL + "#agency",
   name: BRAND, url: SITE_URL, logo: SITE_URL + "icon-512.png", image: SITE_URL + "img/team.jpg",
-  telephone: CONFIG.phone.replace(/\s/g, ""), email: CONFIG.email, areaServed: ["Europe", "Africa", "Asia"],
-  description: "Company retreats, offsites and group travel, flights included.",
+  telephone: CONFIG.phone.replace(/\s/g, ""), email: CONFIG.email, areaServed: "Worldwide",
+  description: "Permanent Summer Voyages is an international company retreat planning business based in Portugal. It organises corporate retreats, team offsites, leadership retreats and incentive trips around the world, coordinating venues, accommodation, activities, transport and flights for participants departing from different cities.",
   knowsLanguage: ["fr", "en"], parentOrganization: { "@type": "Organization", name: "Permanent Summer Lda" },
   founder: [{ "@type": "Person", name: "Jennifer Kwo" }, { "@type": "Person", name: "Christopher Kwo" }],
   contactPoint: { "@type": "ContactPoint", telephone: CONFIG.phone.replace(/\s/g, ""), contactType: "customer service", availableLanguage: ["French", "English"] },
@@ -186,6 +186,7 @@ function head(key, lg, root, m, theme = "dark") {
       author: { "@type": "Person", name: "Christopher Kwo", url: SITE_URL + PSV.pathFor("a-propos", "en") }, publisher: { "@id": SITE_URL + "#agency" }, mainEntityOfPage: canonical, keywords: post.keyword, inLanguage: "en" });
     if (post.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: post.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_]/g, "") } })) });
   }
+  if (key === "home" && (ref.HOMEFAQ || []).length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: ref.HOMEFAQ.map(([q, a]) => ({ "@type": "Question", name: q[lg], acceptedAnswer: { "@type": "Answer", text: a[lg] } })) });
   if (m.crumbs) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [[lg === "fr" ? "Accueil" : "Home", "home"], ...m.crumbs].map(([name, k], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(k, lg) })) });
   return `<!doctype html>

@@ -724,3 +724,34 @@ window.ACTLIB = [
    Example: { co:"Company name", logo:"", img:"algarve", pax:32, nights:3, dest:"algarve", cities:6,
               t:{fr:"...",en:"..."}, quote:{fr:"...",en:"..."}, who:"Name, role" } ---------- */
 window.CASES = [];
+
+/* ---------- HOME FAQ (also published as FAQPage structured data on the home page) ---------- */
+window.HOMEFAQ = [
+ [{fr:"Organisez-vous des retraites hors d'Europe ?",en:"Can you organise retreats outside Europe?"},
+  {fr:"Oui. L'Europe est aujourd'hui notre portefeuille le plus fourni, mais nous organisons aussi des retraites en Afrique, au Moyen-Orient, en Asie et ailleurs, selon les disponibilités des prestataires, les vols et les formalités de voyage.",en:"Yes. Europe is our strongest portfolio today, but we also organise retreats in Africa, the Middle East, Asia and beyond, subject to supplier availability, flight options and travel requirements."}],
+ [{fr:"Les participants peuvent-ils partir de pays différents ?",en:"Can participants fly from different countries?"},
+  {fr:"Oui, c'est notre spécialité. Nous réservons le vol de chaque participant depuis sa propre ville et nous coordonnons les arrivées et les transferts.",en:"Yes, that's our speciality. We book each participant's flight from their own city and coordinate arrivals and transfers."}],
+ [{fr:"Les vols sont-ils compris dans le budget ?",en:"Are flights included in the retreat budget?"},
+  {fr:"Si vous le souhaitez, oui : les vols font partie du même budget par personne. Les billets sont émis par notre partenaire agence de voyage agréé.",en:"If you want them, yes: flights are part of the same per-person budget. Tickets are issued by our licensed travel agency partner."}],
+ [{fr:"Combien coûte une retraite d'entreprise ?",en:"How much does a company retreat cost?"},
+  {fr:"Tout dépend de la destination, de la période, de la taille du groupe et des activités. Notre calculateur donne une première fourchette, puis nous vous envoyons des propositions sur mesure après un échange avec notre expert.",en:"It depends on the destination, the time of year, the group size and the activities. Our calculator gives a first range, then we send tailored proposals after a conversation with our expert."}],
+ [{fr:"Pour quelles tailles de groupe ?",en:"What group sizes do you organise?"},
+  {fr:"À partir de 10 personnes, sans limite haute.",en:"From 10 people, with no upper limit."}],
+ [{fr:"Combien de temps à l'avance faut-il réserver ?",en:"How far in advance should we book?"},
+  {fr:"Pour la plupart des séminaires, trois à six mois avant. Prévoyez davantage pour les grands groupes ou la haute saison.",en:"For most offsites, three to six months ahead. Allow more for large groups or peak season."}],
+ [{fr:"Pouvez-vous prévoir des salles de réunion ?",en:"Can you arrange meeting rooms?"},
+  {fr:"Oui : plénière, salles de sous-commission, vidéo et wifi, vérifiés avant de vous proposer un lieu.",en:"Yes: plenary rooms, breakout rooms, AV and wifi, checked before we propose a venue."}],
+ [{fr:"Organisez-vous un programme d'activités complet ?",en:"Can you organise a complete programme of activities?"},
+  {fr:"Oui, des activités légères au programme complet sur mesure : voile, cuisine, surf, randonnée, ateliers, dîners privés.",en:"Yes, from light activities to a full bespoke programme: sailing, cooking, surfing, hiking, workshops, private dinners."}],
+ [{fr:"Qui gère les changements de vol pendant la retraite ?",en:"Who handles flight changes during the retreat?"},
+  {fr:"Nous. Pendant le voyage, une personne de notre équipe est joignable 7j/7 pour gérer les retards et les changements.",en:"We do. During the trip, someone from our team is reachable 7 days a week to handle delays and changes."}],
+ [{fr:"Comment sont comptés vos honoraires ?",en:"How is the planning fee calculated?"},
+  {fr:"Notre organisation est comprise dans le prix par personne de votre proposition : un prix tout compris, sans frais cachés.",en:"Our planning and coordination are included in the per-person price of your proposal: one all-in price, no hidden extras."}],
+ [{fr:"Comment se passe le paiement ?",en:"How does payment work?"},
+  {fr:"Vous ne payez que nous, en deux étapes. D'abord la destination, le lieu, les repas, la salle et les vols ; ensuite les activités, les dîners spéciaux et les transferts.",en:"You pay only us, in two stages. First the destination, venue, meals, meeting room and flights; then the activities, special dinners and transfers."}]
+];
+
+/* ---------- VIDEOS (home page video section) ----------
+   The section stays hidden until at least one real video is listed here. Never add placeholder videos.
+   { src:"videos/file.mp4", poster:"img/file.jpg", vertical:true|false, t:{fr:"…",en:"…"}, sample:true if it is a concept, not a real event } */
+window.VIDEOS = [];
