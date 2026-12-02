@@ -547,7 +547,7 @@ function partnersPage(){
       <h3>${t({fr:"Questions fréquentes",en:"FAQ"})}</h3>
       <div class="row"><span>${t({fr:"Combien ça coûte ?",en:"What does it cost?"})}</span><span>${t({fr:"L'inscription est gratuite. Nous travaillons à la commission sur les réservations confirmées, convenue avec vous.",en:"Listing is free. We work on commission on confirmed bookings, agreed with you."})}</span></div>
       <div class="row"><span>${t({fr:"Qui facture ?",en:"Who invoices?"})}</span><span>${t({fr:"Nous. Nous sommes le guichet unique : le client nous paie, et nous payons le lieu et les prestataires.",en:"We do. We are the one-stop shop: the client pays us, and we pay the venue and suppliers."})}</span></div>
-      <div class="row"><span>${t({fr:"Quelles régions ?",en:"Which regions?"})}</span><span>${t({fr:"Europe, Méditerranée et quelques destinations long-courrier.",en:"Europe, the Mediterranean and a few long-haul destinations."})}</span></div>
+      <div class="row"><span>${t({fr:"Quelles régions ?",en:"Which regions?"})}</span><span>${t({fr:"Europe, Méditerranée et destinations long-courrier sur demande.",en:"Europe, the Mediterranean and long-haul destinations on request."})}</span></div>
       <a class="btn ghost" href="#appel">${t(U.book)}</a>
     </aside>
   </div></section>`;

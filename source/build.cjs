@@ -94,7 +94,7 @@ function meta(key, lg) {
   else if (key === "partenaires") { title = L("Proposer votre lieu pour des retraites d'entreprise", "List your venue for company retreats");
     desc = L("Hôtels, villas, domaines : accueillez des retraites d'entreprise en semaine. Rejoignez plus de 2 500 lieux partenaires dans plus de 70 pays. Groupes de 10 à 150 personnes, réservés à l’avance. Inscription gratuite.",
              "Hotels, villas, estates: host company retreats on weekdays. Join 2,500+ partner venues in 70+ countries. Groups of 10 to 150, booked well ahead. Free listing."); image = "venue_manor"; }
-  else if (key === "retraites") { title = L("Retraites d'entreprise en Europe et au-delà", "Company retreats in Europe and beyond");
+  else if (key === "retraites") { title = L("Retraites d'entreprise en Europe et dans le monde", "Company retreat destinations in Europe and worldwide");
     desc = L(`${RETREATS.length} destinations de séminaire et d'offsite : Algarve, Lisbonne, Ericeira, Majorque, Toscane, Marrakech, Croatie… Dès 10 personnes, vols compris.`,
              `${RETREATS.length} offsite and retreat destinations: Algarve, Lisbon, Ericeira, Mallorca, Tuscany, Marrakech, Croatia… From 10 people, flights included.`); image = "team_villa2"; }
   else if (key.startsWith("retraite-")) { const r = RETREATS.find(x => x.s === key.slice(9)); const n = T(r.n, lg);
@@ -155,7 +155,7 @@ function meta(key, lg) {
     desc = L("Décrivez votre voyage de groupe et recevez un devis personnalisé : vols, hébergement, transferts, activités.",
              "Describe your group trip and get a tailored quote: flights, accommodation, transfers, activities."); image = "map"; }
   else if (key === "mentions") { title = L("Mentions légales", "Legal notice"); desc = L("Informations légales de Permanent Summer Lda.", "Legal information for Permanent Summer Lda."); noindex = true; }
-  else if (key === "blog") { title = "Company Retreat & Offsite Planning Blog"; desc = "Guides, destinations, budgets, activity ideas and trends for company retreats, offsites and team travel in Europe, from the team that also books every flight."; image = POSTS[0] ? POSTS[0].cover : image; crumbs = [["Blog", "blog"]]; }
+  else if (key === "blog") { title = "Company Retreat & Offsite Planning Blog"; desc = "Guides, destinations, budgets, activity ideas and trends for company retreats, offsites and team travel in Europe and worldwide, from the team that also books every flight."; image = POSTS[0] ? POSTS[0].cover : image; crumbs = [["Blog", "blog"]]; }
   else if (key.startsWith("post-")) { const p = postOf(key); title = p.seo; desc = p.desc; image = p.cover; crumbs = [["Blog", "blog"], [p.title, key]]; }
   if (key !== "home" && !key.startsWith("post-") && (title + ` | ${BRAND}`).length <= 70) title += ` | ${BRAND}`;
   return { title, desc, image, crumbs, noindex };
