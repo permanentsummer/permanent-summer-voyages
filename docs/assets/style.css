@@ -628,7 +628,10 @@ header.site{transform:translateZ(0)}
 
 /* home redesign */
 .hero.center.hero-search .wrap{grid-template-rows:1fr auto auto;gap:28px}
-.hero .reassure{margin-top:12px;font-size:13px;opacity:.85}
+.hero .reassure{margin-top:12px;font-size:14px;color:#fff}
+.hero.center.hero-search > .ph::after{background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,.05) 22%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.72) 100%)}
+.hero.center.hero-search .lower{background:rgba(10,12,11,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:22px 26px;border-radius:18px;max-width:520px}
+.hero.center.hero-search .sub,.hero.center.hero-search .reassure{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45)}
 .hero.center.hero-search .lower{justify-self:center}
 .hero-mini{justify-self:center;width:100%;max-width:980px;margin-top:0}
 .trust{align-items:center}
