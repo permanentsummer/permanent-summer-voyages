@@ -31,3 +31,12 @@
 2026-12-01	https://permanentsummervoyages.com/company-retreats/menorca/
 2026-12-01	https://permanentsummervoyages.com/company-retreats/lanzarote/
 2026-12-02	https://permanentsummervoyages.com/company-retreats/fuerteventura/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/genoa-the-italian-riviera/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/naples-the-amalfi-coast/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/sardinia/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/sicily/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/bologna-emilia-romagna/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/thessaloniki-halkidiki/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/evia/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/izmir-the-aegean-coast/
+2026-12-02	https://permanentsummervoyages.com/company-retreats/antalya-the-turkish-riviera/
