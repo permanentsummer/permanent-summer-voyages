@@ -42,3 +42,11 @@
 2026-12-02	https://permanentsummervoyages.com/company-retreats/antalya-the-turkish-riviera/
 2026-12-03	https://permanentsummervoyages.com/company-retreats/bodrum/
 2026-12-03	https://permanentsummervoyages.com/company-retreats/porto-douro/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/madeira/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/azores/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/seville/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/rome/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/milan-lake-como/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/puglia/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/vienna/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/prague/
