@@ -40,3 +40,5 @@
 2026-12-02	https://permanentsummervoyages.com/company-retreats/evia/
 2026-12-02	https://permanentsummervoyages.com/company-retreats/izmir-the-aegean-coast/
 2026-12-02	https://permanentsummervoyages.com/company-retreats/antalya-the-turkish-riviera/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/bodrum/
+2026-12-03	https://permanentsummervoyages.com/company-retreats/porto-douro/
