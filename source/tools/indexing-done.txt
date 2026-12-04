@@ -53,3 +53,10 @@
 2026-12-04	https://permanentsummervoyages.com/company-retreats/budapest/
 2026-12-04	https://permanentsummervoyages.com/company-retreats/belgrade-serbia/
 2026-12-04	https://permanentsummervoyages.com/company-retreats/split-croatian-islands/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/tbilisi-georgia/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/marrakech-agafay/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/taghazout/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/crete/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/peloponnese/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/cyclades-paros-naxos/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/krakow/
