@@ -50,3 +50,6 @@
 2026-12-03	https://permanentsummervoyages.com/company-retreats/puglia/
 2026-12-03	https://permanentsummervoyages.com/company-retreats/vienna/
 2026-12-03	https://permanentsummervoyages.com/company-retreats/prague/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/budapest/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/belgrade-serbia/
+2026-12-04	https://permanentsummervoyages.com/company-retreats/split-croatian-islands/
