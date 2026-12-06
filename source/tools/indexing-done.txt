@@ -60,3 +60,13 @@
 2026-12-04	https://permanentsummervoyages.com/company-retreats/peloponnese/
 2026-12-04	https://permanentsummervoyages.com/company-retreats/cyclades-paros-naxos/
 2026-12-04	https://permanentsummervoyages.com/company-retreats/krakow/
+2026-12-06	https://permanentsummervoyages.com/company-retreats/zakopane-the-tatras/
+2026-12-06	https://permanentsummervoyages.com/company-retreats/gdansk-sopot/
+2026-12-06	https://permanentsummervoyages.com/company-retreats/mauritius/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/lisbonne/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/ericeira/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/porto/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/madere/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/acores/
+2026-12-06	https://permanentsummervoyages.com/fr/retraites/majorque/
