@@ -25,6 +25,11 @@ MAP = {  # retreat slug -> venue cities ("X Area" is folded into "X"); "@Country
  "marseille":["Marseille"], "stuttgart":["Stuttgart"], "birmingham":["Birmingham"], "bruxelles":["Brussels"], "nice":["Nice"],
  "bordeaux":["Bordeaux"], "glasgow":["Glasgow"], "helsinki":["Helsinki"], "edimbourg":["Edinburgh"], "dublin":["Dublin"],
  "biarritz":["Biarritz"], "hambourg":["Hamburg"], "reykjavik":["Reykjavik"], "eindhoven":["Eindhoven"], "bucarest":["Bucharest"],
+ "lyon":["Lyon"], "toulouse":["Toulouse"], "lille":["Lille"], "cannes":["Cannes"], "geneve":["Geneva"], "lucerne":["Lucerne"],
+ "salzbourg":["Salzburg"], "cologne":["Cologne"], "dusseldorf":["Düsseldorf"], "heidelberg":["Heidelberg"], "hanovre":["Hannover"],
+ "turin":["Turin"], "brighton":["Brighton"], "copenhague":["Copenhagen"], "goteborg":["Gothenburg"], "malmo":["Malmo"],
+ "vilnius":["Vilnius"], "varsovie":["Warsaw"], "zagreb":["Zagreb"], "sofia":["Sofia"], "bansko":["Bansko"], "tivat":["Tivat"],
+ "malte":["@Malta"], "mexico":["CDMX"], "dubai":["Dubai"],
 }
 num = lambda s: int(re.sub(r"[^\d]", "", s) or 0)
 venues = []

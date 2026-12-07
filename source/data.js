@@ -276,7 +276,9 @@ window.RREGIONS = [
  { k:"nord", fr:"Pays nordiques", en:"Nordics" },
  { k:"ce", fr:"Europe centrale", en:"Central Europe" },
  { k:"ea", fr:"Balkans & au-delà", en:"Balkans & beyond" },
- { k:"far", fr:"Maroc & long-courrier", en:"Morocco & long-haul" }
+ { k:"far", fr:"Maroc & long-courrier", en:"Morocco & long-haul" },
+ { k:"me", fr:"Moyen-Orient", en:"Middle East" },
+ { k:"latam", fr:"Amérique latine", en:"Latin America" }
 ];
 
 /* s: slug · r: region · img: [hero, second] · vibe: short tags · prog: 3-day sample programme */
