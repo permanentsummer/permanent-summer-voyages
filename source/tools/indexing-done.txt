@@ -73,3 +73,12 @@
 2026-12-07	https://permanentsummervoyages.com/fr/retraites/barcelone/
 2026-12-07	https://permanentsummervoyages.com/fr/retraites/seville/
 2026-12-07	https://permanentsummervoyages.com/fr/retraites/rome/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/toscane/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/milan-come/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/pouilles/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/vienne/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/budapest/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/croatie/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/georgie/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/marrakech/
+2026-12-08	https://permanentsummervoyages.com/fr/retraites/taghazout/
