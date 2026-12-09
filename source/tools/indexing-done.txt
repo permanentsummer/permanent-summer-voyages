@@ -82,3 +82,13 @@
 2026-12-08	https://permanentsummervoyages.com/fr/retraites/georgie/
 2026-12-08	https://permanentsummervoyages.com/fr/retraites/marrakech/
 2026-12-08	https://permanentsummervoyages.com/fr/retraites/taghazout/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/athenes/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/crete/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/peloponnese/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/cyclades/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/cracovie/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/gdansk/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/ile-maurice/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/cascais/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/peniche/
+2026-12-09	https://permanentsummervoyages.com/fr/retraites/sesimbra/
