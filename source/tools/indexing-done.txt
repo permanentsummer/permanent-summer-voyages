@@ -92,3 +92,13 @@
 2026-12-09	https://permanentsummervoyages.com/fr/retraites/cascais/
 2026-12-09	https://permanentsummervoyages.com/fr/retraites/peniche/
 2026-12-09	https://permanentsummervoyages.com/fr/retraites/sesimbra/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/madrid/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/costa-brava/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/malaga/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/valence/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/tenerife/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/ibiza/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/gran-canaria/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/minorque/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/lanzarote/
+2026-12-11	https://permanentsummervoyages.com/fr/retraites/fuerteventura/
