@@ -102,3 +102,13 @@
 2026-12-11	https://permanentsummervoyages.com/fr/retraites/minorque/
 2026-12-11	https://permanentsummervoyages.com/fr/retraites/lanzarote/
 2026-12-11	https://permanentsummervoyages.com/fr/retraites/fuerteventura/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/riviera-italienne/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/naples-amalfi/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/sardaigne/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/sicile/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/bologne/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/thessalonique/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/eubee/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/izmir/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/antalya/
+2026-12-13	https://permanentsummervoyages.com/fr/retraites/bodrum/
