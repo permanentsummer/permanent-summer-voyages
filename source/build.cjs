@@ -82,7 +82,7 @@ const keys = ["home", "voyages", "comment", "partenaires", "retraites", ...RETRE
 function meta(key, lg) {
   const fr = lg === "fr", L = (a, b) => fr ? a : b;
   let title, desc, image = "hero_sandboard", crumbs = null, noindex = false;
-  if (key === "home") { title = L(`Séminaires d'entreprise dans le monde, vols compris | ${BRAND}`, `Company Retreats Worldwide, Flights Included | ${BRAND}`);
+  if (key === "home") { title = L(`${BRAND} | Séminaires d'entreprise, vols compris`, `${BRAND} | Company Retreats, Flights Included`);
     desc = L(`Séminaires et événements d'entreprise partout dans le monde : lieux, activités, hébergement et vol de chaque participant, même depuis des villes de départ différentes.`,
              `Plan company retreats anywhere in the world. We organise venues, activities, accommodation and every participant's flights, even from different departure cities.`); }
   else if (key === "voyages") { title = L("Voyages sur mesure, vols compris", "Tailor-made travel, flights included");
@@ -167,7 +167,7 @@ const agency = {
   name: BRAND, url: SITE_URL, logo: SITE_URL + "icon-512.png", image: SITE_URL + "img/team.jpg",
   telephone: CONFIG.phone.replace(/\s/g, ""), email: CONFIG.email, areaServed: "Worldwide",
   description: "Permanent Summer Voyages is an international company retreat planning business based in Portugal. It organises corporate retreats, team offsites, leadership retreats and incentive trips around the world, coordinating venues, accommodation, activities, transport and flights for participants departing from different cities.",
-  knowsLanguage: ["fr", "en"], parentOrganization: { "@type": "Organization", name: "Permanent Summer Lda" },
+  knowsLanguage: ["fr", "en"], parentOrganization: { "@type": "Organization", name: "Permanent Summer Lda", url: "https://permanentsummer.co/" },
   founder: [{ "@type": "Person", name: "Jennifer Kwo" }, { "@type": "Person", name: "Christopher Kwo" }],
   contactPoint: { "@type": "ContactPoint", telephone: CONFIG.phone.replace(/\s/g, ""), contactType: "customer service", availableLanguage: ["French", "English"] },
   sameAs: Object.values(CONFIG.social || {}).filter(Boolean),
