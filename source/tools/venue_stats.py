@@ -30,6 +30,11 @@ MAP = {  # retreat slug -> venue cities ("X Area" is folded into "X"); "@Country
  "turin":["Turin"], "brighton":["Brighton"], "copenhague":["Copenhagen"], "goteborg":["Gothenburg"], "malmo":["Malmo"],
  "vilnius":["Vilnius"], "varsovie":["Warsaw"], "zagreb":["Zagreb"], "sofia":["Sofia"], "bansko":["Bansko"], "tivat":["Tivat"],
  "malte":["@Malta"], "mexico":["CDMX"], "dubai":["Dubai"],
+ "bali":["Bali"], "austin":["Austin"], "tokyo":["Tokyo"], "riviera-maya":["Cancun","Riviera Maya","Playa Del Carmen","Tulum"],
+ "bangkok":["Bangkok"], "panama":["Panama City"], "porto-rico":["San Juan"], "bogota":["Bogota"], "new-york":["New York"],
+ "nashville":["Nashville"], "le-caire":["Cairo"], "sydney":["Sydney"], "auckland":["Auckland"], "punta-cana":["Punta Cana"],
+ "singapour":["@Singapore"], "phnom-penh":["Phnom Penh"], "koh-samui":["Koh Samui"], "melbourne":["Melbourne"], "taipei":["Taipei"],
+ "seoul":["Seoul"], "osaka":["Osaka"], "nha-trang":["Nha Trang"], "denver":["Denver"], "le-cap":["Cape Town"], "kuala-lumpur":["Kuala Lumpur"],
 }
 num = lambda s: int(re.sub(r"[^\d]", "", s) or 0)
 venues = []
