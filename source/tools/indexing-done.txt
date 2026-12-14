@@ -112,3 +112,13 @@
 2026-12-13	https://permanentsummervoyages.com/fr/retraites/izmir/
 2026-12-13	https://permanentsummervoyages.com/fr/retraites/antalya/
 2026-12-13	https://permanentsummervoyages.com/fr/retraites/bodrum/
+2026-12-14	https://permanentsummervoyages.com/fr/evenements/
+2026-12-14	https://permanentsummervoyages.com/events/
+2026-12-14	https://permanentsummervoyages.com/fr/evenements/seminaire-entreprise/
+2026-12-14	https://permanentsummervoyages.com/events/company-offsite/
+2026-12-14	https://permanentsummervoyages.com/fr/evenements/team-building/
+2026-12-14	https://permanentsummervoyages.com/events/team-building/
+2026-12-14	https://permanentsummervoyages.com/fr/evenements/seminaire-de-direction/
+2026-12-14	https://permanentsummervoyages.com/events/leadership-retreat/
+2026-12-14	https://permanentsummervoyages.com/fr/evenements/kick-off-commercial/
+2026-12-14	https://permanentsummervoyages.com/events/sales-kickoff/
