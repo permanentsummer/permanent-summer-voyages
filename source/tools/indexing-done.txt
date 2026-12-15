@@ -122,3 +122,4 @@
 2026-12-14	https://permanentsummervoyages.com/events/leadership-retreat/
 2026-12-14	https://permanentsummervoyages.com/fr/evenements/kick-off-commercial/
 2026-12-14	https://permanentsummervoyages.com/events/sales-kickoff/
+2026-12-15	https://permanentsummervoyages.com/fr/evenements/voyage-incentive/
