@@ -233,9 +233,20 @@ const body = (key, lg, root, r) => `
 `;
 
 /* ---------- write ---------- */
-/* clean previous build but keep photos and the custom-domain file */
+/* clean previous build but keep photos, the custom-domain file, and pages this build does not generate
+   (venue proposal pages in docs/venues and docs/proposal are published by a separate process: never delete them) */
+const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest"];
+const cleanDir = (rel) => {
+  const dir = path.join(OUT, rel);
+  for (const f of fs.readdirSync(dir)) {
+    const r = rel ? rel + "/" + f : f;
+    if (KEEP.includes(r)) continue;
+    if (KEEP.some(k => k.startsWith(r + "/"))) { cleanDir(r); continue; }
+    fs.rmSync(path.join(OUT, r), { recursive: true, force: true });
+  }
+};
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of fs.readdirSync(OUT)) if (!["img", "CNAME"].includes(f)) fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
+cleanDir("");
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "assets/style.css"), BASE_CSS + css.trim() + "\n");
 fs.writeFileSync(path.join(OUT, "assets/data.js"), dataJs);
