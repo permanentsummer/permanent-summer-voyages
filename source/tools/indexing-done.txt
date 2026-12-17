@@ -124,3 +124,12 @@
 2026-12-14	https://permanentsummervoyages.com/events/sales-kickoff/
 2026-12-15	https://permanentsummervoyages.com/fr/evenements/voyage-incentive/
 2026-12-17	https://permanentsummervoyages.com/events/incentive-trip/
+2026-12-17	https://permanentsummervoyages.com/fr/evenements/evenement-clients/
+2026-12-17	https://permanentsummervoyages.com/events/client-event/
+2026-12-17	https://permanentsummervoyages.com/blog/
+2026-12-17	https://permanentsummervoyages.com/blog/christmas-and-end-of-year-team-events/
+2026-12-17	https://permanentsummervoyages.com/blog/best-company-retreat-destinations-europe/
+2026-12-17	https://permanentsummervoyages.com/blog/best-company-retreat-planners-europe/
+2026-12-17	https://permanentsummervoyages.com/blog/company-offsite-statistics/
+2026-12-17	https://permanentsummervoyages.com/blog/company-offsite-trends-2027/
+2026-12-17	https://permanentsummervoyages.com/blog/company-offsite-vs-retreat-vs-seminar/
