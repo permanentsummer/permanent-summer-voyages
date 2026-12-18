@@ -413,7 +413,7 @@ body.overlay header.site:not(.solid) .hostlink{color:rgba(255,255,255,.85)}
 .stats b{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.05}
 .stats span{font-size:14px;color:var(--muted)}
 .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.size{display:flex;flex-direction:column;gap:14px;min-width:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--card)}
+.size{display:flex;flex-direction:column;gap:14px;min-width:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
 .size .ph{aspect-ratio:16/10;overflow:hidden}
 .size .b{padding:4px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .size .n{font-family:var(--display);font-size:32px;line-height:1}
@@ -745,6 +745,7 @@ header.site{transform:translateZ(0)}
 .bigsteps b{font-family:var(--head);font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.15}
 .bigsteps span{color:var(--muted)}
 .sx .ph,.hpin .ph{border-radius:22px;overflow:hidden}
+.sx .size .ph{border-radius:0}
 .sx .card,.hpin .card{border-radius:22px}
 /* pinned horizontal destinations */
 .hpin{position:relative}

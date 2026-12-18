@@ -250,7 +250,7 @@ window.PROGRAMS = [
  { r:"lisbonne", img:"act_nata", pax:40, nights:3, t:{fr:"Atelier pastel de nata à Belém, chasse au trésor dans les ruelles de l'Alfama, voilier au coucher du soleil sur le Tage.",en:"Pastel de nata workshop in Belém, treasure hunt through the lanes of Alfama, sunset sailing on the Tagus."}},
  { r:"rome", img:"act_pasta", pax:30, nights:3, t:{fr:"Cours de pâtes fraîches avec une cheffe romaine, Colisée en visite privée à l'ouverture, dîner dans le Trastevere.",en:"Fresh pasta class with a Roman chef, private Colosseum visit at opening time, dinner in Trastevere."}},
  { r:"toscane", img:"act_wine", pax:18, nights:4, t:{fr:"Dégustation de Chianti chez le vigneron, vélo électrique dans le Val d'Orcia, dîner long table au milieu des vignes.",en:"Chianti tasting with the winemaker, e-bikes through the Val d'Orcia, a long-table dinner among the vines."}},
- { r:"majorque", img:"act_boat", pax:20, nights:3, t:{fr:"Catamaran vers les criques, randonnée dans la Serra de Tramuntana, barbecue à la grande table d'un manoir majorquin.",en:"Catamaran to the coves, a hike in the Serra de Tramuntana, barbecue at the long table of a Mallorcan manor."}},
+ { r:"majorque", img:"act_yachtparty", pax:20, nights:3, t:{fr:"Fête privée en bateau dans les criques, randonnée dans la Serra de Tramuntana, barbecue à la grande table d'un manoir majorquin.",en:"Private boat party in the coves, a hike in the Serra de Tramuntana, barbecue at the long table of a Mallorcan manor."}},
  { r:"cracovie", img:"act_hunt", pax:50, nights:3, t:{fr:"Chasse au trésor dans la vieille ville, cours de pierogi, descente dans la mine de sel de Wieliczka.",en:"Old-town treasure hunt, pierogi cooking class, a trip down the Wieliczka salt mine."}}
 ];
 
