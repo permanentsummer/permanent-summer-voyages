@@ -282,16 +282,14 @@ function videoSection(){
 function home(){
   const featured = ["algarve","lisbonne","ericeira","majorque","athenes","toscane","marrakech","cracovie"].map(byR).filter(Boolean);
   return `
-  <section class="hero2 tone-light">
-    <div class="wrap h2grid">
-      <div class="h2text">
-        <span class="eyebrow">${t({fr:"Séminaires · Offsites · Team building",en:"Retreats · Offsites · Team building"})}</span>
-        <h1 class="display">${t({fr:"Vos séminaires d'entreprise, vols compris.",en:"Company retreats, flights included."})}</h1>
-        <p class="sub">${t({fr:"En Europe et partout dans le monde : le lieu, le programme et le vol de chaque participant, même depuis des villes différentes. Une seule équipe s'occupe de tout.",en:"In Europe and around the world: the venue, the programme and every participant's flight, even from different cities. One team handles it all."})}</p>
-        <div class="ctas"><a class="btn accent" href="#appel" data-track="hero_talk">${t(U.book)}</a><a class="btn ghost" href="#budget" data-track="hero_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
-        <p class="reassure">${t({fr:"Conseil personnalisé. Propositions sur mesure. Sans engagement.",en:"Personal advice. Tailored proposals. No commitment."})}</p>
-        <div class="h2pills">${EVENTS.map(e=>`<a href="#event-${e.k}">${t(e.n)}</a>`).join("")}</div>
-      </div>
+  <section class="hx tone-light">
+    <div class="wrap hx-top">
+      <span class="eyebrow">${t({fr:"Séminaires · Offsites · Team building",en:"Retreats · Offsites · Team building"})}</span>
+      <h1 class="hx-h1">${t({fr:"Vos séminaires d'entreprise,<br>vols compris.",en:"Company retreats,<br>flights included."})}</h1>
+      <p class="hx-sub">${t({fr:"Le lieu, le programme et le vol de chacun, depuis n'importe quelle ville. Une seule équipe pour tout.",en:"Venue, programme and everyone's flight, from any city. One team for everything."})}</p>
+      <div class="ctas"><a class="btn accent" href="#appel" data-track="hero_talk">${t(U.book)}</a><a class="btn ghost" href="#budget" data-track="hero_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
+    </div>
+    <div class="hx-band" data-scale>
       <div class="h2media">
         ${(() => {
           const A = {act_surfteam:{fr:"Une équipe part surfer",en:"A team heading out to surf"},act_surfgroup:{fr:"Session de surf en groupe au coucher du soleil",en:"Group surf session at sunset"},act_desert:{fr:"Balade à dos de chameau dans les dunes",en:"Camel ride across the dunes"},act_canyon:{fr:"Canyoning en équipe",en:"Canyoning as a team"},act_rowing:{fr:"Une équipe rame ensemble en mer",en:"A team rowing together at sea"},act_kayak:{fr:"Sortie en kayak",en:"Kayak outing"},act_cleanup:{fr:"Nettoyage de plage en équipe",en:"Team beach clean-up"},act_boat:{fr:"Sortie en catamaran",en:"Catamaran trip"},act_yoga:{fr:"Yoga au coucher du soleil",en:"Sunset yoga"},team_sail:{fr:"Une équipe à la voile",en:"A team out sailing"}};
@@ -313,91 +311,90 @@ function home(){
     </div>
   </section>
 
-  <section class="section tone-dark"><div class="wrap">
-    <div class="split trust">
-      <div class="text">
-        <span class="eyebrow">${t({fr:"Qui organise votre séminaire",en:"Who plans your retreat"})}</span>
-        <h2 class="h2">${t({fr:"L'expertise du voyage, l'expérience de l'hôtellerie, une seule équipe.",en:"Travel expertise. Hospitality experience. One team."})}</h2>
-        <p class="lede">${t({fr:"Des décennies d'expérience en agence de voyage et une expertise de l'hôtellerie internationale, réunies pour organiser votre séminaire de la première idée jusqu'au retour de chacun.",en:"Decades of travel experience and international hospitality expertise, brought together to organise company retreats from the first idea until everyone is home."})}</p>
-        <a class="link" href="#a-propos">${t({fr:"Rencontrer l'équipe",en:"Meet the team"})}</a>
-      </div>
-      <div>${statsBar()}<p class="note" style="margin-top:14px">${t({fr:"Disponibles du lundi au samedi pour préparer votre projet, assistance voyage 7j/7 pendant le séminaire.",en:"Available Monday to Saturday to plan your project, with travel support 7 days a week during the retreat."})}</p></div>
+  <section class="sx tone-light"><div class="wrap">
+    <div class="sx-head center"><span class="eyebrow">${t({fr:"Qui organise votre séminaire",en:"Who plans your retreat"})}</span><h2 class="hx-h2">${t({fr:"Expertise voyage.<br>Culture hôtelière.",en:"Travel expertise.<br>Hospitality DNA."})}</h2></div>
+    <div class="kpis">
+      <div><b data-count="2500" data-suffix="+">2,500+</b><span>${t({fr:"hôtels, villas et lieux",en:"hotels, villas and venues"})}</span></div>
+      <div><b data-count="200" data-suffix="+">200+</b><span>${t({fr:"destinations",en:"destinations"})}</span></div>
+      <div><b data-count="35">35</b><span>${t({fr:"ans d'expertise voyage",en:"years of travel expertise"})}</span></div>
+      <div><b>1</b><span>${t({fr:"seul contact, du lieu aux vols",en:"contact, from venue to flights"})}</span></div>
     </div>
+    <p class="note center" style="margin-top:22px"><a class="link" href="#a-propos">${t({fr:"Rencontrer l'équipe",en:"Meet the team"})}</a></p>
   </div></section>
 
-  <section class="section tone-teal"><div class="wrap split problem">
-    <div class="text">
+  <section class="sx tone-dark"><div class="wrap split problem">
+    <div class="text sticky">
       <span class="eyebrow">${t({fr:"Le problème que nous réglons",en:"The problem we solve"})}</span>
-      <h2 class="h2">${t({fr:"Faire venir tout le monde au même endroit ne devrait pas être un second métier.",en:"Getting everyone to the same destination shouldn't be another full-time job."})}</h2>
-      <p class="lede">${t({fr:"Une entreprise, cinq villes de départ, un seul séminaire. Nous coordonnons les vols, les heures d'arrivée, les transferts, l'hébergement et le programme, pour que toute l'équipe arrive le même jour, au même endroit.",en:"One company. Five departure cities. One coordinated retreat. We coordinate the flights, arrival times, transfers, accommodation and programme, so the whole team lands on the same day, in the same place."})}</p>
+      <h2 class="hx-h2">${t({fr:"Cinq villes.<br>Une seule arrivée.",en:"Five cities.<br>One arrival."})}</h2>
+      <p class="lede">${t({fr:"Vols, horaires, transferts : nous coordonnons tout pour que l'équipe atterrisse le même jour, au même endroit.",en:"Flights, timings, transfers: we line it all up so the whole team lands the same day, in the same place."})}</p>
       <ul class="inc">
-        <li>${t({fr:"Le vol de chaque participant, depuis sa propre ville",en:"Every participant's flight, from their own city"})}</li>
-        <li>${t({fr:"Des arrivées regroupées et des transferts calés sur les vols",en:"Grouped arrivals and transfers timed to the flights"})}</li>
-        <li>${t({fr:"Un seul budget et un seul interlocuteur",en:"One budget and one point of contact"})}</li>
+        <li>${t({fr:"Le vol de chacun, depuis sa ville",en:"Everyone's flight, from their own city"})}</li>
+        <li>${t({fr:"Transferts calés sur les arrivées",en:"Transfers timed to arrivals"})}</li>
+        <li>${t({fr:"Un budget, un interlocuteur",en:"One budget, one contact"})}</li>
       </ul>
     </div>
-    <div>${routeDiagram()}<p class="note" style="text-align:center">${t({fr:"Exemple illustratif : Londres, Paris, Berlin, Amsterdam et Lisbonne vers un même séminaire.",en:"Illustrative example: London, Paris, Berlin, Amsterdam and Lisbon to one retreat."})}</p></div>
+    <div>${routeDiagram()}<p class="note" style="text-align:center">${t({fr:"Exemple illustratif.",en:"Illustrative example."})}</p></div>
   </div></section>
 
-  <section class="section tone-light"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"Comment ça marche",en:"How it works"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Trois étapes, une seule équipe",en:"Three steps, one team"})}</h2></div><a class="link" href="#comment">${t({fr:"Le détail du processus",en:"The full process"})}</a></div>
-    <ol class="steps three">
-      <li><b>${t({fr:"Parlez-nous de votre équipe",en:"Tell us about your team"})}</b><span>${t({fr:"Taille du groupe, villes de départ, idées de destination, dates, objectifs et budget.",en:"Group size, departure cities, destination ideas, dates, objectives and budget."})}</span></li>
-      <li><b>${t({fr:"Recevez des propositions sur mesure",en:"Receive tailored proposals"})}</b><span>${t({fr:"Destinations, lieux, programme, vols et budget transparent par personne.",en:"Destinations, venues, programme, flights and a transparent budget per person."})}</span></li>
-      <li><b>${t({fr:"Nous organisons tout",en:"We organise everything"})}</b><span>${t({fr:"Prestataires, vols, hébergement, activités et assistance pendant le voyage.",en:"Suppliers, flights, accommodation, activities and support during the trip."})}</span></li>
+  <section class="sx tone-grey"><div class="wrap">
+    <div class="sx-head"><span class="eyebrow">${t({fr:"Comment ça marche",en:"How it works"})}</span><h2 class="hx-h2">${t({fr:"Trois étapes.<br>Zéro casse-tête.",en:"Three steps.<br>Zero hassle."})}</h2></div>
+    <ol class="bigsteps">
+      <li><em>01</em><b>${t({fr:"Parlez-nous de l'équipe",en:"Tell us about your team"})}</b><span>${t({fr:"Taille, villes de départ, dates, budget.",en:"Size, departure cities, dates, budget."})}</span></li>
+      <li><em>02</em><b>${t({fr:"Recevez vos propositions",en:"Get tailored proposals"})}</b><span>${t({fr:"Lieux, programme, vols, prix par personne.",en:"Venues, programme, flights, price per person."})}</span></li>
+      <li><em>03</em><b>${t({fr:"On s'occupe du reste",en:"We handle the rest"})}</b><span>${t({fr:"Réservations, logistique, assistance 7j/7.",en:"Bookings, logistics, 7-day support."})}</span></li>
     </ol>
+    <p style="margin-top:28px"><a class="link" href="#comment">${t({fr:"Le détail du processus",en:"The full process"})}</a></p>
   </div></section>
 
-  <section class="section tone-dark" style="padding-top:64px"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"Pour toutes les tailles d'équipe",en:"For every team size"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Quelle est la taille de votre équipe ?",en:"How big is your team?"})}</h2></div></div>
+  <section class="sx tone-light"><div class="wrap">
+    <div class="sx-head"><span class="eyebrow">${t({fr:"Pour toutes les tailles d'équipe",en:"For every team size"})}</span><h2 class="hx-h2">${t({fr:"De 10 à 300+<br>participants.",en:"From 10 to 300+<br>people."})}</h2></div>
     ${sizeCards()}
   </div></section>
 
-  <section class="section tone-light"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"En Europe et dans le monde",en:"Europe and worldwide"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Des lieux qui font naître les idées",en:"Places that spark ideas"})}</h2><p class="note" style="margin-top:8px">${t({fr:"De l'Europe, notre terrain le plus fourni aujourd'hui, aux destinations long-courrier.",en:"From Europe, our strongest portfolio today, to long-haul destinations."})}</p></div><a class="link" href="#retraites">${t(U.allRetreats)} (${RETREATS.length})</a></div>
-    <div class="grid">${featured.map(retreatCard).join("")}</div>
+  <section class="hpin tone-dark" data-hpin><div class="hpin-stick">
+    <div class="wrap sx-head row"><div><span class="eyebrow">${t({fr:"En Europe et dans le monde",en:"Europe and worldwide"})}</span><h2 class="hx-h2">${t({fr:"Des lieux qui<br>font naître les idées.",en:"Places that<br>spark ideas."})}</h2></div><a class="link" href="#retraites">${t(U.allRetreats)} (${RETREATS.length})</a></div>
+    <div class="hpin-track">${featured.map(retreatCard).join("")}</div>
   </div></section>
 
-  <section class="section tone-teal"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t(U.events)}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Un format pour chaque objectif",en:"A format for every goal"})}</h2></div><a class="link" href="#evenements">${t({fr:"Tous les événements",en:"All events"})}</a></div>
+  <section class="sx tone-light"><div class="wrap">
+    <div class="sx-head row"><div><span class="eyebrow">${t(U.events)}</span><h2 class="hx-h2">${t({fr:"Un format<br>pour chaque objectif.",en:"A format<br>for every goal."})}</h2></div><a class="link" href="#evenements">${t({fr:"Tous les événements",en:"All events"})}</a></div>
     ${eventTiles()}
   </div></section>
 
-  <section class="section tone-dark"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"Exemples de programmes",en:"Example retreat programmes"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Ce que nous pourrions créer pour votre équipe",en:"An idea of what we could create for your team"})}</h2></div><a class="link" href="#activites">${t(U.lib)}</a></div>
+  <section class="sx tone-grey"><div class="wrap">
+    <div class="sx-head row"><div><span class="eyebrow">${t({fr:"Exemples de programmes",en:"Example programmes"})}</span><h2 class="hx-h2">${t({fr:"Imaginez votre<br>prochain séminaire.",en:"Picture your<br>next retreat."})}</h2></div><a class="link" href="#activites">${t(U.lib)}</a></div>
     <div class="acts">${(window.PROGRAMS||[]).map(g=>{ const r = byR(g.r); return r ? `<a class="act" href="#retraite-${r.s}"><div class="ph">${img(g.img, t(r.n))}</div><span class="eyebrow">${t(r.n)} · ${g.pax} ${t({fr:"personnes",en:"people"})} · ${g.nights} ${t({fr:"nuits",en:"nights"})}</span><p style="color:var(--ink)">${t(g.t)}</p><span class="link" style="align-self:flex-start">${t({fr:"Voir la destination",en:"See the destination"})}</span></a>` : ""; }).join("")}</div>
-    <p class="note" style="margin-top:18px">${t({fr:"Programmes d'exemple pour vous inspirer : chaque séminaire est construit sur mesure.",en:"Sample programmes for inspiration: every retreat is built to measure."})}</p>
+    <p class="note" style="margin-top:18px">${t({fr:"Exemples pour vous inspirer : chaque séminaire est sur mesure.",en:"Examples for inspiration: every retreat is made to measure."})}</p>
   </div></section>
 
-  <section class="section tone-light"><div class="wrap split">
+  <section class="sx tone-dark"><div class="wrap split">
     <div class="text">
       <span class="eyebrow">${t({fr:"Ce qui nous différencie",en:"What makes us different"})}</span>
-      <h2 class="h2">${t({fr:"Les autres agences s'arrêtent au lieu. Nous réservons aussi les vols.",en:"Other agencies stop at the venue. We book the flights too."})}</h2>
+      <h2 class="hx-h2">${t({fr:"Les autres s'arrêtent au lieu.<br>Nous réservons aussi les vols.",en:"Others stop at the venue.<br>We book the flights too."})}</h2>
       <ul class="inc">
-        <li>${t({fr:"Le vol de chaque participant, même depuis des villes différentes",en:"Every participant's flight, including from different departure cities"})}</li>
-        <li>${t({fr:"Des arrivées et des transferts coordonnés",en:"Coordinated arrivals and transfers"})}</li>
-        <li>${t({fr:"Un budget transparent par personne, organisation comprise",en:"One transparent budget per person, planning included"})}</li>
-        <li>${t({fr:"Une assistance voyage personnelle pendant tout le séjour",en:"Personal travel assistance throughout the trip"})}</li>
+        <li>${t({fr:"Le vol de chacun, même depuis plusieurs villes",en:"Everyone's flight, even from several cities"})}</li>
+        <li>${t({fr:"Arrivées et transferts coordonnés",en:"Coordinated arrivals and transfers"})}</li>
+        <li>${t({fr:"Un prix par personne, organisation comprise",en:"One price per person, planning included"})}</li>
+        <li>${t({fr:"Une vraie personne joignable pendant le voyage",en:"A real person to call during the trip"})}</li>
       </ul>
       <a class="link" href="#comment">${t(U.how)}</a>
     </div>
-    <div class="media ph">${img("team_sail", t({fr:"Équipe en voilier pendant un séminaire d'entreprise",en:"Team sailing during a company retreat"}))}</div>
+    <div class="media ph" data-parallax>${img("team_sail", t({fr:"Équipe en voilier pendant un séminaire d'entreprise",en:"Team sailing during a company retreat"}))}</div>
   </div></section>
 
   ${videoSection()}
 
-  <section class="section tone-dark"><div class="wrap split faqsplit">
-    <div class="text"><span class="eyebrow">FAQ</span><h2 class="h2">${t({fr:"Vos questions, nos réponses",en:"Your questions, answered"})}</h2><p class="lede">${t({fr:"Une autre question ? Parlons-en directement.",en:"Another question? Let's talk it through."})}</p><a class="link" href="#appel">${t(U.book)}</a></div>
+  <section class="sx tone-light"><div class="wrap split faqsplit">
+    <div class="text"><span class="eyebrow">FAQ</span><h2 class="hx-h2">${t({fr:"Vos questions,<br>nos réponses.",en:"Your questions,<br>answered."})}</h2><p class="lede">${t({fr:"Une autre question ? Parlons-en.",en:"Another question? Let's talk."})}</p><a class="link" href="#appel">${t(U.book)}</a></div>
     ${homeFaq()}
   </div></section>
 
-  <section class="section tone-teal"><div class="wrap finalcta">
-    <h2 class="h2">${t({fr:"Votre prochain séminaire commence par une conversation.",en:"Your next company retreat starts with one conversation."})}</h2>
-    <p class="lede">${t({fr:"Parlez-nous de votre équipe, de vos idées de destination et de vos objectifs. Nous construisons l'expérience qui vous ressemble, avec une seule équipe pour tout gérer, des vols aux derniers détails.",en:"Tell us about your team, your destination ideas and what you want to achieve. We'll help you build the right experience, with one team handling everything from flights to the final details."})}</p>
+  <section class="sx tone-dark fin"><div class="wrap finalcta">
+    <h2 class="hx-h1">${t({fr:"Votre prochain séminaire<br>commence ici.",en:"Your next retreat<br>starts here."})}</h2>
+    <p class="lede">${t({fr:"Une conversation, et nous nous occupons du reste.",en:"One conversation, and we take care of the rest."})}</p>
     <div class="ctas"><a class="btn accent" href="#appel" data-track="final_talk">${t(U.book)}</a><a class="btn ghost" href="#budget" data-track="final_budget">${t({fr:"Estimer mon budget",en:"Estimate my budget"})}</a></div>
   </div></section>`;
 }
-
 function voyagesHome(){
   const hot = (window.HOT || []).map(byS).filter(Boolean).slice(0,6);
   return `
@@ -1483,7 +1480,7 @@ function route(){
 let lastKey = null;
 function initReveal(){
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const els = document.querySelectorAll("main .section .head, main .section .split > *, main .section .wrap > h2, main .section .wrap > .lede, main .steps > li, main .sizes > *, main .evtiles > *, main .grid > *, main .faq details, main .finalcta > *, main .cv-cities li, main .cv-venue");
+  const els = document.querySelectorAll("main .section .head, main .section .split > *, main .section .wrap > h2, main .section .wrap > .lede, main .steps > li, main .sizes > *, main .evtiles > *, main .grid > *, main .faq details, main .finalcta > *, main .cv-cities li, main .cv-venue, main .sx-head, main .kpis > *, main .bigsteps > li, main .acts > *");
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   els.forEach((el, i) => {
     const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
@@ -1506,6 +1503,37 @@ function initHeroSlides(){
     n++;
   }, 1800);
 }
+let scrollFx = null;
+function initScrollFx(){
+  if (scrollFx) window.removeEventListener("scroll", scrollFx);
+  const reduce = !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const band = document.querySelector("[data-scale]"), pins = [...document.querySelectorAll("[data-hpin]")], par = [...document.querySelectorAll("[data-parallax]")];
+  const desk = () => innerWidth > 900;
+  const sizePins = () => pins.forEach(p => { const tr = p.querySelector(".hpin-track"); p.style.height = desk() ? (innerHeight + Math.max(0, tr.scrollWidth - innerWidth + 120)) + "px" : ""; });
+  sizePins(); window.addEventListener("resize", sizePins);
+  /* count-up numbers */
+  const nums = document.querySelectorAll("[data-count]");
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = v.toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }), { threshold: .6 });
+    nums.forEach(n => io.observe(n));
+  }
+  if (reduce) return;
+  let ticking = false;
+  const run = () => { ticking = false; const vh = innerHeight;
+    if (band) { const r = band.getBoundingClientRect(), k = Math.min(1, Math.max(0, (vh - r.top) / vh)); band.style.transform = `scale(${0.9 + 0.1 * k})`; }
+    pins.forEach(p => { const tr = p.querySelector(".hpin-track"); if (!desk()) { tr.style.transform = ""; return; }
+      const r = p.getBoundingClientRect(), max = p.offsetHeight - vh, k = Math.min(1, Math.max(0, -r.top / (max || 1)));
+      tr.style.transform = `translateX(${-k * Math.max(0, tr.scrollWidth - innerWidth + 120)}px)`; });
+    par.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      el.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.08).toFixed(1) + "px"); });
+  };
+  scrollFx = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  window.addEventListener("scroll", scrollFx, { passive: true }); run();
+}
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;
@@ -1520,6 +1548,7 @@ function render(keepScroll){
   initSteppers();
   initReveal();
   initHeroSlides();
+  initScrollFx();
 }
 let scrollTick = false, wasSolid = null;
 function onScroll(){
@@ -1765,6 +1794,7 @@ if (STATIC && document.getElementById("app").children.length){
   initSteppers();
   initReveal();
   initHeroSlides();
+  initScrollFx();
 } else render();
 loadCalendly();
 window.PSV = { render, pathFor, urlFor, slugify, destSlug, THEME_SLUG, PAGES };
