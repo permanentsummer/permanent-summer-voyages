@@ -314,6 +314,8 @@ function home(){
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true"><div class="mq-track">${(() => { const w = ["Algarve","Lisbon","Mallorca","Marrakech","Athens","Tuscany","Istanbul","Ericeira","Seville","Split","Madeira","Crete"].map(x=>`<span>${x}</span><i>✦</i>`).join(""); return w + w; })()}</div></div>
+
   <section class="sx tone-light"><div class="wrap">
     <div class="sx-head center"><span class="eyebrow">${t({fr:"Qui organise votre séminaire",en:"Who plans your retreat"})}</span><h2 class="hx-h2">${t({fr:"Expertise voyage.<br>Culture hôtelière.",en:"Travel expertise.<br>Hospitality DNA."})}</h2></div>
     <div class="kpis">
@@ -1544,6 +1546,27 @@ document.addEventListener("click", e => {
   f.classList.add("playing"); v.controls = true; v.muted = false; v.play().catch(() => {});
 });
 document.addEventListener("play", e => { const f = e.target.closest && e.target.closest("[data-film]"); if (f) f.classList.add("playing"); }, true);
+function initMotionPack(){
+  if (!("IntersectionObserver" in window) || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* split big headings into lines (on <br>) and slide each line up */
+  const hs = document.querySelectorAll("main .hx-h2, main .hx-h1");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("lines-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  hs.forEach(h => {
+    if (h.dataset.split) return; h.dataset.split = 1;
+    h.classList.remove("rv"); h.style.removeProperty("--d");
+    const parts = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = parts.map((p, i) => `<span class="ln"><span style="--ld:${i * 110}ms">${p}</span></span>`).join("");
+    if (h.closest(".hx-top")) requestAnimationFrame(() => h.classList.add("lines-in")); else io.observe(h);
+  });
+  /* wipe-in for card images */
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("main .size .ph, main .act .ph, main .evtiles > a .ph, main [data-parallax]").forEach((ph, i) => {
+    const sib = ph.closest("a,div.media") ? [...ph.closest("a,div.media").parentElement.children].indexOf(ph.closest("a,div.media")) : 0;
+    ph.classList.add("wipe"); ph.style.setProperty("--d", (Math.max(0, sib) % 4) * 120 + "ms"); io2.observe(ph);
+  });
+  /* steps slide in from the right */
+  document.querySelectorAll("main .bigsteps > li.rv").forEach(li => li.classList.add("rv-x"));
+}
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;
@@ -1559,6 +1582,7 @@ function render(keepScroll){
   initReveal();
   initHeroSlides();
   initScrollFx();
+  initMotionPack();
 }
 let scrollTick = false, wasSolid = null;
 function onScroll(){
@@ -1805,6 +1829,7 @@ if (STATIC && document.getElementById("app").children.length){
   initReveal();
   initHeroSlides();
   initScrollFx();
+  initMotionPack();
 } else render();
 loadCalendly();
 window.PSV = { render, pathFor, urlFor, slugify, destSlug, THEME_SLUG, PAGES };
