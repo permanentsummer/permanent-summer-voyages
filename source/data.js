@@ -757,7 +757,9 @@ window.HOMEFAQ = [
 /* ---------- VIDEOS (home page video section) ----------
    The section stays hidden until at least one real video is listed here. Never add placeholder videos.
    { src:"videos/file.mp4", poster:"img/file.jpg", vertical:true|false, t:{fr:"…",en:"…"}, sample:true if it is a concept, not a real event } */
-window.VIDEOS = [];
+window.VIDEOS = [
+  { src:"videos/psv-promo.mp4", poster:"img/psv-promo-cover.jpg", t:{fr:"Permanent Summer Voyages : votre séminaire, vols compris",en:"Permanent Summer Voyages: your company retreat, flights included"} }
+];
 
 /* ======================================================================
    BUDGET CALCULATOR: pricing configuration + calculation engine

@@ -271,12 +271,15 @@ function homeFaq(){
   return `<div class="faq">${F.map(([q,a])=>`<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("")}</div>`;
 }
 function videoSection(){
-  /* stays hidden until real videos are added to window.VIDEOS in data.js */
-  const V = (window.VIDEOS || []).filter(v => v && v.src && v.poster);
-  if (!V.length) return "";
-  return `<section class="section"><div class="wrap">
-    <div class="head"><div><span class="eyebrow">${t({fr:"En vidéo",en:"On video"})}</span><h2 class="h2" style="margin-top:10px">${t({fr:"Inspirez-vous. Votre prochain séminaire commence ici.",en:"Get inspired. Your next retreat starts here."})}</h2></div></div>
-    <div class="vids">${V.map(v=>`<figure class="vid ${v.vertical?"v":""}"><video controls muted playsinline preload="none" poster="${ROOT}${esc(v.poster)}"><source src="${ROOT}${esc(v.src)}" type="video/mp4"></video><figcaption>${esc(t(v.t))}${v.sample?` · <span class="note">${t({fr:"Exemple de concept",en:"Sample concept"})}</span>`:""}</figcaption></figure>`).join("")}</div>
+  /* stays hidden until a real video is listed in window.VIDEOS (data.js). Never placeholders. */
+  const v = (window.VIDEOS || []).find(v => v && v.src && v.poster);
+  if (!v) return "";
+  return `<section class="sx tone-grey film"><div class="wrap">
+    <div class="sx-head center"><span class="eyebrow">${t({fr:"En vidéo",en:"Watch"})}</span><h2 class="hx-h2">${t({fr:"Votre séminaire,<br>en une minute.",en:"Your retreat,<br>in one minute."})}</h2></div>
+    <figure class="film-frame" data-film>
+      <video playsinline preload="none" poster="${ROOT}${esc(v.poster)}" aria-label="${esc(t(v.t))}"><source src="${ROOT}${esc(v.src)}" type="video/mp4"></video>
+      <button class="film-play" type="button" aria-label="${t({fr:"Lire la vidéo",en:"Play the video"})}" data-track="video_play"><i><span></span></i>${t({fr:"Voir le film",en:"Watch the film"})} · 0:56</button>
+    </figure>
   </div></section>`;
 }
 function home(){
@@ -321,6 +324,8 @@ function home(){
     </div>
     <p class="note center" style="margin-top:22px"><a class="link" href="#a-propos">${t({fr:"Rencontrer l'équipe",en:"Meet the team"})}</a></p>
   </div></section>
+
+  ${videoSection()}
 
   <section class="sx tone-dark"><div class="wrap split problem">
     <div class="text sticky">
@@ -382,7 +387,6 @@ function home(){
     <div class="media ph" data-parallax>${img("team_sail", t({fr:"Équipe en voilier pendant un séminaire d'entreprise",en:"Team sailing during a company retreat"}))}</div>
   </div></section>
 
-  ${videoSection()}
 
   <section class="sx tone-light"><div class="wrap split faqsplit">
     <div class="text"><span class="eyebrow">FAQ</span><h2 class="hx-h2">${t({fr:"Vos questions,<br>nos réponses.",en:"Your questions,<br>answered."})}</h2><p class="lede">${t({fr:"Une autre question ? Parlons-en.",en:"Another question? Let's talk."})}</p><a class="link" href="#appel">${t(U.book)}</a></div>
@@ -1534,6 +1538,12 @@ function initScrollFx(){
   scrollFx = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
   window.addEventListener("scroll", scrollFx, { passive: true }); run();
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".film-play"); if (!b) return;
+  const f = b.closest("[data-film]"), v = f.querySelector("video");
+  f.classList.add("playing"); v.controls = true; v.muted = false; v.play().catch(() => {});
+});
+document.addEventListener("play", e => { const f = e.target.closest && e.target.closest("[data-film]"); if (f) f.classList.add("playing"); }, true);
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;

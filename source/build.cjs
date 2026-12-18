@@ -235,7 +235,7 @@ const body = (key, lg, root, r) => `
 /* ---------- write ---------- */
 /* clean previous build but keep photos, the custom-domain file, and pages this build does not generate
    (venue proposal pages in docs/venues and docs/proposal are published by a separate process: never delete them) */
-const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest"];
+const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest", "videos"];
 const cleanDir = (rel) => {
   const dir = path.join(OUT, rel);
   for (const f of fs.readdirSync(dir)) {
