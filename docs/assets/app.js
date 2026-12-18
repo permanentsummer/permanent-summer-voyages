@@ -314,8 +314,6 @@ function home(){
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="mq-track">${(() => { const w = ["Algarve","Lisbon","Mallorca","Marrakech","Athens","Tuscany","Istanbul","Ericeira","Seville","Split","Madeira","Crete"].map(x=>`<span>${x}</span><i>✦</i>`).join(""); return w + w; })()}</div></div>
-
   <section class="sx tone-light"><div class="wrap">
     <div class="sx-head center"><span class="eyebrow">${t({fr:"Qui organise votre séminaire",en:"Who plans your retreat"})}</span><h2 class="hx-h2">${t({fr:"Expertise voyage.<br>Culture hôtelière.",en:"Travel expertise.<br>Hospitality DNA."})}</h2></div>
     <div class="kpis">
