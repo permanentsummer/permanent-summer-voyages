@@ -340,7 +340,7 @@ function home(){
         <li>${t({fr:"Un budget, un interlocuteur",en:"One budget, one contact"})}</li>
       </ul>
     </div>
-    <div>${routeDiagram()}<p class="note" style="text-align:center">${t({fr:"Exemple illustratif.",en:"Illustrative example."})}</p></div>
+    <div>${routeDiagram()}</div>
   </div></section>
 
   <section class="sx tone-grey"><div class="wrap">
