@@ -293,11 +293,14 @@ function home(){
         <div class="h2pills">${EVENTS.map(e=>`<a href="#event-${e.k}">${t(e.n)}</a>`).join("")}</div>
       </div>
       <div class="h2media">
-        ${(window.HERO_VIDEO && window.HERO_VIDEO.src && window.HERO_VIDEO.poster)
-          ? `<div class="m1 ph"><video autoplay muted loop playsinline preload="metadata" poster="${ROOT}${esc(window.HERO_VIDEO.poster)}"><source src="${ROOT}${esc(window.HERO_VIDEO.src)}" type="video/mp4"></video></div>`
-          : `<div class="m1 ph">${img("hero_sandboard", t({fr:"Une équipe fait du sandboard sur les dunes",en:"A team sandboarding on the dunes"}), true)}</div>`}
-        <div class="m2 ph">${img("act_surf", t({fr:"Session de surf pendant un séminaire",en:"Surf session during a retreat"}))}</div>
-        <div class="m3 ph">${img("grp_sunset", t({fr:"Une équipe réunie au coucher du soleil",en:"A team together at sunset"}))}</div>
+        ${(() => {
+          const A = {act_surfteam:{fr:"Une équipe part surfer",en:"A team heading out to surf"},act_surfgroup:{fr:"Session de surf en groupe au coucher du soleil",en:"Group surf session at sunset"},act_desert:{fr:"Balade à dos de chameau dans les dunes",en:"Camel ride across the dunes"},act_canyon:{fr:"Canyoning en équipe",en:"Canyoning as a team"},act_rowing:{fr:"Une équipe rame ensemble en mer",en:"A team rowing together at sea"},act_kayak:{fr:"Sortie en kayak",en:"Kayak outing"},act_cleanup:{fr:"Nettoyage de plage en équipe",en:"Team beach clean-up"},act_boat:{fr:"Sortie en catamaran",en:"Catamaran trip"},act_yoga:{fr:"Yoga au coucher du soleil",en:"Sunset yoga"},team_sail:{fr:"Une équipe à la voile",en:"A team out sailing"}};
+          const slots = [["act_surfteam","act_surfgroup","act_desert","act_canyon"],["act_rowing","act_kayak","act_cleanup"],["act_boat","act_yoga","team_sail"]];
+          const hv = window.HERO_VIDEO && window.HERO_VIDEO.src && window.HERO_VIDEO.poster;
+          return slots.map((list,i) => `<div class="m${i+1} ph slides">${(i===0 && hv)
+            ? `<video class="on" autoplay muted loop playsinline preload="metadata" poster="${ROOT}${esc(window.HERO_VIDEO.poster)}"><source src="${ROOT}${esc(window.HERO_VIDEO.src)}" type="video/mp4"></video>`
+            : list.map((k,j) => img(k, t(A[k]), i===0 && j===0).replace("<img ", `<img class="${j? "" : "on"}" `)).join("")}</div>`).join("");
+        })()}
       </div>
     </div>
     <div class="wrap">
@@ -1489,6 +1492,20 @@ function initReveal(){
     io.observe(el);
   });
 }
+let heroTimer = null;
+function initHeroSlides(){
+  clearInterval(heroTimer);
+  const slots = [...document.querySelectorAll(".h2media .slides")].filter(s => s.querySelectorAll("img").length > 1);
+  if (!slots.length || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let n = 0;
+  heroTimer = setInterval(() => {
+    if (!document.body.contains(slots[0])) return clearInterval(heroTimer);
+    const s = slots[n % slots.length], imgs = [...s.querySelectorAll("img")];
+    const i = imgs.findIndex(x => x.classList.contains("on"));
+    imgs[i].classList.remove("on"); imgs[(i + 1) % imgs.length].classList.add("on");
+    n++;
+  }, 1800);
+}
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;
@@ -1502,6 +1519,7 @@ function render(keepScroll){
   if (r.key === "appel") mountCalendly();
   initSteppers();
   initReveal();
+  initHeroSlides();
 }
 let scrollTick = false, wasSolid = null;
 function onScroll(){
@@ -1745,6 +1763,8 @@ if (STATIC && document.getElementById("app").children.length){
   onScroll();
   if (lastKey === "appel") mountCalendly();
   initSteppers();
+  initReveal();
+  initHeroSlides();
 } else render();
 loadCalendly();
 window.PSV = { render, pathFor, urlFor, slugify, destSlug, THEME_SLUG, PAGES };
