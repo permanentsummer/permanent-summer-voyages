@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Your proposal | Permanent Summer Voyages</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--deep:#0b4744;--teal:#1f7a72;--acc:#3E9E91;--sand:#f6efe4;--cream:#fbf8f2;--sun:#f2c14e;--ink:#1d2321;--muted:#6b7a77;--disp:"Bodoni Moda",Didot,Georgia,serif;--body:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--body);font-weight:300;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px max(20px,5vw);border-bottom:1px solid #e9e2d5;background:#fff}
+.logo{font-family:var(--disp);font-size:22px;color:var(--deep);text-decoration:none;line-height:1}.logo small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.42em;margin-top:4px}
+.hero{padding:60px max(20px,5vw) 36px;max-width:1100px;margin:0 auto}
+.eb{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--teal)}
+h1{font-family:var(--disp);font-weight:500;font-size:clamp(32px,5vw,56px);line-height:1.05;margin:12px 0 16px;color:var(--deep)}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.facts span{background:var(--sand);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:400}
+.intro{font-size:18px;line-height:1.65;max-width:720px;white-space:pre-wrap}
+.items{max-width:1100px;margin:0 auto;padding:0 max(20px,5vw) 40px}
+.it{background:#fff;border-radius:18px;overflow:hidden;margin:22px 0;box-shadow:0 8px 30px rgba(20,40,38,.07);display:grid;grid-template-columns:1.25fr 1fr}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;min-height:320px;background:var(--sand)}
+.gal div{background:var(--sand) center/cover}.gal div:first-child{grid-row:1/3}
+.gal.one{grid-template-columns:1fr}.gal.one div:first-child{grid-row:auto}
+.txt{padding:28px 30px;display:flex;flex-direction:column;gap:10px}
+.txt .eb{font-size:11px}
+.txt h2{font-family:var(--disp);font-weight:500;font-size:30px;line-height:1.1;margin:0;color:var(--deep)}
+.txt .area{color:var(--muted);font-size:15px}
+.txt p{margin:4px 0;line-height:1.65;white-space:pre-wrap;font-size:15.5px}
+.txt .pr{margin-top:auto;font-family:var(--disp);font-size:28px;color:var(--deep)}.txt .pr small{font-family:var(--body);font-size:13px;color:var(--muted);margin-left:6px}
+.txt a{color:var(--teal);font-weight:500;text-decoration:none;border-bottom:2px solid var(--sun);align-self:flex-start;font-size:14px}
+.noimg .txt{grid-column:1/-1}.it.noimg{grid-template-columns:1fr}
+.total{max-width:1100px;margin:0 auto;padding:0 max(20px,5vw) 30px;text-align:right}
+.total .box{display:inline-block;background:var(--deep);color:#fff;border-radius:18px;padding:22px 30px;text-align:left}
+.total .box small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:11px;opacity:.75}.total .box b{font-family:var(--disp);font-weight:500;font-size:40px}
+.agent{max-width:1100px;margin:0 auto 60px;padding:30px max(20px,5vw);display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-top:1px solid #e9e2d5}
+.agent .btn{background:var(--sun);color:var(--deep);border-radius:99px;padding:13px 24px;font-weight:500;text-decoration:none}
+.small{color:var(--muted);font-size:13px;line-height:1.6;max-width:1100px;margin:0 auto 50px;padding:0 max(20px,5vw)}
+.msg{padding:120px 20px;text-align:center;font-size:18px;color:var(--muted)}
+@media(max-width:780px){.it{grid-template-columns:1fr}.gal{min-height:240px}.txt{padding:22px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="https://permanentsummervoyages.com/">Permanent Summer<small>VOYAGES</small></a><span class="eb">Proposal</span></div>
+<div id="o"><div class="msg">Loading your proposal…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+(async()=>{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(v,c)=>v==null||v===''||isNaN(+v)?'':(+v).toLocaleString('en',{style:'currency',currency:c||'EUR',maximumFractionDigits:0});
+const t=new URLSearchParams(location.search).get('t');const box=document.getElementById('o');
+if(!t||!/^[a-f0-9]{32}$/.test(t)){box.innerHTML='<div class="msg">This link is not valid.</div>';return}
+const sb=supabase.createClient('https://sjdrvboqweyxuujumbkc.supabase.co','sb_publishable_hFc3X1cHLB9dE-pFEL7zMw_bjQ86I6D',{auth:{persistSession:false}});
+const {data:o,error}=await sb.rpc('get_public_offer',{p_token:t});
+if(error||!o){box.innerHTML='<div class="msg">This proposal is no longer available. Please contact your travel advisor.</div>';return}
+document.title=(o.title||'Your proposal')+' | Permanent Summer Voyages';
+const first=(o.agent?.name||'').split(' ')[0];
+const items=(o.items||[]).map(i=>{const ph=(i.photos||[]).filter(Boolean);const tot=(+i.price||0)*(+i.qty||0);
+ return `<div class="it ${ph.length?'':'noimg'}">${ph.length?`<div class="gal ${ph.length<3?'one':''}">${ph.slice(0,ph.length<3?1:3).map(u=>`<div style="background-image:url('${esc(u)}')"></div>`).join('')}</div>`:''}
+ <div class="txt"><div class="eb">${i.type==='activity'?'Experience':'Stay'}</div><h2>${esc(i.label)}</h2>${i.area?`<div class="area">${esc(i.area)}</div>`:''}${i.note?`<p>${esc(i.note)}</p>`:''}
+ ${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener">Discover the venue</a>`:''}
+ ${i.price!==''&&i.price!=null?`<div class="pr">${money(tot||i.price,o.currency)}<small>${+i.qty>1?`${esc(i.qty)} × ${money(i.price,o.currency)} `:''}${esc(i.unit||'')}</small></div>`:''}</div></div>`}).join('');
+box.innerHTML=`<div class="hero"><div class="eb">Prepared for ${esc(o.client)}</div><h1>${esc(o.title||'Your proposal')}</h1>
+<div class="facts">${o.dates?`<span>${esc(o.dates)}</span>`:''}${o.pax?`<span>${esc(o.pax)} guests</span>`:''}<span>${new Date(o.created).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</span></div>
+${o.intro?`<div class="intro">${esc(o.intro)}</div>`:''}</div>
+<div class="items">${items}</div>
+${o.total?`<div class="total"><div class="box"><small>Total estimate</small><b>${money(o.total,o.currency)}</b></div></div>`:''}
+<div class="agent"><div><div class="eb">Your travel advisor</div><div style="font-family:var(--disp);font-size:24px;color:var(--deep);margin-top:6px">${esc(o.agent?.name||'Permanent Summer Voyages')}</div></div>
+${o.agent?.email?`<a class="btn" href="mailto:${esc(o.agent.email)}?subject=${encodeURIComponent('Re: '+(o.title||'Proposal'))}">Reply to ${esc(first||'your advisor')}</a>`:''}</div>
+<div class="small">Prices are estimates based on current availability and may change until confirmed. Nothing is booked until you confirm in writing. Permanent Summer Voyages is a trading name of Permanent Summer Lda, Portugal.</div>`;
+})();
+</script>
+</body>
+</html>
