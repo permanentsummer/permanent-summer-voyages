@@ -207,7 +207,7 @@ window.RETREATS.push(
    fly:{fr:"Aéroport international de Denver (DEN), relié à Union Station par le train en environ 40 minutes.",en:"Denver International Airport (DEN), linked to Union Station by train in about 40 minutes."},
    when:{fr:"Juin à septembre pour la montagne ; décembre à mars pour le ski.",en:"June to September for the mountains; December to March for skiing."},
    prog:{fr:["Arrivée, dîner à LoDo","Plénière, Red Rocks","Journée dans les Rocheuses, départ"],en:["Arrival, dinner in LoDo","Plenary, Red Rocks","Day in the Rockies, departures"]}},
- { s:"le-cap", r:"far", vibe:{fr:["Ville","Nature","Vignobles"],en:["City","Nature","Winelands"]},
+ { s:"le-cap", r:"afr", vibe:{fr:["Ville","Nature","Vignobles"],en:["City","Nature","Winelands"]},
    n:{fr:"Le Cap",en:"Cape Town"}, c:{fr:"Afrique du Sud",en:"South Africa"},
    t:{fr:"Table Mountain, deux océans et les vignobles du Cap à une heure.",en:"Table Mountain, two oceans and the Cape Winelands an hour away."},
    d:{fr:"Le Cap est l'une des plus belles villes du monde pour un séminaire : le Waterfront et ses hôtels face à Table Mountain, la route côtière de Chapman's Peak, les manchots de Boulders Beach et le cap de Bonne-Espérance. Les vignobles de Stellenbosch et Franschhoek sont à moins d'une heure, et le décalage horaire avec l'Europe est faible.",en:"Cape Town is one of the world's most beautiful cities for a retreat: the V&A Waterfront and its hotels facing Table Mountain, the Chapman's Peak coastal drive, the penguins at Boulders Beach and the Cape of Good Hope. The Stellenbosch and Franschhoek winelands are under an hour away, and the time difference with Europe is small."},

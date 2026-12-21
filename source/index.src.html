@@ -82,10 +82,10 @@ body.overlay header.site:not(.solid) .btn.ghost{color:#fff;border-color:rgba(255
 body.overlay .util{display:none}
 
 /* mega menu */
-.mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
-.mega .wrap{display:grid;grid-template-columns:220px 1fr 280px;gap:40px;padding-block:36px 40px}
-.mega .regions{display:flex;flex-direction:column;gap:2px}
-.mega .regions button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;font-size:15px;border-radius:2px}
+.mega{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.mega .wrap{display:grid;grid-template-columns:240px 1fr 280px;gap:40px;padding-block:24px 28px}
+.mega .regions{display:flex;flex-direction:column;gap:1px}
+.mega .regions button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;padding:5px 12px;cursor:pointer;font-size:14px;line-height:1.35;border-radius:2px}
 .mega .regions button small{color:var(--muted);font-size:12px}
 .mega .regions button[aria-selected="true"]{background:var(--surface)}
 .mega .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;align-content:start}

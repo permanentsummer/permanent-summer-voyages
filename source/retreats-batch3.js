@@ -198,7 +198,7 @@ window.RETREATS.push(
    fly:{fr:"Aéroport de Tivat, à quelques minutes ; Dubrovnik à environ 1 h 30 de route.",en:"Tivat airport, minutes away; Dubrovnik about 1 h 30 by road."},
    when:{fr:"Mai à octobre.",en:"May to October."},
    prog:{fr:["Arrivée, dîner à la marina","Plénière, croisière dans la baie et Perast","Kotor et ses remparts, départ"],en:["Arrival, marina dinner","Plenary, bay cruise and Perast","Kotor and its walls, departures"]}},
- { s:"malte", r:"ea", vibe:{fr:["Mer","Histoire","Soleil"],en:["Sea","History","Sun"]},
+ { s:"malte", r:"it", vibe:{fr:["Mer","Histoire","Soleil"],en:["Sea","History","Sun"]},
    n:{fr:"Malte",en:"Malta"}, c:{fr:"Malte",en:"Malta"},
    t:{fr:"Soleil méditerranéen, histoire millénaire et un archipel où l'on parle anglais.",en:"Mediterranean sun, millennia of history and an English-speaking archipelago."},
    d:{fr:"Malte combine un climat doux une grande partie de l'année, l'anglais comme langue officielle et une offre hôtelière rodée aux groupes autour de St Julian's et Sliema. La Valette, capitale fortifiée classée à l'Unesco, les temples mégalithiques, l'ancienne cité de Mdina et les eaux claires de Gozo et Comino offrent un programme varié sur de courtes distances.",en:"Malta combines a mild climate for much of the year, English as an official language and a hotel offer used to groups around St Julian's and Sliema. Valletta, the UNESCO-listed fortified capital, the megalithic temples, the old walled city of Mdina and the clear waters of Gozo and Comino offer a varied programme over short distances."},
