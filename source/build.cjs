@@ -75,7 +75,7 @@ const clip = (s, n = 158) => { s = String(s).replace(/\s+/g, " ").trim(); if (s.
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const { EVENTS } = ref;
-const keys = ["home", "voyages", "comment", "partenaires", "retraites", ...RETREATS.map(r => "retraite-" + r.s), "brief", "evenements", ...EVENTS.map(e => "event-" + e.k), "budget", "activites", "guide",
+const keys = ["home", "voyages", "comment", "partenaires", "planners", "retraites", ...RETREATS.map(r => "retraite-" + r.s), "brief", "evenements", ...EVENTS.map(e => "event-" + e.k), "budget", "activites", "guide",
   "destinations", ...DESTS.map(d => "dest-" + d.s), "inspiration", ...THEMES.map(t => "theme-" + t.k),
   "offres", ...OFFERS.map(o => "offre-" + o.id), ...(ref.AMBASSADORS.length ? ["voyageurs"] : []), "groupes", "entreprises", "a-propos", "appel", "devis", "mentions", ...(POSTS.length ? ["blog", ...POSTS.map(p => "post-" + p.slug)] : [])];
 
@@ -91,6 +91,9 @@ function meta(key, lg) {
   else if (key === "comment") { title = L("Comment ça marche : séminaires d'entreprise avec vols de groupe", "How it works: company retreats with group flights");
     desc = L("Un échange avec notre expert, des propositions sur mesure, vols de chaque participant réservés et coordonnés, assistance 7j/7 pendant le séminaire.",
              "A call with our expert, tailored proposals, every participant's flights booked and coordinated, 7-day support during the retreat."); image = "team_sail"; }
+  else if (key === "planners") { title = L("Devenir planner indépendant de séminaires d'entreprise", "Become an independent company retreat planner");
+    desc = L("Vendez des séminaires d'entreprise en indépendant : 40 % de notre marge sur chaque séminaire signé, payé dès l'acompte du client, sans plafond. Base de 2 500+ lieux incluse.",
+             "Sell company retreats as an independent planner: 40% of our margin on every retreat you sign, paid when the client's deposit lands, no cap. 2,500+ venue database included."); }
   else if (key === "partenaires") { title = L("Proposer votre lieu pour des séminaires d'entreprise", "List your venue for company retreats");
     desc = L("Hôtels, villas, domaines : accueillez des séminaires d'entreprise en semaine. Rejoignez plus de 2 500 lieux partenaires dans plus de 70 pays. Groupes de 10 à 150 personnes, réservés à l’avance. Inscription gratuite.",
              "Hotels, villas, estates: host company retreats on weekdays. Join 2,500+ partner venues in 70+ countries. Groups of 10 to 150, booked well ahead. Free listing."); image = "venue_manor"; }
@@ -235,7 +238,7 @@ const body = (key, lg, root, r) => `
 /* ---------- write ---------- */
 /* clean previous build but keep photos, the custom-domain file, and pages this build does not generate
    (venue proposal pages in docs/venues and docs/proposal are published by a separate process: never delete them) */
-const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest", "videos"];
+const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest", "videos", "explorer", "offer"];
 const cleanDir = (rel) => {
   const dir = path.join(OUT, rel);
   for (const f of fs.readdirSync(dir)) {

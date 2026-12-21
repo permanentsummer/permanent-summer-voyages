@@ -57,6 +57,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://permanentsummervoyages.com/list-your-venue/"/>
   </url>
   <url>
+    <loc>https://permanentsummervoyages.com/fr/devenir-planner/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://permanentsummervoyages.com/fr/devenir-planner/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://permanentsummervoyages.com/become-a-planner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://permanentsummervoyages.com/become-a-planner/"/>
+  </url>
+  <url>
+    <loc>https://permanentsummervoyages.com/become-a-planner/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://permanentsummervoyages.com/fr/devenir-planner/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://permanentsummervoyages.com/become-a-planner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://permanentsummervoyages.com/become-a-planner/"/>
+  </url>
+  <url>
     <loc>https://permanentsummervoyages.com/fr/retraites/</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://permanentsummervoyages.com/fr/retraites/"/>

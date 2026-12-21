@@ -823,3 +823,14 @@ header.site{transform:translateZ(0)}
 .rv.rv-x{transform:translateX(60px)}
 .finalcta .hx-h1.rv{transform:scale(.92);transition-duration:1s}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.ln > span{transform:none!important;transition:none}.wipe{clip-path:none;transition:none}}
+
+.kpis > div{min-width:0}
+.sx{overflow-x:clip}
+@media (max-width:480px){.kpis b{font-size:32px}}
+.earn{background:var(--surface);border-radius:26px;padding:30px 28px;display:grid;gap:4px}
+.earn-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.earn-row b{font:700 22px/1 var(--head)}
+.earn-row.big{border-bottom:0}.earn-row.big b{font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.earn .note{margin-top:8px}
+.perks b{font-size:22px!important;letter-spacing:-.02em!important;line-height:1.15!important}
+.tone-dark .form input,.tone-dark .form select,.tone-dark .form textarea{background:#17191a;color:#f4f4f2;border-color:#2a2d2e}
