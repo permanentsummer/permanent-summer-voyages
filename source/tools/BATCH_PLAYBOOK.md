@@ -26,6 +26,9 @@ added in batches of up to 25 so Google absorbs them gradually.
    Save as `docs/img/r-<slug>.jpg` (1800 px wide) and `docs/img/r-<slug>2.jpg` (1200 px), add the slug and the two
    Unsplash photo IDs to `window.RPHOTOS` in `source/retreats-photos.js`. If no outstanding photo is found, don't publish that
    destination in this batch: report it instead.
+   **Owner rule: never publish a photo you consider weak** (hazy, dull, soft, dark, abstract, a detail shot, or the same
+   subject twice for one destination). If a pick is weak, search again until you find a strong one; if there is none,
+   leave the destination out of the batch and report it. "Weak photo" is never an item for the owner's attention.
 4. Add each new slug to `MAP` in `tools/venue_stats.py` with its venue city names. Run it.
 5. Build: `cd source && npm install && npm install --no-save marked@4 && node build.cjs https://permanentsummervoyages.com`
 6. **The build deletes files it did not generate (docs/venues, docs/assets venue files, docs/proposal).**
