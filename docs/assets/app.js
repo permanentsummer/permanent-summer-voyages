@@ -573,81 +573,109 @@ const PLANNER = { pct: 40 };
 function plannersPage(){
   const P = PLANNER.pct;
   return `
-  <section class="hx tone-light" style="padding-bottom:90px"><div class="wrap hx-top">
-    <span class="eyebrow">${t({fr:"Planners indépendants",en:"Independent retreat planners"})}</span>
-    <h1 class="hx-h1">${t({fr:"Vendez des séminaires.<br>Gardez votre liberté.",en:"Sell company retreats.<br>Keep your freedom."})}</h1>
-    <p class="hx-sub">${t({fr:`Trouvez l'entreprise, signez le séminaire, touchez ${P} % de notre marge. Nous gérons tout le reste.`,en:`Find the company, sign the retreat, earn ${P}% of our margin. We run everything else.`})}</p>
-    <div class="ctas"><a class="btn accent" href="#planners/apply" data-track="planner_apply_top">${t({fr:"Postuler en 2 minutes",en:"Apply in 2 minutes"})}</a><button class="btn ghost" type="button" data-scroll="pl-offer">${t({fr:"Voir l'offre",en:"See the offer"})}</button></div>
+  <section class="hx tone-light pl-hero"><div class="wrap h2grid">
+    <div class="h2text">
+      <span class="eyebrow">${t({fr:"Planners indépendants · Partout dans le monde",en:"Independent retreat planners · Anywhere"})}</span>
+      <h1 class="hx-h1" style="text-align:left">${t({fr:"Vendez des séminaires.<br>Gardez votre liberté.",en:"Sell company retreats.<br>Keep your freedom."})}</h1>
+      <p class="sub">${t({fr:`Vous trouvez l'entreprise, vous signez le séminaire, vous touchez ${P} % de notre marge. Notre équipe organise tout le reste.`,en:`You find the company, you sign the retreat, you earn ${P}% of our margin. Our team runs everything else.`})}</p>
+      <div class="ctas"><a class="btn accent" href="#planners/apply" data-track="planner_apply_top">${t({fr:"Postuler en 2 minutes",en:"Apply in 2 minutes"})}</a><button class="btn ghost" type="button" data-scroll="pl-offer">${t({fr:"Voir l'offre",en:"See the offer"})}</button></div>
+      <ul class="pl-ticks"><li>${t({fr:"Commission sans plafond",en:"Commission, no cap"})}</li><li>${t({fr:"Travail à distance",en:"Work from anywhere"})}</li><li>${t({fr:"Nous gérons chaque événement",en:"We run every event"})}</li></ul>
+    </div>
+    <div class="h2media">
+      <div class="m1 ph">${img("pl_phonecafe", t({fr:"Une planner au téléphone avec un client",en:"A planner on a call with a client"}), true)}</div>
+      <div class="m2 ph">${img("pl_surfgroup", t({fr:"Une équipe part surfer pendant son séminaire",en:"A team heading out to surf during their retreat"}))}</div>
+      <div class="m3 ph">${img("pl_villacircle", t({fr:"Une équipe réunie dans le jardin d'une villa",en:"A team gathered in a villa garden"}))}</div>
+    </div>
   </div></section>
 
-  <section class="sx tone-grey" id="pl-offer"><div class="wrap">
+  <section class="sx tone-green pl-kpis"><div class="wrap">
     <div class="kpis">
       <div><b>${P}%</b><span>${t({fr:"de notre marge sur chaque séminaire signé",en:"of our margin on every retreat you sign"})}</span></div>
-      <div><b>${t({fr:"Acompte",en:"Deposit"})}</b><span>${t({fr:"vous êtes payé dès le premier paiement du client",en:"you get paid as soon as the client's first payment lands"})}</span></div>
-      <div><b>${t({fr:"Sans plafond",en:"No cap"})}</b><span>${t({fr:"plus vous signez, plus vous gagnez",en:"the more you sign, the more you earn"})}</span></div>
+      <div><b>15 ${t({fr:"jours",en:"days"})}</b><span>${t({fr:"pour être payé après le premier paiement du client",en:"to get paid after the client's first payment"})}</span></div>
+      <div><b>${t({fr:"0 €",en:"€0"})}</b><span>${t({fr:"à investir : pas de frais, pas de stock, pas d'objectif imposé",en:"to invest: no fees, no stock, no imposed targets"})}</span></div>
       <div><b>2,500+</b><span>${t({fr:"lieux dans notre base, prêts à proposer",en:"venues in our database, ready to propose"})}</span></div>
     </div>
   </div></section>
 
+  <section class="sx tone-sand" id="pl-offer"><div class="wrap split">
+    <div class="text">
+      <span class="eyebrow">01 · ${t({fr:"L'offre",en:"The offer"})}</span>
+      <h2 class="hx-h2">${t({fr:"Vous apportez le client.<br>Nous livrons le séminaire.",en:"You bring the client.<br>We deliver the retreat."})}</h2>
+      <div class="pl-rows">
+        <div><b>${t({fr:"Ce que vous faites",en:"What you do"})}</b><span>${t({fr:"Vous trouvez les entreprises qui préparent un séminaire, vous créez la relation et vous signez.",en:"You find companies planning a retreat, build the relationship and sign the deal."})}</span></div>
+        <div><b>${t({fr:"Comment vous gagnez",en:"How you earn"})}</b><span>${t({fr:`${P} % de notre marge, versés dès le premier paiement du client. Sans plafond.`,en:`${P}% of our margin, paid as soon as the client's first payment lands. No cap.`})}</span></div>
+        <div><b>${t({fr:"Comment vous travaillez",en:"How you work"})}</b><span>${t({fr:"En indépendant, d'où vous voulez, quand vous voulez.",en:"As an independent, from wherever you want, whenever you want."})}</span></div>
+      </div>
+      <details class="pl-full"><summary>${t({fr:"Lire l'offre complète",en:"Read the full offer"})}</summary>
+        <h4>${t({fr:"Le rôle",en:"The role"})}</h4><p>${t({fr:"Vous êtes le commercial et le visage de Permanent Summer Voyages auprès de vos clients. Vous comprenez leurs objectifs, vous présentez nos propositions et vous signez. Pas de logistique, pas de fournisseurs à gérer.",en:"You are the salesperson and the face of Permanent Summer Voyages for your clients. You understand their goals, present our proposals and sign the deal. No logistics, no suppliers to manage."})}</p>
+        <h4>${t({fr:"À qui vous vendez",en:"Who you sell to"})}</h4><p>${t({fr:"Fondateurs, RH, office managers, assistants de direction et équipes événementielles d'entreprises de 10 à plusieurs centaines de personnes.",en:"Founders, HR, office managers, executive assistants and event teams at companies of 10 to several hundred people."})}</p>
+        <h4>${t({fr:"Comment vous travaillez",en:"How you work"})}</h4><p>${t({fr:"Vous accédez à notre base de lieux et à notre outil de devis. Vous préparez la sélection avec le client, notre équipe vérifie les disponibilités et sécurise les contrats.",en:"You get access to our venue database and quote builder. You build the shortlist with the client; our team checks availability and secures the contracts."})}</p>
+        <h4>${t({fr:"Comment vous gagnez",en:"How you earn"})}</h4><p>${t({fr:`${P} % de notre marge sur chaque séminaire signé, payés sous 15 jours après le premier paiement du client. Vous nous facturez en indépendant.`,en:`${P}% of our margin on every retreat you sign, paid within 15 days of the client's first payment. You invoice us as an independent.`})}</p>
+        <h4>${t({fr:"Ce que vous recevez",en:"What you get"})}</h4><p>${t({fr:"Notre base de lieux, nos tarifs, l'outil de devis, une session de prise en main et une ligne directe avec notre équipe.",en:"Our venue database, our rates, the quote builder, an onboarding session and a direct line to our team."})}</p>
+      </details>
+    </div>
+    <div class="media ph pl-photo" data-parallax>${img("pl_phonepark", t({fr:"Une planner travaille dehors, au téléphone",en:"A planner working outdoors, on the phone"}))}</div>
+  </div></section>
+
   <section class="sx tone-light"><div class="wrap">
-    <div class="sx-head"><span class="eyebrow">${t({fr:"L'offre",en:"The offer"})}</span><h2 class="hx-h2">${t({fr:"Vous apportez le client.<br>Nous livrons le séminaire.",en:"You bring the client.<br>We deliver the retreat."})}</h2></div>
-    <ol class="bigsteps">
-      <li><em>01</em><b>${t({fr:"Ce que vous faites",en:"What you do"})}</b><span>${t({fr:"Vous trouvez les entreprises qui préparent un séminaire, un offsite ou un kick-off, et vous créez la relation.",en:"You find companies planning a retreat, offsite or kickoff, and you build the relationship."})}</span></li>
-      <li><em>02</em><b>${t({fr:"Comment vous closez",en:"How you close"})}</b><span>${t({fr:"Avec notre base de lieux et notre outil de devis, vous présentez une sélection et un prix au client.",en:"Using our venue database and quote builder, you present a shortlist and a price to the client."})}</span></li>
-      <li><em>03</em><b>${t({fr:"Ce que nous faisons",en:"What we do"})}</b><span>${t({fr:"Contrats, vols de chaque participant, logistique, facturation et assistance pendant le voyage.",en:"Contracts, every participant's flights, logistics, billing and support during the trip."})}</span></li>
+    <div class="sx-head row"><div><span class="eyebrow">02 · ${t({fr:"Ce que vous vendez",en:"What you sell"})}</span><h2 class="hx-h2">${t({fr:"Des séminaires dont<br>on se souvient.",en:"Retreats people<br>remember."})}</h2></div><p class="lede" style="max-width:420px">${t({fr:"Séminaires, offsites, kick-offs et incentives, en Europe et dans le monde, de 10 à plus de 300 personnes.",en:"Retreats, offsites, kickoffs and incentives, in Europe and worldwide, from 10 to 300+ people."})}</p></div>
+    <div class="evtiles pl-tiles">
+      <a href="#evenements"><div class="ph">${img("pl_workshop", t({fr:"Une équipe en atelier sur une terrasse",en:"A team workshop on a terrace"}))}</div><div class="cap"><b>${t({fr:"Offsites & stratégie",en:"Offsites & strategy days"})}</b><span>${t({fr:"Ateliers, plénières, sous-commissions.",en:"Workshops, plenaries, breakouts."})}</span></div></a>
+      <a href="#activites"><div class="ph">${img("pl_cooking", t({fr:"Un cours de cuisine en groupe",en:"A group cooking class"}))}</div><div class="cap"><b>Team building</b><span>${t({fr:"Cuisine, surf, voile, chasses au trésor.",en:"Cooking, surf, sailing, treasure hunts."})}</span></div></a>
+      <a href="#retraites"><div class="ph">${img("pl_bosphorus", t({fr:"Croisière privée sur le Bosphore",en:"Private cruise on the Bosphorus"}))}</div><div class="cap"><b>${t({fr:"Expériences uniques",en:"Unique experiences"})}</b><span>${t({fr:"Croisières, dîners privés, soirées.",en:"Cruises, private dinners, parties."})}</span></div></a>
+      <a href="#evenements"><div class="ph">${img("pl_lakesunrise", t({fr:"Une équipe au lever du soleil au bord d'un lac",en:"A team at sunrise by a lake"}))}</div><div class="cap"><b>${t({fr:"Kick-offs & incentives",en:"Kickoffs & incentives"})}</b><span>${t({fr:"Toute l'entreprise, un seul voyage.",en:"The whole company, one trip."})}</span></div></a>
+    </div>
+  </div></section>
+
+  <section class="sx tone-grey"><div class="wrap">
+    <div class="sx-head"><span class="eyebrow">03 · ${t({fr:"Un séminaire, étape par étape",en:"A deal, step by step"})}</span><h2 class="hx-h2">${t({fr:"De la rencontre<br>à la commission.",en:"From first call<br>to commission."})}</h2></div>
+    <ol class="pl-steps">
+      <li><em>1</em><b>${t({fr:"Vous rencontrez une entreprise",en:"You meet a company"})}</b><span>${t({fr:"Dans votre réseau, sur LinkedIn ou par recommandation.",en:"From your network, LinkedIn or a referral."})}</span></li>
+      <li><em>2</em><b>${t({fr:"Vous prenez le brief",en:"You take the brief"})}</b><span>${t({fr:"Taille, villes de départ, dates, budget, objectifs.",en:"Size, departure cities, dates, budget, goals."})}</span></li>
+      <li><em>3</em><b>${t({fr:"Vous présentez la proposition",en:"You present the proposal"})}</b><span>${t({fr:"Lieux et prix tirés de notre base, vérifiés par notre équipe.",en:"Venues and prices from our database, checked by our team."})}</span></li>
+      <li class="hl"><em>4</em><b>${t({fr:"Le client signe et paie l'acompte",en:"The client signs and pays"})}</b><span>${t({fr:"Votre commission est versée sous 15 jours.",en:"Your commission is paid within 15 days."})}</span></li>
+      <li><em>5</em><b>${t({fr:"Nous organisons le séminaire",en:"We run the retreat"})}</b><span>${t({fr:"Et vous restez le contact du client pour le suivant.",en:"And you stay the client's contact for the next one."})}</span></li>
     </ol>
   </div></section>
 
-  <section class="sx tone-dark"><div class="wrap split">
-    <div class="text">
-      <span class="eyebrow">${t({fr:"Combien vous gagnez",en:"What you earn"})}</span>
-      <h2 class="hx-h2">${t({fr:"Un séminaire signé,<br>une vraie commission.",en:"One retreat signed,<br>a real commission."})}</h2>
-      <p class="lede">${t({fr:"Vous touchez un pourcentage de notre marge, pas du prix total : les vols et les hôtels reviennent aux fournisseurs. Simple et transparent.",en:"You earn a share of our margin, not of the full price: flights and hotels go to the suppliers. Simple and transparent."})}</p>
-    </div>
-    <div class="earn">
-      <div class="earn-row"><span>${t({fr:"Séminaire de 3 nuits, 40 personnes",en:"3-night retreat, 40 people"})}</span><b>€60,000</b></div>
-      <div class="earn-row"><span>${t({fr:"Notre marge (exemple : 15 %)",en:"Our margin (example: 15%)"})}</span><b>€9,000</b></div>
-      <div class="earn-row big"><span>${t({fr:`Votre commission (${P} %)`,en:`Your commission (${P}%)`})}</span><b>€${(9000*P/100).toLocaleString("en-US")}</b></div>
-      <p class="note">${t({fr:"Exemple indicatif : la marge réelle dépend de chaque séminaire.",en:"Example for illustration: the actual margin depends on each retreat."})}</p>
-    </div>
+  <section class="sx tone-green"><div class="wrap">
+    <div class="sx-head row"><div><span class="eyebrow">04 · ${t({fr:"Combien vous gagnez",en:"What you earn"})}</span><h2 class="hx-h2">${t({fr:"Un séminaire signé,<br>une vraie commission.",en:"One retreat signed,<br>a real commission."})}</h2></div><p class="lede" style="max-width:420px">${t({fr:"Vous touchez une part de notre marge, pas du prix total : hôtels et vols reviennent aux fournisseurs.",en:"You earn a share of our margin, not of the total price: hotels and flights go to the suppliers."})}</p></div>
+    <div class="pl-ex"><div class="ex"><span class="eyebrow">${t({fr:"Petite équipe",en:"Small team"})}</span><b>${t({fr:"15 participants",en:"15 people"})}</b><div class="earn-row"><span>${t({fr:"Séminaire",en:"Retreat"})}</span><b>€20,000</b></div><div class="earn-row"><span>${t({fr:"Notre marge (15 %)",en:"Our margin (15%)"})}</span><b>€3,000</b></div><div class="earn-row big"><span>${t({fr:"Pour vous",en:"For you"})}</span><b>€${(3000*P/100).toLocaleString("en-US")}</b></div></div><div class="ex"><span class="eyebrow">${t({fr:"Toute l'entreprise",en:"Whole company"})}</span><b>${t({fr:"40 participants",en:"40 people"})}</b><div class="earn-row"><span>${t({fr:"Séminaire",en:"Retreat"})}</span><b>€60,000</b></div><div class="earn-row"><span>${t({fr:"Notre marge (15 %)",en:"Our margin (15%)"})}</span><b>€9,000</b></div><div class="earn-row big"><span>${t({fr:"Pour vous",en:"For you"})}</span><b>€${(9000*P/100).toLocaleString("en-US")}</b></div></div><div class="ex"><span class="eyebrow">${t({fr:"Grand groupe",en:"Large group"})}</span><b>${t({fr:"120 participants",en:"120 people"})}</b><div class="earn-row"><span>${t({fr:"Séminaire",en:"Retreat"})}</span><b>€180,000</b></div><div class="earn-row"><span>${t({fr:"Notre marge (15 %)",en:"Our margin (15%)"})}</span><b>€27,000</b></div><div class="earn-row big"><span>${t({fr:"Pour vous",en:"For you"})}</span><b>€${(27000*P/100).toLocaleString("en-US")}</b></div></div></div>
+    <p class="note" style="margin-top:18px">${t({fr:"Exemples indicatifs avec une marge de 15 % : la marge réelle dépend de chaque séminaire.",en:"Illustrative examples with a 15% margin: the actual margin depends on each retreat."})}</p>
   </div></section>
 
   <section class="sx tone-light"><div class="wrap">
-    <div class="sx-head"><span class="eyebrow">${t({fr:"Ce que vous recevez",en:"What you get"})}</span><h2 class="hx-h2">${t({fr:"Tout pour closer.<br>Rien à gérer.",en:"Everything to close.<br>Nothing to run."})}</h2></div>
-    <div class="kpis perks">
-      <div><b>${t({fr:"Notre base de lieux",en:"Our venue database"})}</b><span>${t({fr:"Plus de 2 500 hôtels, villas et domaines, avec capacités, photos et outil de devis.",en:"2,500+ hotels, villas and estates, with capacities, photos and a quote builder."})}</span></div>
-      <div><b>${t({fr:"Une équipe derrière vous",en:"A team behind you"})}</b><span>${t({fr:"Nous réservons les vols, signons les fournisseurs et gérons le jour J.",en:"We book the flights, sign the suppliers and run the event."})}</span></div>
-      <div><b>${t({fr:"Facturation gérée",en:"Billing handled"})}</b><span>${t({fr:"Le client nous paie, nous vous versons votre commission. Aucune relance de facture.",en:"The client pays us, we pay your commission. No chasing invoices."})}</span></div>
-      <div><b>${t({fr:"Votre activité, vos règles",en:"Your business, your rules"})}</b><span>${t({fr:"Vos horaires, votre réseau, depuis n'importe où dans le monde.",en:"Your hours, your network, from anywhere in the world."})}</span></div>
+    <div class="sx-head"><span class="eyebrow">05 · ${t({fr:"Ce que vous recevez",en:"What you get"})}</span><h2 class="hx-h2">${t({fr:"Tout pour closer.<br>Rien à gérer.",en:"Everything to close.<br>Nothing to run."})}</h2></div>
+    <div class="pl-perks">
+      <div><i>◎</i><b>${t({fr:"Base de 2 500+ lieux",en:"2,500+ venue database"})}</b><span>${t({fr:"Hôtels, villas, domaines, avec capacités et photos.",en:"Hotels, villas, estates, with capacities and photos."})}</span></div>
+      <div><i>✎</i><b>${t({fr:"Outil de devis",en:"Quote builder"})}</b><span>${t({fr:"Des propositions soignées, prix par personne inclus.",en:"Polished proposals, price per person included."})}</span></div>
+      <div><i>✈</i><b>${t({fr:"Vols gérés",en:"Flights handled"})}</b><span>${t({fr:"Le vol de chaque participant, même depuis plusieurs villes.",en:"Every participant's flight, even from several cities."})}</span></div>
+      <div><i>€</i><b>${t({fr:"Facturation gérée",en:"Billing handled"})}</b><span>${t({fr:"Le client nous paie, nous vous payons. Aucune relance.",en:"The client pays us, we pay you. No chasing."})}</span></div>
+      <div><i>☏</i><b>${t({fr:"Une ligne directe",en:"A direct line"})}</b><span>${t({fr:"Notre équipe vous répond quand un dossier se complique.",en:"Our team answers when a deal gets complicated."})}</span></div>
+      <div><i>★</i><b>${t({fr:"Prise en main",en:"Onboarding"})}</b><span>${t({fr:"Une session pour maîtriser la base, l'outil et notre offre.",en:"A session to master the database, the tool and our offer."})}</span></div>
     </div>
   </div></section>
 
-  <section class="sx tone-grey"><div class="wrap split">
-    <div class="text"><span class="eyebrow">${t({fr:"Pour qui",en:"Who it's for"})}</span><h2 class="hx-h2">${t({fr:"Vous venez de<br>l'hôtellerie ou du voyage.",en:"You come from<br>hospitality or travel."})}</h2></div>
+  <section class="sx tone-sand"><div class="wrap split">
+    <div class="media ph pl-photo" data-parallax>${img("pl_phoneoffice", t({fr:"Une planner souriante au téléphone",en:"A smiling planner on the phone"}))}</div>
+    <div class="text"><span class="eyebrow">06 · ${t({fr:"Pour qui",en:"Who it's for"})}</span><h2 class="hx-h2">${t({fr:"Vous venez de<br>l'hôtellerie ou du voyage.",en:"You come from<br>hospitality or travel."})}</h2>
     <ul class="inc">
       <li>${t({fr:"Une expérience en hôtellerie, événementiel ou voyage, quel que soit le poste",en:"Experience in hotels, events or travel, in any role"})}</li>
       <li>${t({fr:"L'envie de vendre, idéalement une première expérience commerciale",en:"An appetite to sell, ideally some sales experience"})}</li>
       <li>${t({fr:"Un réseau d'entreprises, de RH ou de dirigeants",en:"A network of companies, HR or founders"})}</li>
-      <li>${t({fr:"Un statut d'indépendant (ou la possibilité d'en créer un)",en:"Self-employed status (or able to set one up)"})}</li>
+      <li>${t({fr:"Un statut d'indépendant, ou la possibilité d'en créer un",en:"Self-employed status, or able to set one up"})}</li>
       <li>${t({fr:"Basé n'importe où dans le monde",en:"Based anywhere in the world"})}</li>
-    </ul>
+    </ul></div>
   </div></section>
 
   <section class="sx tone-light"><div class="wrap split faqsplit">
-    <div class="text"><span class="eyebrow">FAQ</span><h2 class="hx-h2">${t({fr:"Les questions<br>qu'on nous pose.",en:"The questions<br>we get asked."})}</h2></div>
-    <div class="faq">
-      <details><summary>${t({fr:"Y a-t-il un salaire fixe ?",en:"Is there a base salary?"})}</summary><p>${t({fr:`Non. La rémunération est 100 % à la commission : ${P} % de notre marge sur chaque séminaire que vous signez, sans plafond.`,en:`No. It's commission only: ${P}% of our margin on every retreat you sign, with no cap.`})}</p></details>
-      <details><summary>${t({fr:"Quand suis-je payé ?",en:"When do I get paid?"})}</summary><p>${t({fr:"Sous 15 jours après le premier paiement du client. Si le client annule et que nous le remboursons, la commission est déduite de votre prochain séminaire.",en:"Within 15 days of the client's first payment. If the client cancels and we refund them, the commission is deducted from your next deal."})}</p></details>
-      <details><summary>${t({fr:"Me fournissez-vous des clients ?",en:"Do you give me leads?"})}</summary><p>${t({fr:"Non : vous trouvez vos propres clients. En échange, vous avez accès à notre base de lieux, à nos tarifs et à notre outil de devis pour les convaincre.",en:"No: you find your own clients. In return, you get access to our venue database, our rates and our quote builder to win them over."})}</p></details>
-      <details><summary>${t({fr:"Qui organise le séminaire ?",en:"Who runs the retreat?"})}</summary><p>${t({fr:"Nous. Contrats, vols de chaque participant, transferts, activités et assistance 7j/7 pendant le voyage. Vous restez le contact privilégié du client.",en:"We do. Contracts, every participant's flights, transfers, activities and 7-day support during the trip. You stay the client's main contact."})}</p></details>
-      <details><summary>${t({fr:"Dois-je avoir de l'expérience commerciale ?",en:"Do I need sales experience?"})}</summary><p>${t({fr:"C'est un plus, pas une obligation. Votre expérience en hôtellerie ou en voyage est votre meilleur atout.",en:"It helps but isn't required. Your hospitality or travel experience is your best asset."})}</p></details>
-      <details><summary>${t({fr:"Où puis-je être basé ?",en:"Where can I be based?"})}</summary><p>${t({fr:"N'importe où. Vous travaillez à distance, avec vos propres horaires.",en:"Anywhere. You work remotely, on your own schedule."})}</p></details>
-      <details><summary>${t({fr:"Comment suis-je payé légalement ?",en:"How am I paid legally?"})}</summary><p>${t({fr:"En indépendant : vous nous facturez votre commission. Vous signez un accord partenaire qui inclut la confidentialité de notre base de lieux.",en:"As an independent contractor: you invoice us for your commission. You sign a partner agreement, including confidentiality on our venue database."})}</p></details>
-    </div>
+    <div class="text"><span class="eyebrow">07 · FAQ</span><h2 class="hx-h2">${t({fr:"Les questions<br>qu'on nous pose.",en:"The questions<br>we get asked."})}</h2><p class="lede">${t({fr:"Une autre question ? Écrivez-nous sur WhatsApp.",en:"Another question? Message us on WhatsApp."})}</p></div>
+    <div class="faq"><details><summary>${t({fr:"Y a-t-il un salaire fixe ?",en:"Is there a base salary?"})}</summary><p>${t({fr:`Non. C'est 100 % à la commission : ${P} % de notre marge sur chaque séminaire que vous signez, sans plafond.`,en:`No. It's commission only: ${P}% of our margin on every retreat you sign, with no cap.`})}</p></details><details><summary>${t({fr:"Quand suis-je payé ?",en:"When do I get paid?"})}</summary><p>${t({fr:`Sous 15 jours après le premier paiement du client. Si le client annule et que nous le remboursons, la commission est déduite de votre séminaire suivant.`,en:`Within 15 days of the client's first payment. If the client cancels and we refund them, the commission is deducted from your next deal.`})}</p></details><details><summary>${t({fr:"C'est quoi, « notre marge » ?",en:"What does “our margin” mean?"})}</summary><p>${t({fr:`C'est ce que nous gagnons sur le séminaire, une fois payés les hôtels, vols, activités et fournisseurs. Vous voyez la marge de chaque devis avant de l'envoyer.`,en:`It's what we earn on the retreat once hotels, flights, activities and suppliers are paid. You see the margin on every quote before you send it.`})}</p></details><details><summary>${t({fr:"Me fournissez-vous des clients ?",en:"Do you give me leads?"})}</summary><p>${t({fr:`Non, vous trouvez vos propres clients. En échange, vous avez notre base de lieux, nos tarifs et notre outil de devis pour les convaincre.`,en:`No, you find your own clients. In return, you get our venue database, our rates and our quote builder to win them over.`})}</p></details><details><summary>${t({fr:"Dois-je chercher les lieux moi-même ?",en:"Do I have to find the venues myself?"})}</summary><p>${t({fr:`Non. Vous choisissez dans notre base de plus de 2 500 hôtels, villas et domaines. Si le client veut autre chose, notre équipe s'en charge.`,en:`No. You pick from our database of 2,500+ hotels, villas and estates. If the client wants something else, our team sources it.`})}</p></details><details><summary>${t({fr:"Qui organise le séminaire ?",en:"Who runs the retreat?"})}</summary><p>${t({fr:`Nous : contrats, vols de chaque participant, transferts, activités et assistance 7j/7 pendant le voyage. Vous restez le contact privilégié du client.`,en:`We do: contracts, every participant's flights, transfers, activities and 7-day support during the trip. You stay the client's main contact.`})}</p></details><details><summary>${t({fr:"Quels événements puis-je vendre ?",en:"What can I sell?"})}</summary><p>${t({fr:`Séminaires résidentiels, offsites, kick-offs, séminaires de direction, incentives et team buildings, de 10 à plus de 300 personnes.`,en:`Company retreats, offsites, kickoffs, leadership retreats, incentives and team building, from 10 to 300+ people.`})}</p></details><details><summary>${t({fr:"Quelles destinations ?",en:"Which destinations?"})}</summary><p>${t({fr:`L'Europe et la Méditerranée, et des destinations long-courrier sur demande.`,en:`Europe and the Mediterranean, plus long-haul destinations on request.`})}</p></details><details><summary>${t({fr:"Puis-je garder mon emploi actuel ?",en:"Can I keep my current job?"})}</summary><p>${t({fr:`Oui, si votre contrat le permet. Vous travaillez à votre rythme, sans objectif imposé.`,en:`Yes, if your contract allows it. You work at your own pace, with no imposed targets.`})}</p></details><details><summary>${t({fr:"Dois-je avoir de l'expérience commerciale ?",en:"Do I need sales experience?"})}</summary><p>${t({fr:`C'est un plus, pas une obligation. Votre expérience en hôtellerie, événementiel ou voyage est votre meilleur atout.`,en:`It helps but isn't required. Your hotel, events or travel experience is your best asset.`})}</p></details><details><summary>${t({fr:"Où puis-je être basé ?",en:"Where can I be based?"})}</summary><p>${t({fr:`N'importe où dans le monde. Vous travaillez à distance, avec vos propres horaires.`,en:`Anywhere in the world. You work remotely, on your own schedule.`})}</p></details><details><summary>${t({fr:"Comment suis-je payé légalement ?",en:"How am I paid legally?"})}</summary><p>${t({fr:`En indépendant : vous nous facturez votre commission. Vous signez un accord partenaire qui inclut la confidentialité de notre base de lieux.`,en:`As an independent contractor: you invoice us for your commission. You sign a partner agreement that includes confidentiality on our venue database.`})}</p></details></div>
   </div></section>
 
-  <section class="sx tone-dark" id="apply" style="scroll-margin-top:80px"><div class="wrap split" style="align-items:start">
-    <div class="text"><span class="eyebrow">${t({fr:"Postuler",en:"Apply"})}</span><h2 class="hx-h2">${t({fr:"Prêt à vous lancer ?",en:"Ready to start?"})}</h2><p class="lede">${t({fr:"Huit questions, deux minutes. Nous revenons vers vous pour un premier appel.",en:"Eight questions, two minutes. We'll come back to you for a first call."})}</p></div>
+  <section class="sx tone-green" id="apply" style="scroll-margin-top:80px"><div class="wrap split" style="align-items:start">
+    <div class="text"><span class="eyebrow">${t({fr:"Postuler",en:"Apply"})}</span><h2 class="hx-h2">${t({fr:"Prêt à vous lancer ?",en:"Ready to start?"})}</h2><p class="lede">${t({fr:"Huit questions, deux minutes. Nous revenons vers vous pour un premier appel.",en:"Eight questions, two minutes. We'll come back to you for a first call."})}</p>
+      <div class="media ph pl-photo small">${img("pl_armsview", t({fr:"Une équipe bras dessus bras dessous face à la vue",en:"A team arm in arm, enjoying the view"}))}</div></div>
     <form class="form" data-form="planner">
       <label class="field"><span>${t({fr:"Nom complet",en:"Full name"})}</span><input id="pl-name" required autocomplete="name"></label>
       <label class="field"><span>Email</span><input id="pl-mail" type="email" required autocomplete="email"></label>
@@ -1581,7 +1609,7 @@ function route(){
 let lastKey = null;
 function initReveal(){
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const els = document.querySelectorAll("main .section .head, main .section .split > *, main .section .wrap > h2, main .section .wrap > .lede, main .steps > li, main .sizes > *, main .evtiles > *, main .grid > *, main .faq details, main .finalcta > *, main .cv-cities li, main .cv-venue, main .sx-head, main .kpis > *, main .bigsteps > li, main .acts > *");
+  const els = document.querySelectorAll("main .section .head, main .section .split > *, main .section .wrap > h2, main .section .wrap > .lede, main .steps > li, main .sizes > *, main .evtiles > *, main .grid > *, main .faq details, main .finalcta > *, main .cv-cities li, main .cv-venue, main .sx-head, main .kpis > *, main .bigsteps > li, main .acts > *, main .pl-steps > li, main .pl-perks > *, main .pl-ex > *, main .pl-rows > *");
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   els.forEach((el, i) => {
     const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
@@ -1655,7 +1683,7 @@ function initMotionPack(){
   });
   /* wipe-in for card images */
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("main .size .ph, main .act .ph, main .evtiles > a .ph, main [data-parallax]").forEach((ph, i) => {
+  document.querySelectorAll("main .size .ph, main .act .ph, main .evtiles > a .ph, main [data-parallax], main .pl-photo").forEach((ph, i) => {
     const sib = ph.closest("a,div.media") ? [...ph.closest("a,div.media").parentElement.children].indexOf(ph.closest("a,div.media")) : 0;
     ph.classList.add("wipe"); ph.style.setProperty("--d", (Math.max(0, sib) % 4) * 120 + "ms"); io2.observe(ph);
   });
