@@ -1139,7 +1139,7 @@ const isPl = () => ['admin', 'planner'].includes(S.me.role);
 const isAdm = () => S.me.role === 'admin';
 const SET = { commission_rate: .3, margin_floor: 15, company: {} };
 async function loadSettings() { const { data } = await sb.from('app_settings').select('key,value'); (data || []).forEach(r => SET[r.key] = r.value); SET.commission_rate = +SET.commission_rate || .3; SET.margin_floor = +SET.margin_floor || 15; }
-const dIso = d => d ? new Date(d).toISOString().slice(0, 10) : '';
+const dIso = d => { if (!d) return ''; const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const bizDays = n => { const x = new Date(); x.setHours(10, 0, 0, 0); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) n--; } return x.toISOString(); };
 const daysTo = d => d ? Math.ceil((new Date(d + (String(d).length === 10 ? 'T12:00' : '')) - Date.now()) / 864e5) : null;
@@ -1690,7 +1690,7 @@ async function ixDraft(p, b) {
   if (!bl.legal_name && !confirm('No billing details from the client yet. Use the company name?')) return;
   toast('Creating the InvoiceXpress draft…');
   const { data, error } = await sb.functions.invoke('ix-draft', { body: { payment_id: p.id } });
-  if (error || !data?.ok) { const md = modal(`<div class="shead"><h3>Create the draft in InvoiceXpress</h3><button class="x" data-cx>✕</button></div><div class="sbody"><div class="note err">${esc(data?.error || errMsg(error) || 'The InvoiceXpress connection is not set up yet.')}</div><div class="note">Details to copy into a new draft invoice:</div><textarea class="out" style="min-height:180px">Client: ${bl.legal_name || o.client_name}\nVAT / NIF: ${bl.vat || ''}\nAddress: ${[bl.address, bl.country].filter(Boolean).join(', ')}\nEmail: ${bl.email || o.client_email || ''}\n\nItem: ${o.name} · ${p.label}\nAmount: ${p.amount} EUR\nDue date: ${p.due_date || ''}\nReference: PSV-${o.id.slice(0, 6).toUpperCase()}</textarea></div>`); $$('[data-cx]', md).forEach(x => x.onclick = closeModal); return; }
+  if (error || !data?.ok) { const md = modal(`<div class="shead"><h3>Create the draft in InvoiceXpress</h3><button class="x" data-cx>✕</button></div><div class="sbody"><div class="note err">${esc(data?.error || 'InvoiceXpress is not connected yet. Ask Claude to set it up (you will add your API key yourself).')}</div><div class="note">Details to copy into a new draft invoice:</div><textarea class="out" style="min-height:180px">Client: ${bl.legal_name || o.client_name}\nVAT / NIF: ${bl.vat || ''}\nAddress: ${[bl.address, bl.country].filter(Boolean).join(', ')}\nEmail: ${bl.email || o.client_email || ''}\n\nItem: ${o.name} · ${p.label}\nAmount: ${p.amount} EUR\nDue date: ${p.due_date || ''}\nReference: PSV-${o.id.slice(0, 6).toUpperCase()}</textarea></div>`); $$('[data-cx]', md).forEach(x => x.onclick = closeModal); return; }
   await logEvent(o.id, 'payment', `InvoiceXpress draft created for ${p.label}`); toast('Draft created in InvoiceXpress'); tabPayments(b);
 }
 
