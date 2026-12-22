@@ -940,6 +940,44 @@ header.site{transform:translateZ(0)}
 .plp-rlist b{font:700 18px var(--head)}.plp-rlist span{color:var(--muted);font-size:15px;line-height:1.5}
 @media (hover:hover){.plp-rlist div:hover{transform:translateY(-5px);box-shadow:0 20px 40px -28px rgba(13,77,73,.5)}}
 @media (max-width:900px){.plp-remote{grid-template-columns:1fr}.plp-rphoto{aspect-ratio:4/3}.plp-rlist{grid-template-columns:1fr}}
+
+/* step-by-step application */
+.wz{background:#fff;border:1px solid var(--line,#ebe2d4);border-radius:26px;padding:clamp(24px,3.4vw,44px);min-height:520px;display:flex;flex-direction:column;box-shadow:0 24px 60px -40px rgba(0,0,0,.25)}
+.wz-prog{display:flex;align-items:center;gap:18px;margin-bottom:auto}
+.wz-n{font:600 14px var(--head);color:#5b6461;white-space:nowrap}
+.wz-bar{flex:1;height:4px;border-radius:4px;background:#f1ebe2;overflow:hidden}.wz-bar i{display:block;height:100%;background:#0d4d49;border-radius:4px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.wz-step{display:flex;flex-direction:column;flex:1;justify-content:center;padding-top:40px}
+.wz-step[hidden]{display:none}
+.wz-step.on{animation:wzin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes wzin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wz-step.shake{animation:wzshake .35s}
+@keyframes wzshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wz-q{display:block;font:700 clamp(22px,2.4vw,30px)/1.25 var(--head);letter-spacing:-.02em;color:#16201e;margin:0 0 10px}
+.wz-sub{color:#5b6461;font:400 15px/1.6 var(--head);margin:0 0 18px}
+.wz-in{width:100%;border:0;border-bottom:2px solid #e6e1d9;background:transparent;font:400 clamp(18px,1.8vw,22px) var(--head);color:#16201e;padding:12px 0;outline:none;border-radius:0;transition:border-color .2s}
+.wz-in:focus{border-color:#0d4d49}
+.wz-in::placeholder{color:#9aa19e}
+select.wz-in{cursor:pointer;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235b6461' stroke-width='2'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:26px}
+.wz-ta{border:1px solid #e6e1d9;border-radius:16px;padding:16px 18px;font-size:17px;resize:vertical}
+.wz-phone{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px}
+.wz-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.wz-help{margin-top:6px}.wz-help summary{cursor:pointer;list-style:none;color:#0d4d49;font:700 15px var(--head)}.wz-help summary::-webkit-details-marker{display:none}
+.wz-help > div{margin-top:12px;border:1px solid #ebe2d4;border-radius:16px;padding:16px 20px;font:400 15px/1.6 var(--head);color:#16201e}.wz-help ol{margin:6px 0 12px 18px;padding:0}
+.wz-pill{display:inline-block;background:#dcece7;color:#0d4d49;font-weight:700;padding:10px 18px;border-radius:999px}
+.wz-check{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;border:1px solid #e6e1d9;border-radius:16px;padding:16px 18px;margin-top:10px;cursor:pointer;font:400 16px/1.5 var(--head);color:#16201e;transition:border-color .2s,background .2s}
+.wz-check input{width:20px;height:20px;accent-color:#0d4d49;margin:2px 0 0}
+.wz-check:has(input:checked){border-color:#0d4d49;background:#f4f8f6}
+.wz-check.small{border:0;padding:6px 0;font-size:14px;color:#5b6461;margin-top:18px}
+.wz-yn{display:flex;gap:14px;margin-top:10px}
+.wz-yn label{cursor:pointer}.wz-yn input{position:absolute;opacity:0;pointer-events:none}
+.wz-yn span{display:grid;place-items:center;width:140px;height:96px;border:1px solid #e6e1d9;border-radius:18px;font:700 20px var(--head);color:#16201e;transition:all .2s}
+.wz-yn input:checked + span{border-color:#0d4d49;background:#0d4d49;color:#fff}
+.wz-yn input:focus-visible + span{outline:2px solid #0d4d49;outline-offset:2px}
+.wz-foot{display:flex;align-items:center;gap:18px;margin-top:40px}
+.wz-ok{min-width:120px}
+.wz-hint{color:#8b928f;font:400 14px var(--head)}.wz-hint b{color:#5b6461}
+.wz-back{margin-left:auto;background:none;border:0;cursor:pointer;color:#5b6461;font:600 15px var(--head)}
+@media (max-width:640px){.wz{min-height:0}.wz-hint{display:none}.wz-phone,.wz-two{grid-template-columns:1fr;gap:6px}.wz-yn span{width:110px;height:80px}}
 </style>
 
 <div id="app"></div>
@@ -1635,22 +1673,10 @@ function plannersPage(){
       <div class="plp-apply-l">
         <span class="tag">${t({fr:"Postuler",en:"Apply"})}</span>
         <h2>${t({fr:"Prêt à",en:"Ready to"})} <mark class="hl">${t({fr:"vous lancer ?",en:"start?"})}</mark></h2>
-        <p class="big">${t({fr:"Huit questions, deux minutes. Nous revenons vers vous pour un premier appel.",en:"Eight questions, about two minutes. We'll come back to you for a first call."})}</p>
+        <p class="big">${t({fr:"Huit questions, environ deux minutes. Nous revenons vers vous pour un premier appel.",en:"Eight questions, about two minutes. We'll come back to you for a first call."})}</p>
         <div class="plp-aphoto small">${img("pl_cafeteam", t({fr:"Une équipe travaille en terrasse avec ses ordinateurs",en:"A team working together at an outdoor café"}))}</div>
       </div>
-      <form class="form" data-form="planner">
-      <label class="field"><span>${t({fr:"Nom complet",en:"Full name"})}</span><input id="pl-name" required autocomplete="name"></label>
-      <label class="field"><span>Email</span><input id="pl-mail" type="email" required autocomplete="email"></label>
-      <label class="field"><span>${t({fr:"Téléphone / WhatsApp",en:"Phone / WhatsApp"})}</span><input id="pl-tel" autocomplete="tel"></label>
-      <label class="field"><span>${t({fr:"Ville et pays",en:"City and country"})}</span><input id="pl-loc" required></label>
-      <label class="field full"><span>${t({fr:"Profil LinkedIn",en:"LinkedIn profile"})}</span><input id="pl-li" type="url" placeholder="https://linkedin.com/in/…"></label>
-      <label class="field"><span>${t({fr:"Votre expérience",en:"Your background"})}</span><select id="pl-bg">${[{fr:"Hôtellerie",en:"Hotels"},{fr:"Événementiel",en:"Events"},{fr:"Agence de voyage",en:"Travel agency"},{fr:"Vente B2B",en:"B2B sales"},{fr:"Autre",en:"Other"}].map(o=>`<option>${t(o)}</option>`).join("")}</select></label>
-      <label class="field"><span>${t({fr:"Années d'expérience",en:"Years of experience"})}</span><select id="pl-yrs">${["0–2","3–5","6–10","10+"].map(o=>`<option>${o}</option>`).join("")}</select></label>
-      <label class="field full"><span>${t({fr:"Votre réseau : secteurs, types d'entreprises",en:"Your network: sectors, types of companies"})}</span><input id="pl-net"></label>
-      <label class="field full"><span>${t({fr:"Pourquoi vous ?",en:"Why you?"})}</span><textarea id="pl-msg" rows="4"></textarea></label>
-      <label class="consent full"><input type="checkbox" id="pl-ok" required> <span>${t({fr:"J'accepte d'être recontacté au sujet de ma candidature.",en:"I agree to be contacted about my application."})}</span></label>
-      <div class="full"><button class="btn accent" type="submit" data-track="planner_apply_submit">${t({fr:"Envoyer ma candidature",en:"Send my application"})}</button></div>
-    </form>
+      <form class="wz" data-form="planner" data-step="1" novalidate><div class="wz-prog"><span class="wz-n">1 / 8</span><div class="wz-bar"><i style="width:12%"></i></div></div><div class="wz-step on" data-s="1"><label class="wz-q" for="pl-name">${t({fr:"Votre nom",en:"Your name"})}</label><input class="wz-in" id="pl-name" required autocomplete="name" placeholder="${t({fr:"Tapez votre réponse…",en:"Type your answer here…"})}"><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span></div></div><div class="wz-step" data-s="2" hidden><label class="wz-q" for="pl-mail">${t({fr:"Adresse e-mail",en:"Email address"})}</label><input class="wz-in" id="pl-mail" type="email" required autocomplete="email" placeholder="you@example.com"><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div><div class="wz-step" data-s="3" hidden><label class="wz-q" for="pl-tel">${t({fr:"Le meilleur numéro pour vous joindre",en:"Best phone number to reach you"})}</label><p class="wz-sub">${t({fr:"Votre numéro direct ou WhatsApp, pour vous recontacter au sujet de votre candidature.",en:"Your direct or WhatsApp number, so we can follow up on your application."})}</p><div class="wz-phone"><select id="pl-cc" class="wz-in" aria-label="${t({fr:"Indicatif",en:"Country code"})}"><option value="+351">Portugal (+351)</option><option value="+33">France (+33)</option><option value="+44">United Kingdom (+44)</option><option value="+34">Spain (+34)</option><option value="+39">Italy (+39)</option><option value="+49">Germany (+49)</option><option value="+41">Switzerland (+41)</option><option value="+32">Belgium (+32)</option><option value="+31">Netherlands (+31)</option><option value="+353">Ireland (+353)</option><option value="+30">Greece (+30)</option><option value="+212">Morocco (+212)</option><option value="+230">Mauritius (+230)</option><option value="+971">United Arab Emirates (+971)</option><option value="+1">United States / Canada (+1)</option><option value="+55">Brazil (+55)</option><option value="+27">South Africa (+27)</option><option value="+61">Australia (+61)</option><option value="">${t({fr:"Autre",en:"Other"})}</option></select><input class="wz-in" id="pl-tel" type="tel" required autocomplete="tel-national" placeholder="912 345 678"></div><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div><div class="wz-step" data-s="4" hidden><label class="wz-q" for="pl-li">${t({fr:"URL de votre profil LinkedIn",en:"LinkedIn profile URL"})}</label><input class="wz-in" id="pl-li" required placeholder="linkedin.com/in/your-name" pattern=".*linkedin\.com/.+"><p class="wz-sub">${t({fr:"Un profil LinkedIn est requis pour ce rôle.",en:"A LinkedIn profile is required for this role."})}</p><details class="wz-help"><summary>${t({fr:"Vous ne trouvez pas votre lien ?",en:"Can't find your link?"})}</summary><div><b>${t({fr:"Dans l'app LinkedIn :",en:"In the LinkedIn app:"})}</b><ol><li>${t({fr:"Touchez votre photo, puis Voir le profil.",en:"Tap your profile photo, then View profile."})}</li><li>${t({fr:"Touchez les trois points (···) à côté de votre nom.",en:"Tap the three dots (···) next to your name."})}</li><li>${t({fr:"Touchez Partager le profil, puis Copier le lien.",en:"Tap Share profile via, then Copy link."})}</li></ol><b>${t({fr:"Sur ordinateur ou dans le navigateur :",en:"On a computer or in your phone's browser:"})}</b><p><a class="wz-pill" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener">${t({fr:"Ouvrir mon profil LinkedIn",en:"Open my LinkedIn profile"})}</a></p><p>${t({fr:"Puis revenez le coller ici. Il ressemble à linkedin.com/in/votre-nom.",en:"Then come back and paste it here. It looks like linkedin.com/in/your-name."})}</p></div></details><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div><div class="wz-step" data-s="5" hidden><label class="wz-q" for="pl-loc">${t({fr:"Où êtes-vous basé et quelle est votre expérience ?",en:"Where are you based, and what's your background?"})}</label><input class="wz-in" id="pl-loc" required placeholder="${t({fr:"Ville, pays",en:"City, country"})}"><div class="wz-two"><select class="wz-in" id="pl-bg" aria-label="${t({fr:"Votre expérience",en:"Your background"})}">${[{fr:"Hôtellerie",en:"Hotels"},{fr:"Événementiel",en:"Events"},{fr:"Agence de voyage",en:"Travel agency"},{fr:"Vente B2B",en:"B2B sales"},{fr:"Autre",en:"Other"}].map(o=>`<option>${t(o)}</option>`).join("")}</select><select class="wz-in" id="pl-yrs" aria-label="${t({fr:"Années d'expérience",en:"Years of experience"})}">${["0–2","3–5","6–10","10+"].map(o=>`<option value="${o}">${o} ${t({fr:"ans",en:"years"})}</option>`).join("")}</select></div><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div><div class="wz-step" data-s="6" hidden><p class="wz-q">${t({fr:"Avant d'aller plus loin, confirmez que vous avez bien lu et compris ce qui suit.",en:"Before we go further, please confirm you have read and understood the following."})}</p><p class="wz-sub">${t({fr:"Cochez les trois cases. Une case non cochée rend la candidature non recevable.",en:"Tick all three. Leaving any of them unticked disqualifies the application."})}</p><label class="wz-check"><input type="checkbox" required id="pl-c1"><span>${t({fr:"Je comprends qu'il s'agit d'abord d'un rôle commercial : mon travail est d'apporter des clients.",en:"I understand this is a sales role first: my job is to bring in clients."})}</span></label><label class="wz-check"><input type="checkbox" required id="pl-c2"><span>${t({fr:"Je comprends que je développe mon propre portefeuille : Permanent Summer Voyages ne me fournit pas de clients.",en:"I understand I build my own book of business: Permanent Summer Voyages does not hand me leads."})}</span></label><label class="wz-check"><input type="checkbox" required id="pl-c3"><span>${t({fr:"J'ai une expérience dans l'hôtellerie, l'événementiel ou le voyage.",en:"I have experience in hospitality, events or travel."})}</span></label><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div><div class="wz-step" data-s="7" hidden><label class="wz-q" for="pl-msg">${t({fr:"Comment trouveriez-vous vos dix premiers clients ?",en:"How would you get your first ten clients?"})}</label><p class="wz-sub">${t({fr:"Décrivez votre approche : quels canaux, quel type d'entreprises vous viseriez et pourquoi, et ce qui rendrait votre prise de contact personnelle. Deux ou trois lignes suffisent. Les réponses génériques écrites par une IA ne seront pas retenues.",en:"Describe your approach: which channels, which type of company you'd go after and why, and what would make your outreach feel personal. Two or three lines is enough. Generic AI-written answers will not be considered."})}</p><textarea class="wz-in wz-ta" id="pl-msg" rows="4" required placeholder="${t({fr:"Tapez votre réponse…",en:"Type your answer here…"})}"></textarea><div class="wz-foot"><button class="btn accent wz-ok" type="submit">OK</button><span class="wz-hint">${t({fr:"<b>Maj ⇧ + Entrée ↵</b> pour un retour à la ligne",en:"<b>Shift ⇧ + Enter ↵</b> for a new line"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div><div class="wz-step" data-s="8" hidden><p class="wz-q">${t({fr:"Êtes-vous à l'aise avec une rémunération 100 % à la commission ?",en:"Are you comfortable with a commission-only compensation model?"})}</p><div class="wz-yn"><label><input type="radio" name="pl-comm" value="yes" required><span>${t({fr:"Oui",en:"Yes"})}</span></label><label><input type="radio" name="pl-comm" value="no"><span>${t({fr:"Non",en:"No"})}</span></label></div><label class="wz-check small"><input type="checkbox" id="pl-ok" required><span>${t({fr:"J'accepte d'être recontacté au sujet de ma candidature.",en:"I agree to be contacted about my application."})}</span></label><div class="wz-foot"><button class="btn accent wz-ok" type="submit">${t({fr:"Envoyer ma candidature",en:"Send my application"})}</button><span class="wz-hint">${t({fr:"appuyez sur <b>Entrée</b> ↵",en:"press <b>Enter</b> ↵"})}</span><button type="button" class="wz-back" data-wzback>← ${t({fr:"Retour",en:"Back"})}</button></div></div></form>
     </div>
   </div></section>
   </div>`;
@@ -2653,6 +2679,21 @@ function initMotionPack(){
   /* steps slide in from the right */
   document.querySelectorAll("main .bigsteps > li.rv").forEach(li => li.classList.add("rv-x"));
 }
+function wzGo(f, n){
+  const steps = f.querySelectorAll(".wz-step"), N = steps.length;
+  n = Math.max(1, Math.min(N, n)); f.dataset.step = n;
+  steps.forEach(st => { const on = +st.dataset.s === n; st.hidden = !on; st.classList.toggle("on", on); });
+  f.querySelector(".wz-n").textContent = n + " / " + N;
+  f.querySelector(".wz-bar i").style.width = Math.round(n / N * 100) + "%";
+  const first = f.querySelector(`.wz-step[data-s="${n}"] .wz-in, .wz-step[data-s="${n}"] input`);
+  if (first && matchMedia("(hover:hover)").matches) setTimeout(() => first.focus({ preventScroll: true }), 50);
+  track("planner_step", { step: n });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-wzback]"); if (!b) return; const f = b.closest("form.wz"); wzGo(f, (+f.dataset.step || 1) - 1); });
+document.addEventListener("keydown", e => {
+  const ta = e.target.closest && e.target.closest("form.wz textarea"); if (!ta || e.key !== "Enter" || e.shiftKey) return;
+  e.preventDefault(); ta.form.requestSubmit ? ta.form.requestSubmit() : ta.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+});
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;
@@ -2827,11 +2868,17 @@ document.addEventListener("submit", e => {
     return;
   }
   if (f.dataset.form === "planner"){
-    const v = id => (f.querySelector("#"+id)||{}).value || ""; const L = lang==='fr';
-    const data = { form:"planner-application", lang, name:v("pl-name"), email:v("pl-mail"), phone:v("pl-tel"), location:v("pl-loc"), linkedin:v("pl-li"), background:v("pl-bg"), years:v("pl-yrs"), network:v("pl-net"), notes:v("pl-msg") };
-    const msg = [L?"Bonjour, je souhaite devenir planner indépendant :":"Hello, I'd like to become an independent planner:", `${data.name} · ${data.location}`, `${L?"Expérience":"Background"} : ${data.background} (${data.years})`, data.linkedin, data.network ? `${L?"Réseau":"Network"} : ${data.network}` : "", data.notes, `— ${data.email}${data.phone?" · "+data.phone:""}`].filter(Boolean).join("\n");
-    track("planner_apply");
-    sendForm(f, data, msg, L ? "Merci ! Nous revenons vers vous très vite pour un premier appel." : "Thank you! We'll get back to you shortly for a first call.");
+    const L = lang==='fr', cur = +f.dataset.step || 1, steps = f.querySelectorAll(".wz-step"), N = steps.length;
+    const box = f.querySelector(`.wz-step[data-s="${cur}"]`);
+    const bad = [...box.querySelectorAll("input,select,textarea")].find(x => !x.checkValidity());
+    if (bad) { bad.reportValidity ? bad.reportValidity() : null; bad.focus(); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); return; }
+    if (cur < N) { wzGo(f, cur + 1); return; }
+    const v = id => (f.querySelector("#"+id)||{}).value || "";
+    const comm = (f.querySelector('input[name="pl-comm"]:checked')||{}).value || "";
+    const data = { form:"planner-application", lang, name:v("pl-name"), email:v("pl-mail"), phone:(v("pl-cc")+" "+v("pl-tel")).trim(), linkedin:v("pl-li"), location:v("pl-loc"), background:v("pl-bg"), years:v("pl-yrs"), first_ten_clients:v("pl-msg"), commission_only_ok:comm };
+    const msg = [L?"Bonjour, je souhaite devenir planner indépendant :":"Hello, I'd like to become an independent planner:", `${data.name} · ${data.location}`, `${L?"Expérience":"Background"} : ${data.background} (${data.years})`, data.linkedin, `${L?"10 premiers clients":"First ten clients"} : ${data.first_ten_clients}`, `${L?"Commission seule OK":"Commission-only OK"} : ${comm}`, `— ${data.email} · ${data.phone}`].filter(Boolean).join("\n");
+    track("planner_apply", { commission_only_ok: comm });
+    sendForm(f, data, msg, L ? "Merci ! Nous lisons chaque candidature et revenons vers vous pour un premier appel." : "Thank you! We read every application and will come back to you for a first call.");
     return;
   }
   if (f.dataset.form === "venue"){
