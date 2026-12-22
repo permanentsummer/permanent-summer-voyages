@@ -127,8 +127,8 @@ function renderShell() {
   refreshBell(); setInterval(refreshBell, 60000);
   $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
   $('#pw').onclick = openProfile;
-  $('#scrim').onclick = closeSheets;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+  $('#scrim').onclick = () => closeSheet(topSheet());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#guidePick').hidden) { $('#guidePick').hidden = true; return; } closeSheet(topSheet()); } });
   document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
   document.addEventListener('copy', e => { if (!e.target.closest || !e.target.closest('input,textarea')) { const sel = String(getSelection()); if (sel.length > 300) e.preventDefault(); } });
   updateCount();
@@ -145,7 +145,10 @@ function go(v) {
   ({ today: viewToday, pipeline: viewPipeline, hotels: viewHotels, acts: viewActs, offers: viewOffers, planning: viewPlanning, team: viewTeam, admin: viewAdmin })[v]();
 }
 
-function openSheet(id) { $('#scrim').classList.add('on'); $('#' + id).classList.add('on'); }
+let ZTOP = 31;
+function openSheet(id) { const el = $('#' + id); $('#scrim').classList.add('on'); el.style.zIndex = ++ZTOP; el.classList.add('on'); }
+function topSheet() { return $$('.sheet.on').sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0]; }
+function closeSheet(el) { if (!el) return; el.classList.remove('on'); const left = $$('.sheet.on'); if (!left.length) { $('#scrim').classList.remove('on'); return; } const t = topSheet(); if (t && t.id === 'deal' && D && ['panel', 'proposal', 'mailer', 'drawer'].includes(el.id)) openDeal(D.o.id); }
 function closeSheets() { $$('.sheet').forEach(s => s.classList.remove('on')); $('#scrim')?.classList.remove('on'); }
 
 /* ---------------- search views ---------------- */
@@ -490,7 +493,7 @@ async function openPanel() {
   $('#pjLinks', d).onclick = () => { const L = hs.filter(h => h.vp).map(h => h.vp); L.length ? copyText(L.join('\n'), 'Venue links copied') : toast('None of these hotels has a venue page yet'); };
 }
 function bindDrawerIn(d) {
-  $$('[data-x]', d).forEach(b => b.onclick = closeSheets);
+  $$('[data-x]', d).forEach(b => b.onclick = () => closeSheet(b.closest('.sheet')));
   $$('[data-copy]', d).forEach(b => b.onclick = () => copyText(b.dataset.copy));
 }
 async function copyText(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg || 'Copied'); } catch { toast('Copy failed'); } }
