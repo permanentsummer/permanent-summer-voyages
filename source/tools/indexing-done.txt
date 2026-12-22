@@ -163,3 +163,15 @@
 2026-12-21	https://permanentsummervoyages.com/travel/
 2026-12-21	https://permanentsummervoyages.com/fr/comment-ca-marche/
 2026-12-21	https://permanentsummervoyages.com/how-it-works/
+2026-12-22	https://permanentsummervoyages.com/fr/proposer-votre-lieu/
+2026-12-22	https://permanentsummervoyages.com/list-your-venue/
+2026-12-22	https://permanentsummervoyages.com/fr/organiser-une-retraite/
+2026-12-22	https://permanentsummervoyages.com/plan-a-retreat/
+2026-12-22	https://permanentsummervoyages.com/fr/calculateur-budget/
+2026-12-22	https://permanentsummervoyages.com/budget-calculator/
+2026-12-22	https://permanentsummervoyages.com/fr/activites-team-building/
+2026-12-22	https://permanentsummervoyages.com/team-building-activities/
+2026-12-22	https://permanentsummervoyages.com/fr/guide-organiser-un-seminaire/
+2026-12-22	https://permanentsummervoyages.com/offsite-planning-guide/
+2026-12-22	https://permanentsummervoyages.com/fr/destinations/
+2026-12-22	https://permanentsummervoyages.com/destinations/
