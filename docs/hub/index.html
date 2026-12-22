@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your retreat | Permanent Summer Voyages</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--deep:#0b4744;--teal:#1f7a72;--sand:#f6efe4;--cream:#fbf8f2;--sun:#f2c14e;--ink:#1d2321;--muted:#6b7a77;--line:#e3dccf;--disp:"Bodoni Moda",Georgia,serif;--body:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--body);background:var(--sand);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:var(--deep);color:#fff;padding:22px 24px}.hin{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:var(--disp);font-size:22px;line-height:1}.logo small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.42em;margin-top:4px;opacity:.8}
+main{max-width:900px;margin:0 auto;padding:28px 18px 80px}
+.card{background:var(--cream);border-radius:16px;padding:26px 28px;margin-bottom:18px;box-shadow:0 8px 30px rgba(20,40,38,.06)}
+h1,h2{font-family:var(--disp);font-weight:500;color:var(--deep);line-height:1.1}h1{font-size:34px;margin-bottom:6px}h2{font-size:24px;margin-bottom:12px}
+.sub{color:var(--muted)}label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;font:400 15px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{font:500 15px var(--body);border:0;border-radius:99px;padding:12px 22px;cursor:pointer;background:var(--sun);color:var(--deep);text-decoration:none;display:inline-block}
+.btn.g{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:9px 18px;font-size:14px}
+.ok{background:#e3f4e6;color:#1d5a2e;border-radius:12px;padding:14px 16px}.err{background:#fbe3dc;color:#8a2f1a;border-radius:12px;padding:14px 16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:20px}}
+.hero{background:var(--deep);color:#fff;padding:10px 24px 40px}.hero .hin{display:block}.hero h1{color:#fff;font-size:40px}.hero .sub{color:rgba(255,255,255,.8)}
+.nav{position:sticky;top:0;background:var(--cream);border-bottom:1px solid var(--line);z-index:5}.nav .hin{max-width:900px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}.nav a{padding:13px 12px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap;font-size:14.5px}.nav a:hover{color:var(--deep)}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px}.facts b{display:block;font-family:var(--disp);font-size:22px;font-weight:500}.facts small{color:rgba(255,255,255,.75);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.day{border-left:3px solid var(--sun);padding:2px 0 2px 16px;margin:18px 0}.day h3{font-family:var(--disp);font-weight:500;font-size:20px;color:var(--deep)}.it{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}.it:last-child{border:0}.it .tm{font-weight:500;color:var(--teal)}.it small{color:var(--muted);display:block}
+.ib{margin:12px 0}.ib b{color:var(--deep);font-weight:500;display:block}.ib div{white-space:pre-line}
+.ct{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.ct a{color:var(--teal)}
+.doclink{display:block;padding:10px 0;color:var(--teal);border-bottom:1px solid var(--line);text-decoration:none}
+</style></head><body>
+<div id="app"><main><div class="card sub">Loading…</div></main></div>
+<script>(async function(){
+const SB='https://sjdrvboqweyxuujumbkc.supabase.co/rest/v1/rpc/',K='sb_publishable_hFc3X1cHLB9dE-pFEL7zMw_bjQ86I6D';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r));
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=document.getElementById('app'),t=new URLSearchParams(location.search).get('h');
+let H;try{if(!/^[a-f0-9]{32}$/.test(t||''))throw 0;H=await rpc('get_hub',{p_token:t});if(!H||!H.hub)throw 0}catch(x){app.innerHTML='<main><div class="card"><h1>Page not available yet</h1><p class="sub">Your retreat page is not published yet. Please contact your planner.</p></div></main>';return}
+const fr=(navigator.language||'').startsWith('fr')&&new URLSearchParams(location.search).get('l')!=='en'||new URLSearchParams(location.search).get('l')==='fr';
+const X=fr?{prog:'Programme',info:'Infos pratiques',ct:'Contacts',docs:'Documents',room:'Rooming list',req:'Une demande ?',pax:'Participants',arr:'Arrivée',dep:'Départ',days:'jours',rH:'Ajoutez chaque participant',rP:'Une ligne par personne. Vos informations servent uniquement à organiser le séminaire.',g:'Nom complet',em:'Email',rw:'Partage la chambre avec',rt:'Type de chambre',diet:'Régime alimentaire / allergies',fa:'Arrivée (vol, heure)',fd:'Départ (vol, heure)',nt:'Remarques',add:'Ajouter ce participant',added:'Ajouté ! Vous pouvez ajouter la personne suivante.',qH:'Une modification ou une question ?',qP:'Votre planner reçoit votre message immédiatement.',qn:'Votre nom',qt:'Votre message',send:'Envoyer',sent:'Message envoyé, merci !',er:'Erreur, merci de réessayer.',planner:'Votre planner',advisor:'Votre conseiller',single:'Individuelle',twin:'Twin (2 lits)',dbl:'Double'}:{prog:'Programme',info:'Practical info',ct:'Contacts',docs:'Documents',room:'Rooming list',req:'A request?',pax:'Participants',arr:'Arrival',dep:'Departure',days:'days',rH:'Add each participant',rP:'One entry per person. Your details are only used to organise the retreat.',g:'Full name',em:'Email',rw:'Shares room with',rt:'Room type',diet:'Dietary needs / allergies',fa:'Arrival (flight, time)',fd:'Departure (flight, time)',nt:'Notes',add:'Add this participant',added:'Added! You can add the next person.',qH:'A change or a question?',qP:'Your planner receives your message right away.',qn:'Your name',qt:'Your message',send:'Send',sent:'Message sent, thank you!',er:'Something went wrong, please try again.',planner:'Your planner',advisor:'Your advisor',single:'Single',twin:'Twin (2 beds)',dbl:'Double'};
+document.documentElement.lang=fr?'fr':'en';
+const fd=d=>d?new Date(d+'T12:00').toLocaleDateString(fr?'fr-FR':'en-GB',{weekday:'short',day:'numeric',month:'long'}):'';
+const h=H.hub||{},days=(h.days||[]).filter(d=>d.title||(d.items||[]).some(i=>i.what)),info=(h.info||[]).filter(i=>i.t||i.b),docs=(h.docs||[]).filter(d=>d.u&&/^https?:\/\//.test(d.u));
+const cts=[...(h.contacts||[]).filter(c=>c.n)];if(H.planner&&H.planner.name&&!cts.some(c=>c.n===H.planner.name))cts.push({n:H.planner.name,r:X.planner,p:H.planner.phone,e:H.planner.email});
+const nd=H.arrival&&H.departure?Math.round((new Date(H.departure)-new Date(H.arrival))/864e5)+1:'';
+const tel=p=>p?`<a href="https://wa.me/${String(p).replace(/[^\d]/g,'')}" target="_blank" rel="noopener">${e(p)}</a>`:'';
+app.innerHTML=`<header><div class="hin"><div class="logo">Permanent Summer<small>VOYAGES</small></div></div></header>
+<div class="hero"><div class="hin" style="max-width:900px;margin:0 auto"><div class="sub">${e(H.client)}</div><h1>${e(H.name)}</h1><div class="facts">${H.arrival?`<div><b>${fd(H.arrival)}</b><small>${X.arr}</small></div>`:''}${H.departure?`<div><b>${fd(H.departure)}</b><small>${X.dep}</small></div>`:''}${H.pax?`<div><b>${e(H.pax)}</b><small>${X.pax}</small></div>`:''}${nd?`<div><b>${nd}</b><small>${X.days}</small></div>`:''}</div></div></div>
+<div class="nav"><div class="hin">${days.length?`<a href="#prog">${X.prog}</a>`:''}${info.length?`<a href="#info">${X.info}</a>`:''}${cts.length?`<a href="#ct">${X.ct}</a>`:''}${docs.length?`<a href="#docs">${X.docs}</a>`:''}<a href="#room">${X.room}</a><a href="#req">${X.req}</a></div></div>
+<main>${h.intro?`<div class="card"><div style="white-space:pre-line">${e(h.intro)}</div></div>`:''}
+${days.length?`<div class="card" id="prog"><h2>${X.prog}</h2>${days.map(d=>`<div class="day"><h3>${d.date?fd(d.date)+(d.title?' · ':''):''}${e(d.title)}</h3>${(d.items||[]).filter(i=>i.what).map(i=>`<div class="it"><div class="tm">${e(i.time)}</div><div>${e(i.what)}${i.where?` <span class="sub">· ${e(i.where)}</span>`:''}${i.note?`<small>${e(i.note)}</small>`:''}</div></div>`).join('')}</div>`).join('')}</div>`:''}
+${info.length?`<div class="card" id="info"><h2>${X.info}</h2>${info.map(i=>`<div class="ib"><b>${e(i.t)}</b><div>${e(i.b)}</div></div>`).join('')}</div>`:''}
+${cts.length?`<div class="card" id="ct"><h2>${X.ct}</h2>${cts.map(c=>`<div class="ct"><div><b>${e(c.n)}</b> <span class="sub">${e(c.r||'')}</span></div><div>${tel(c.p)}${c.e?` · <a href="mailto:${e(c.e)}">${e(c.e)}</a>`:''}</div></div>`).join('')}</div>`:''}
+${docs.length?`<div class="card" id="docs"><h2>${X.docs}</h2>${docs.map(d=>`<a class="doclink" href="${e(d.u)}" target="_blank" rel="noopener">📄 ${e(d.n||d.u)}</a>`).join('')}</div>`:''}
+<div class="card" id="room"><h2>${X.rH}</h2><p class="sub">${X.rP}</p><div class="row"><div><label>${X.g} *</label><input id="g1"></div><div><label>${X.em}</label><input id="g2" type="email"></div></div><div class="row"><div><label>${X.rt}</label><select id="g4"><option value="">–</option><option>${X.single}</option><option>${X.twin}</option><option>${X.dbl}</option></select></div><div><label>${X.rw}</label><input id="g3"></div></div><label>${X.diet}</label><input id="g5"><div class="row"><div><label>${X.fa}</label><input id="g6"></div><div><label>${X.fd}</label><input id="g7"></div></div><label>${X.nt}</label><input id="g8"><div id="gM" style="margin:10px 0"></div><button id="gGo">${X.add}</button></div>
+<div class="card" id="req"><h2>${X.qH}</h2><p class="sub">${X.qP}</p><label>${X.qn}</label><input id="q1"><label>${X.qt}</label><textarea id="q2" rows="4"></textarea><div id="qM" style="margin:10px 0"></div><button id="qGo">${X.send}</button></div></main>`;
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('gGo').onclick=async function(){if(v('g1').length<2)return;this.disabled=true;try{await rpc('hub_add_guest',{p_token:t,g:{guest:v('g1'),email:v('g2'),room_with:v('g3'),room_type:v('g4'),diet:v('g5'),arrival:v('g6'),departure:v('g7'),notes:v('g8')}});['g1','g2','g3','g5','g6','g7','g8'].forEach(i=>document.getElementById(i).value='');document.getElementById('gM').innerHTML='<div class="ok">'+X.added+'</div>'}catch(x){document.getElementById('gM').innerHTML='<div class="err">'+X.er+'</div>'}this.disabled=false};
+document.getElementById('qGo').onclick=async function(){if(v('q2').length<3)return;this.disabled=true;try{await rpc('hub_request',{p_token:t,p_name:v('q1'),p_text:v('q2')});document.getElementById('q2').value='';document.getElementById('qM').innerHTML='<div class="ok">'+X.sent+'</div>'}catch(x){document.getElementById('qM').innerHTML='<div class="err">'+X.er+'</div>'}this.disabled=false};
+})();</script>
+</body></html>

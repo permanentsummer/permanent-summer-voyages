@@ -174,5 +174,35 @@ document.title=(L=='fr'?'Proposition – ':'Proposal – ')+P.c+' | Permanent Su
 })();
 </script>
 <script>(function(){try{var t=new URLSearchParams(location.search).get('o');if(t&&/^[a-f0-9]{32}$/.test(t)&&!sessionStorage.getItem('v_'+t)){sessionStorage.setItem('v_'+t,'1');fetch('https://sjdrvboqweyxuujumbkc.supabase.co/rest/v1/rpc/track_view',{method:'POST',headers:{'apikey':'sb_publishable_hFc3X1cHLB9dE-pFEL7zMw_bjQ86I6D','Content-Type':'application/json'},body:JSON.stringify({p_token:t}),keepalive:true}).catch(function(){})}}catch(e){}})();</script>
+<style>
+.accbox{position:fixed;inset:0;background:rgba(11,40,38,.55);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.accbox.on{display:flex}
+.acc{background:#fbf8f2;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:28px 30px;font-family:var(--body)}
+.acc h3{font-family:var(--disp);font-weight:500;font-size:28px;color:var(--deep);margin-bottom:6px}.acc p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-bottom:14px}
+.acc label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.acc input,.acc select,.acc textarea{width:100%;font:400 15px var(--body);padding:10px 12px;border:1px solid #d8d1c4;border-radius:10px;background:#fff}
+.acc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acc .bt{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acc button{font:500 15px var(--body);border:0;border-radius:99px;padding:12px 22px;cursor:pointer;background:var(--sun);color:var(--deep)}.acc button.g{background:transparent;color:var(--muted)}
+.acc .ok{background:#e3f4e6;border-radius:12px;padding:14px;color:#1d5a2e}
+@media print{.accbox{display:none!important}}
+</style>
+<div class="accbox" id="accBox"><div class="acc" id="acc"></div></div>
+<script>(async function(){try{
+var t=new URLSearchParams(location.search).get('o');if(!t||!/^[a-f0-9]{32}$/.test(t))return;
+var m=location.hash.match(/d=([A-Za-z0-9_-]+)/);if(!m)return;
+var b=m[1].replace(/-/g,'+').replace(/_/g,'/');var bin=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});
+var P=JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+var fr=P.l=='fr',O=(P.o||[]);if(!O.length)return;
+var X=fr?{btn:'Accepter cette proposition',h:'Choisissez votre option',p:'Indiquez l\'option retenue et les informations de facturation. Nous vous enverrons ensuite le contrat à signer en ligne. Rien n\'est facturé à cette étape.',opt:'Option',co:'Raison sociale',vat:'N° TVA / NIF',ad:'Adresse de facturation',cty:'Pays',em:'Email de facturation',sg:'Signataire du contrat (nom)',ti:'Fonction',go:'Confirmer mon choix',cx:'Annuler',ok:'Merci ! Votre choix est enregistré. Votre conseiller vous envoie le contrat très vite.',er:'Une erreur est survenue. Merci de réessayer ou de contacter votre conseiller.',req:'Merci de remplir la raison sociale, l\'email et le signataire.'}:{btn:'Accept this proposal',h:'Choose your option',p:'Tell us which option you prefer and your billing details. We will then send you the contract to sign online. Nothing is charged at this step.',opt:'Option',co:'Company legal name',vat:'VAT / tax number',ad:'Billing address',cty:'Country',em:'Billing email',sg:'Contract signatory (name)',ti:'Job title',go:'Confirm my choice',cx:'Cancel',ok:'Thank you! Your choice is saved. Your advisor will send you the contract shortly.',er:'Something went wrong. Please try again or contact your advisor.',req:'Please fill in the company name, email and signatory.'};
+var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var tb=document.getElementById('tb');var bt=document.createElement('button');bt.textContent=X.btn;bt.style.background='#fff';tb.insertBefore(bt,tb.firstChild);
+var box=document.getElementById('accBox'),a=document.getElementById('acc');
+bt.onclick=function(){a.innerHTML='<h3>'+X.h+'</h3><p>'+X.p+'</p><label>'+X.opt+'</label><select id="aO">'+O.map(function(o,i){return '<option value="'+i+'">'+X.opt+' '+(i+1)+(o.h||o.t?' · '+e(o.h||o.t):'')+'</option>'}).join('')+'</select><label>'+X.co+'</label><input id="aC"><div class="row"><div><label>'+X.vat+'</label><input id="aV"></div><div><label>'+X.cty+'</label><input id="aY"></div></div><label>'+X.ad+'</label><textarea id="aA" rows="2"></textarea><label>'+X.em+'</label><input id="aE" type="email"><div class="row"><div><label>'+X.sg+'</label><input id="aS"></div><div><label>'+X.ti+'</label><input id="aT"></div></div><div id="aM"></div><div class="bt"><button id="aGo">'+X.go+'</button><button class="g" id="aCx">'+X.cx+'</button></div>';
+box.classList.add('on');document.getElementById('aCx').onclick=function(){box.classList.remove('on')};
+document.getElementById('aGo').onclick=async function(){var v=function(id){return document.getElementById(id).value.trim()};
+if(!v('aC')||!v('aE')||!v('aS')){document.getElementById('aM').innerHTML='<p style="color:#b4462e">'+X.req+'</p>';return}
+var i=+v('aO'),o=O[i];this.disabled=true;
+var r=await fetch('https://sjdrvboqweyxuujumbkc.supabase.co/rest/v1/rpc/accept_offer',{method:'POST',headers:{'apikey':'sb_publishable_hFc3X1cHLB9dE-pFEL7zMw_bjQ86I6D','Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_option:i,p_title:(o.h||o.t||(X.opt+' '+(i+1))),p_billing:{legal_name:v('aC'),vat:v('aV'),country:v('aY'),address:v('aA'),email:v('aE'),signatory:v('aS'),title:v('aT')}})});
+a.innerHTML=r.ok?'<h3>✓</h3><div class="ok">'+X.ok+'</div><div class="bt"><button class="g" onclick="document.getElementById(\'accBox\').classList.remove(\'on\')">OK</button></div>':'<div class="ok" style="background:#fbe3dc;color:#8a2f1a">'+X.er+'</div>';if(r.ok)bt.remove()}};
+}catch(x){}})();</script>
 </body>
 </html>

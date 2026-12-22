@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your retreat contract | Permanent Summer Voyages</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--deep:#0b4744;--teal:#1f7a72;--sand:#f6efe4;--cream:#fbf8f2;--sun:#f2c14e;--ink:#1d2321;--muted:#6b7a77;--line:#e3dccf;--disp:"Bodoni Moda",Georgia,serif;--body:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--body);background:var(--sand);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:var(--deep);color:#fff;padding:22px 24px}.hin{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:var(--disp);font-size:22px;line-height:1}.logo small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.42em;margin-top:4px;opacity:.8}
+main{max-width:900px;margin:0 auto;padding:28px 18px 80px}
+.card{background:var(--cream);border-radius:16px;padding:26px 28px;margin-bottom:18px;box-shadow:0 8px 30px rgba(20,40,38,.06)}
+h1,h2{font-family:var(--disp);font-weight:500;color:var(--deep);line-height:1.1}h1{font-size:34px;margin-bottom:6px}h2{font-size:24px;margin-bottom:12px}
+.sub{color:var(--muted)}label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;font:400 15px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{font:500 15px var(--body);border:0;border-radius:99px;padding:12px 22px;cursor:pointer;background:var(--sun);color:var(--deep);text-decoration:none;display:inline-block}
+.btn.g{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;padding:9px 18px;font-size:14px}
+.ok{background:#e3f4e6;color:#1d5a2e;border-radius:12px;padding:14px 16px}.err{background:#fbe3dc;color:#8a2f1a;border-radius:12px;padding:14px 16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:20px}}
+.doc{font-family:Georgia,serif;font-size:15px;line-height:1.65;background:#fff}.doc h1{font-family:Georgia,serif;font-size:24px}.doc h2{font-family:Georgia,serif;font-size:16px;color:var(--ink);margin:20px 0 6px}.doc p,.doc ul{margin-bottom:10px}.doc ul{padding-left:22px}.doc .ref{color:var(--muted)}.doc .sigs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.sigrec{border:2px solid var(--teal);border-radius:12px;padding:14px 16px;margin-top:18px;font-family:var(--body)}
+.chk{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink)}.chk input{width:auto;margin-top:4px}
+@media print{header,#signCard,.noprint{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;padding:0}}
+</style></head><body>
+<header><div class="hin"><div class="logo">Permanent Summer<small>VOYAGES</small></div><button class="btn g noprint" onclick="window.print()" id="pdf">Download PDF</button></div></header>
+<main><div id="app"><div class="card sub">Loading…</div></div></main>
+<script>(async function(){
+const SB='https://sjdrvboqweyxuujumbkc.supabase.co/rest/v1/rpc/',K='sb_publishable_hFc3X1cHLB9dE-pFEL7zMw_bjQ86I6D';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r));
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=document.getElementById('app'),t=new URLSearchParams(location.search).get('c');
+let C;try{if(!/^[a-f0-9]{32}$/.test(t||''))throw 0;C=await rpc('get_contract',{p_token:t});if(!C||!C.html)throw 0}catch(x){app.innerHTML='<div class="card"><h1>Contract not found</h1><p class="sub">This link is incomplete or the contract is not ready yet. Please contact your advisor.</p></div>';return}
+const fr=C.lang==='fr';document.documentElement.lang=fr?'fr':'en';
+const X=fr?{pdf:'Télécharger le PDF',h:'Signer le contrat',p:'Lisez le contrat ci dessus. En tapant votre nom et en cliquant sur Signer, vous acceptez le contrat au nom de votre société, avec la même valeur qu\'une signature manuscrite.',n:'Nom complet',ti:'Fonction',ag:'J\'ai lu et j\'accepte le présent contrat et je suis habilité(e) à engager ma société.',go:'Signer le contrat',req:'Merci d\'indiquer votre nom et de cocher la case.',ok:'Merci ! Le contrat est signé. Nous vous envoyons la facture d\'acompte et commençons à tout confirmer.',rec:'Signé électroniquement par',on:'le',v:'version',er:'La signature n\'a pas pu être enregistrée. Merci de réessayer.'}:{pdf:'Download PDF',h:'Sign the contract',p:'Please read the contract above. By typing your name and clicking Sign, you accept this agreement on behalf of your company, with the same value as a handwritten signature.',n:'Full name',ti:'Job title',ag:'I have read and accept this agreement and I am authorised to sign on behalf of my company.',go:'Sign the contract',req:'Please type your name and tick the box.',ok:'Thank you! The contract is signed. We will send you the deposit invoice and start confirming everything.',rec:'Signed electronically by',on:'on',v:'version',er:'The signature could not be saved. Please try again.'};
+document.getElementById('pdf').textContent=X.pdf;
+const rec=s=>`<div class="sigrec"><b>✓ ${X.rec} ${e(s.name)}</b>${s.title?', '+e(s.title):''} ${X.on} ${new Date(s.at).toLocaleString(fr?'fr-FR':'en-GB')} (${X.v} ${e(s.version||1)})</div>`;
+const draw=()=>{app.innerHTML=`<div class="card doc">${C.html}${C.signed?rec(C.signed):''}</div>`+(C.signed?'':`<div class="card" id="signCard"><h2>${X.h}</h2><p class="sub">${X.p}</p><div class="row"><div><label>${X.n}</label><input id="sN"></div><div><label>${X.ti}</label><input id="sT"></div></div><label class="chk"><input type="checkbox" id="sA"> ${X.ag}</label><div id="sM" style="margin:10px 0"></div><button id="sGo">${X.go}</button></div>`);
+const g=document.getElementById('sGo');if(!g)return;g.onclick=async()=>{const n=document.getElementById('sN').value.trim();if(n.length<3||!document.getElementById('sA').checked){document.getElementById('sM').innerHTML='<div class="err">'+X.req+'</div>';return}g.disabled=true;
+try{await rpc('sign_contract',{p_token:t,p_name:n,p_title:document.getElementById('sT').value.trim(),p_ua:navigator.userAgent});C.signed={name:n,title:document.getElementById('sT').value.trim(),at:new Date().toISOString(),version:C.version};draw();app.insertAdjacentHTML('beforeend','<div class="ok noprint">'+X.ok+'</div>')}catch(x){g.disabled=false;document.getElementById('sM').innerHTML='<div class="err">'+X.er+'</div>'}}};
+draw();})();</script>
+</body></html>

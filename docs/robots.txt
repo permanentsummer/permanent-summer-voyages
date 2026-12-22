@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /explorer/
+Disallow: /offer/
+Disallow: /proposal/
+Disallow: /contract/
+Disallow: /hub/
 
 Sitemap: https://permanentsummervoyages.com/sitemap.xml
