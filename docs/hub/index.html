@@ -43,7 +43,7 @@ const X=fr?{prog:'Programme',info:'Infos pratiques',ct:'Contacts',docs:'Document
 document.documentElement.lang=fr?'fr':'en';
 const fd=d=>d?new Date(d+'T12:00').toLocaleDateString(fr?'fr-FR':'en-GB',{weekday:'short',day:'numeric',month:'long'}):'';
 const h=H.hub||{},days=(h.days||[]).filter(d=>d.title||(d.items||[]).some(i=>i.what)),info=(h.info||[]).filter(i=>i.t||i.b),docs=(h.docs||[]).filter(d=>d.u&&/^https?:\/\//.test(d.u));
-const cts=[...(h.contacts||[]).filter(c=>c.n)];if(H.planner&&H.planner.name&&!cts.some(c=>c.n===H.planner.name))cts.push({n:H.planner.name,r:X.planner,p:H.planner.phone,e:H.planner.email});
+const cts=[...(h.contacts||[]).filter(c=>c.n)];if(H.planner&&H.planner.name){const m=cts.find(c=>c.n===H.planner.name);if(m){m.p=m.p||H.planner.phone;m.e=m.e||H.planner.email}else cts.push({n:H.planner.name,r:X.planner,p:H.planner.phone,e:H.planner.email})}
 const nd=H.arrival&&H.departure?Math.round((new Date(H.departure)-new Date(H.arrival))/864e5)+1:'';
 const tel=p=>p?`<a href="https://wa.me/${String(p).replace(/[^\d]/g,'')}" target="_blank" rel="noopener">${e(p)}</a>`:'';
 app.innerHTML=`<header><div class="hin"><div class="logo">Permanent Summer<small>VOYAGES</small></div></div></header>

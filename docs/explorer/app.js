@@ -146,7 +146,7 @@ function go(v) {
 }
 
 let ZTOP = 31;
-function openSheet(id) { const el = $('#' + id); $('#scrim').classList.add('on'); el.style.zIndex = ++ZTOP; el.classList.add('on'); }
+function openSheet(id) { const el = $('#' + id); if (!$$('.sheet.on').length) ZTOP = 31; $('#scrim').classList.add('on'); el.style.zIndex = ++ZTOP; el.classList.add('on'); }
 function topSheet() { return $$('.sheet.on').sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0]; }
 function closeSheet(el) { if (!el) return; el.classList.remove('on'); const left = $$('.sheet.on'); if (!left.length) { $('#scrim').classList.remove('on'); return; } const t = topSheet(); if (t && t.id === 'deal' && D && ['panel', 'proposal', 'mailer', 'drawer'].includes(el.id)) openDeal(D.o.id); }
 function closeSheets() { $$('.sheet').forEach(s => s.classList.remove('on')); $('#scrim')?.classList.remove('on'); }
@@ -889,12 +889,14 @@ const SET_EMO = { Beach: '🌊', Island: '🏝️', Mountain: '⛰️', Mountain
 const emoOf = h => SET_EMO[setsOf(h)[0]] || '☀️';
 function autoPitch(h, lang) {
   const fr = lang === 'fr', s = setsOf(h)[0] || '', area = areaName(h);
-  const type = String(h.ty || '').split(',')[0].trim().toLowerCase() || (fr ? 'lieu' : 'venue');
+  let type = String(h.ty || '').split(',')[0].trim().toLowerCase() || (fr ? 'lieu' : 'venue');
+  if (/[^s]s$/.test(type)) type = type.slice(0, -1);
+  const A = /^[aeiou]/.test(type) ? 'An' : 'A';
   const where = fr ? { Beach: 'les pieds dans l\'eau', Island: 'au cœur de l\'île', Mountain: 'en pleine montagne', City: 'au cœur de la ville', Village: 'dans un village plein de charme', Remote: 'loin de tout' }[s] || 'dans un cadre superbe' : { Beach: 'right by the beach', Island: 'on the island', Mountain: 'up in the mountains', City: 'in the heart of the city', Village: 'in a charming village', Remote: 'tucked away from it all' }[s] || 'in a beautiful setting';
   const close = fr ? { Beach: 'Votre équipe travaille le matin et se baigne après le déjeuner.', Island: 'Le soleil, la mer et assez d\'espace pour bien travailler ensemble.', Mountain: 'Idéal pour des sessions concentrées et de belles marches.', City: 'Parfait si votre équipe aime bien manger et sortir le soir.', Village: 'Calme et intimiste, parfait pour réfléchir et partager de longs dîners.', Remote: 'Un vrai break pour se déconnecter et revenir avec des idées claires.' }[s] || 'Une très bonne base pour bien travailler et profiter de la destination.' : { Beach: 'Your team works in the morning and is in the sea after lunch.', Island: 'Sun, sea and plenty of space to work well together.', Mountain: 'Perfect for focused sessions and long walks to clear the head.', City: 'Great if your team loves good food and evenings out after the sessions.', Village: 'Quiet and intimate, made for big thinking and long dinners together.', Remote: 'A real reset to unplug and come back with clear ideas.' }[s] || 'A great base to work well together and enjoy the destination.';
   const size = h.rooms ? (fr ? ` avec ${h.rooms} chambres` : ` with ${h.rooms} rooms`) : ''; const meet = h.mc ? (fr ? ` et un espace de réunion jusqu'à ${h.mc} personnes` : ` and a meeting space for up to ${h.mc} people`) : '';
-  if (s === 'City' && area) return fr ? `Un ${type} au cœur de ${area}${size}${meet}. ${close}` : `A ${type} in the heart of ${area}${size}${meet}. ${close}`;
-  return fr ? `Un ${type} ${where}${area ? ' près de ' + area : ''}${size}${meet}. ${close}` : `A ${type} ${where}${area ? ' near ' + area : ''}${size}${meet}. ${close}`;
+  if (s === 'City' && area) return fr ? `Un ${type} au cœur de ${area}${size}${meet}. ${close}` : `${A} ${type} in the heart of ${area}${size}${meet}. ${close}`;
+  return fr ? `Un ${type} ${where}${area ? ' près de ' + area : ''}${size}${meet}. ${close}` : `${A} ${type} ${where}${area ? ' near ' + area : ''}${size}${meet}. ${close}`;
 }
 function newPR(keys) {
   const B = getBrief();
@@ -906,6 +908,8 @@ async function openProposal() {
   (await Promise.all(p.data.keys.map(getHotel))).forEach(h => h && (PH[h.k] = h));
   (await Promise.all(p.data.acts.map(getAct))).forEach(a => a && (PA[a.k] = a));
   PR = p.data.pr || newPR(p.data.keys.filter(k => PH[k]));
+  if (p.contact_id && (!PR.contact || !PR.email)) { const { data: c } = await sb.from('contacts').select('name,email,lang').eq('id', p.contact_id).maybeSingle(); if (c) { PR.contact = PR.contact || c.name || ''; PR.email = PR.email || c.email || ''; if (!p.data.pr && c.lang === 'fr') PR.lang = 'fr'; } }
+  if (!PR.company) PR.company = p.client_name || ''; if (!PR.pax && p.pax) PR.pax = p.pax; if (!PR.ci && p.arrival) PR.ci = p.arrival; if (!PR.co && p.departure) PR.co = p.departure;
   PR.opts = PR.opts.filter(o => PH[o.k]);
   if (!PR.opts.length) PR.opts = p.data.keys.filter(k => PH[k]).slice(0, 3).map(mkOpt);
   p.data.pr = PR; drawProposal();
@@ -1030,7 +1034,7 @@ async function addVersion(kind, link) { const p = S.pj; p.data.versions = p.data
 async function markSent(kind, link) {
   const p = S.pj; await addVersion(kind, link);
   if (p.status === 'draft') { const { error } = await sb.from('offers').update({ status: 'sent', sent_at: new Date().toISOString(), link }).eq('id', p.id); if (!error) { p.status = 'sent'; p.sent_at = new Date().toISOString(); } }
-  if (['new', 'contacted', 'qualified'].includes(p.stage || 'new')) { await sb.from('offers').update({ stage: 'proposal', next_action: 'Follow up on the proposal', next_action_at: addDays(new Date(), 2).toISOString() }).eq('id', p.id); p.stage = 'proposal'; await sb.from('tasks').insert({ offer_id: p.id, title: 'Follow up on the proposal', due_at: addDays(new Date(), 2).toISOString() }); }
+  if (['new', 'contacted', 'qualified'].includes(p.stage || 'new')) { const fu = bizDays(2); await sb.from('offers').update({ stage: 'proposal', next_action: 'Follow up on the proposal', next_action_at: fu }).eq('id', p.id); p.stage = 'proposal'; p.next_action_at = fu; await sb.from('tasks').insert({ offer_id: p.id, title: 'Follow up on the proposal', due_at: fu }); }
   await logEvent(p.id, 'email', kind + ' (proposal)');
 }
 function clientMail(link) {
@@ -1082,7 +1086,7 @@ async function viewOffers() {
   <div class="btnrow">${admin ? '<select id="oAgent" class="inp" style="width:auto"><option value="">All freelancers</option></select>' : ''}
   <select id="oSt" class="inp" style="width:auto"><option value="">All statuses</option><option value="draft">Draft</option><option value="sent">Sent</option><option value="viewed">Opened by client</option><option value="won">Won</option><option value="lost">Lost</option></select>
   <button class="btn sea" id="oNew" style="margin-left:auto">+ New project</button></div><div id="olist"><div class="skel"></div></div></div>`;
-  $('#oNew').onclick = async () => { const n = prompt('Project name (e.g. client and dates)', ''); if (n === null) return; await newProject(n.trim() || 'New project'); openPanel(); };
+  $('#oNew').onclick = async () => { openNewLead(); return; const n = ''; await newProject(n.trim() || 'New project'); openPanel(); };
   await loadPeople();
   if (admin) $('#oAgent').innerHTML += Object.values(S.people).map(p => `<option value="${p.id}">${esc(p.full_name || p.email)}</option>`).join('');
   const { data, error } = await sb.from('offers').select('id,owner,name,client_name,status,total,currency,view_count,last_viewed_at,created_at,sent_at,link,data').order('updated_at', { ascending: false }).limit(1000);
@@ -1137,12 +1141,24 @@ const SET = { commission_rate: .3, margin_floor: 15, company: {} };
 async function loadSettings() { const { data } = await sb.from('app_settings').select('key,value'); (data || []).forEach(r => SET[r.key] = r.value); SET.commission_rate = +SET.commission_rate || .3; SET.margin_floor = +SET.margin_floor || 15; }
 const dIso = d => d ? new Date(d).toISOString().slice(0, 10) : '';
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const bizDays = n => { const x = new Date(); x.setHours(10, 0, 0, 0); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) n--; } return x.toISOString(); };
 const daysTo = d => d ? Math.ceil((new Date(d + (String(d).length === 10 ? 'T12:00' : '')) - Date.now()) / 864e5) : null;
 const nameOf = id => S.people[id]?.full_name || S.people[id]?.email || (id === S.me.id ? (S.me.full_name || 'Me') : '');
 async function loadAllPeople() { const { data } = await sb.from('profiles').select('id,full_name,email,role,active,phone,sig_email'); S.people = Object.fromEntries((data || []).map(p => [p.id, p])); }
 async function logEvent(offerId, kind, body) { await sb.from('deal_events').insert({ offer_id: offerId, kind, body }); }
 function modal(html, wide) { const d = $('#guidePick'); d.innerHTML = `<div class="mcard ${wide ? 'wide' : ''}">${html}</div>`; d.hidden = false; d.onclick = e => { if (e.target === d) d.hidden = true; }; return d; }
 const closeModal = () => { $('#guidePick').hidden = true; };
+function ask(title, fields, okLabel = 'Save') {
+  return new Promise(res => {
+    const f = fields.map((x, i) => `<label class="${x.full ? 'full' : ''}">${esc(x.label)}${x.options ? `<select data-ask="${i}">${x.options.map(o => `<option ${o === x.value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` : x.type === 'textarea' ? `<textarea data-ask="${i}" rows="4">${esc(x.value || '')}</textarea>` : `<input data-ask="${i}" type="${x.type || 'text'}" value="${esc(x.value ?? '')}" ${x.type === 'number' ? 'step="any"' : ''}>`}</label>`).join('');
+    const d = modal(`<div class="shead"><h3>${esc(title)}</h3><button class="x" data-cx>✕</button></div><div class="sbody"><div class="form">${f}</div><div class="btnrow"><button class="btn sea" id="askOk">${esc(okLabel)}</button><button class="btn alt" data-cx>Cancel</button><span id="askMsg"></span></div></div>`);
+    const done = v => { closeModal(); res(v); };
+    $$('[data-cx]', d).forEach(b => b.onclick = () => done(null)); d.onclick = e => { if (e.target === d) done(null); };
+    const first = $('[data-ask="0"]', d); first && setTimeout(() => first.focus(), 30);
+    $('#askOk', d).onclick = () => { const out = {}; let miss = ''; fields.forEach((x, i) => { const v = $(`[data-ask="${i}"]`, d).value.trim(); out[x.k] = v; if (x.req && !v) miss = x.label; }); if (miss) { $('#askMsg', d).innerHTML = `<span class="warnc">${esc(miss)} is required</span>`; return; } done(out); };
+    $$('input', d).forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $('#askOk', d).click(); });
+  });
+}
 const val = (r, s) => { const e = $(s, r); return e ? e.value.trim() : ''; };
 
 /* ---------- NEW LEAD ---------- */
@@ -1252,9 +1268,9 @@ async function viewPipeline() {
 }
 async function setStage(id, st, from) {
   let extra = {};
-  if (st === 'lost') { const r = prompt('Why was it lost? (' + LOST.join(', ') + ')', 'Price'); if (r === null) return false; extra.lost_reason = r; extra.status = 'lost'; }
+  if (st === 'lost') { const a = await ask('Why was it lost?', [{ k: 'r', label: 'Reason', options: LOST, value: 'Price' }, { k: 'n', label: 'Details (optional)', full: true }], 'Mark as lost'); if (!a) return false; extra.lost_reason = a.r + (a.n ? ': ' + a.n : ''); extra.status = 'lost'; }
   if (st === 'won') extra.status = 'won';
-  if (st === 'nurture') { const d = prompt('Recontact on (YYYY-MM-DD)', dIso(addDays(new Date(), 60))); if (d === null) return false; extra.next_action = 'Recontact'; extra.next_action_at = new Date(d + 'T10:00').toISOString(); }
+  if (st === 'nurture') { const a = await ask('Get back in touch later', [{ k: 'd', label: 'Recontact on', type: 'date', value: dIso(addDays(new Date(), 60)), req: true }], 'Move to nurture'); if (!a) return false; extra.next_action = 'Recontact'; extra.next_action_at = new Date(a.d + 'T10:00').toISOString(); }
   const { error } = await sb.from('offers').update({ stage: st, ...extra }).eq('id', id);
   if (error) { toast(errMsg(error)); return false; }
   await logEvent(id, 'stage', `Stage: ${STAGE_L[from] || from} → ${STAGE_L[st]}${extra.lost_reason ? ' (' + extra.lost_reason + ')' : ''}`);
@@ -1317,7 +1333,7 @@ function tabOverview(b) {
     if (patch.next_action_at && patch.next_action_at !== o.next_action_at) await sb.from('tasks').insert({ offer_id: o.id, title: patch.next_action, due_at: patch.next_action_at, owner: o.owner });
     if (await saveDeal(patch, 'Saved')) drawDeal();
   };
-  $$('[data-log]', b).forEach(x => x.onclick = async () => { const t = prompt({ call: 'Call summary', email: 'Email summary', whatsapp: 'WhatsApp summary', meeting: 'Meeting summary', note: 'Note' }[x.dataset.log], ''); if (!t) return; await logEvent(o.id, x.dataset.log, t); if (o.stage === 'new' && x.dataset.log !== 'note') await setStage(o.id, 'contacted', 'new').then(ok => ok && (o.stage = 'contacted')); toast('Logged'); drawDeal(); });
+  $$('[data-log]', b).forEach(x => x.onclick = async () => { const L = { call: 'Log a call', email: 'Log an email', whatsapp: 'Log a WhatsApp', meeting: 'Log a meeting', note: 'Add a note' }[x.dataset.log]; const a = await ask(L, [{ k: 't', label: 'Summary', type: 'textarea', full: true, req: true }], 'Save'); if (!a) return; const t = a.t; await logEvent(o.id, x.dataset.log, t); if (o.stage === 'new' && x.dataset.log !== 'note') await setStage(o.id, 'contacted', 'new').then(ok => ok && (o.stage = 'contacted')); toast('Logged'); drawDeal(); });
   $('#ovMail', b).onclick = () => openClientMailer();
   $('#ovWa', b) && ($('#ovWa', b).onclick = () => openClientMailer(true));
   $$('[data-main]', b).forEach(x => x.onclick = async () => { await saveDeal({ contact_id: x.dataset.main }, 'Main contact changed'); drawDeal(); });
@@ -1663,9 +1679,9 @@ async function tabPayments(b) {
     if (rowsN.length) { const { error } = await sb.from('payments').insert(rowsN.map(r => ({ ...r, offer_id: o.id }))); if (error) return toast(errMsg(error)); }
     await logEvent(o.id, 'payment', 'Payment schedule updated'); tabPayments(b);
   };
-  $('#pyAdd').onclick = async () => { const l = prompt('Add-on (what the client added after signature)'); if (!l) return; const a = prompt('Amount € (client price)'); if (!num(a)) return; const ad = [...addons, { label: l, amount: +a, at: new Date().toISOString() }]; await saveDeal({ data: { ...o.data, addons: ad } }, 'Add-on added'); await logEvent(o.id, 'payment', `Add-on: ${l} ${fmtE(+a)}`); tabPayments(b); };
+  $('#pyAdd').onclick = async () => { const r = await ask('Add-on (added after signature)', [{ k: 'l', label: 'What the client added', full: true, req: true }, { k: 'a', label: 'Client price €', type: 'number', req: true }], 'Add'); if (!r || !num(r.a)) return; const ad = [...addons, { label: r.l, amount: +r.a, at: new Date().toISOString() }]; await saveDeal({ data: { ...o.data, addons: ad } }, 'Add-on added'); await logEvent(o.id, 'payment', `Add-on: ${r.l} ${fmtE(+r.a)}`); tabPayments(b); };
   $$('[data-rma]', b).forEach(x => x.onclick = async () => { const ad = addons.slice(); ad.splice(+x.dataset.rma, 1); await saveDeal({ data: { ...o.data, addons: ad } }); tabPayments(b); });
-  $$('[data-paid]', b).forEach(x => x.onclick = async () => { const d = prompt('Payment received on (YYYY-MM-DD)', dIso(new Date())); if (!d) return; const m = prompt('Method', 'Bank transfer'); const p = P.find(r => r.id == x.dataset.paid); const { error } = await sb.from('payments').update({ status: 'paid', paid_at: d, method: m || 'Bank transfer' }).eq('id', p.id); if (error) return toast(errMsg(error)); await logEvent(o.id, 'payment', `Payment received: ${p.label} ${fmtE(p.amount)}`); tabPayments(b); });
+  $$('[data-paid]', b).forEach(x => x.onclick = async () => { const r = await ask('Payment received', [{ k: 'd', label: 'Received on', type: 'date', value: dIso(new Date()), req: true }, { k: 'm', label: 'Method', options: ['Bank transfer', 'Card', 'Cash', 'Other'], value: 'Bank transfer' }], 'Mark paid'); if (!r) return; const d = r.d, m = r.m; const p = P.find(r => r.id == x.dataset.paid); const { error } = await sb.from('payments').update({ status: 'paid', paid_at: d, method: m || 'Bank transfer' }).eq('id', p.id); if (error) return toast(errMsg(error)); await logEvent(o.id, 'payment', `Payment received: ${p.label} ${fmtE(p.amount)}`); tabPayments(b); });
   $$('[data-ix]', b).forEach(x => x.onclick = () => ixDraft(P.find(r => r.id == x.dataset.ix), b));
   $$('[data-rem]', b).forEach(x => x.onclick = () => openClientMailerTpl('c_payment'));
 }
@@ -1704,7 +1720,7 @@ async function tabPlanning(b) {
   $('#siFromQ').onclick = async () => { const pr = o.data.pr; if (!pr) return toast('No quote yet'); const i = o.accepted?.option ?? recIdx(pr), op = pr.opts[i]; if (!op) return; const h = PH[op.k] || await getHotel(op.k); const r = calc(pr, op); await sb.from('supplier_items').insert({ offer_id: o.id, supplier: h.n, kind: 'Venue', hotel_k: op.k, cost: Math.round(r.net - pax0(r, pr)), contact: h.em || '' }); for (const e of pr.extras || []) if (e.l && (+e.c || +e.ppc)) await sb.from('supplier_items').insert({ offer_id: o.id, supplier: e.l, kind: e.act ? 'Activity' : 'Other', cost: e.act ? (+e.ppc || 0) * (+pr.pax || 0) : +e.c }); toast('Added from the quote'); tabPlanning(b); };
   const saveCl = async c => { await saveDeal({ data: { ...o.data, checklist: c } }); };
   $$('[data-cl]', b).forEach(x => x.onchange = async () => { cl[+x.dataset.cl].done = x.checked; await saveCl(cl); tabPlanning(b); });
-  $('#clAdd').onclick = async () => { const t = prompt('Checklist item'); if (!t) return; const d = prompt('Due date (YYYY-MM-DD, optional)', ''); cl.push({ t, due: d || '', done: false }); await saveCl(cl); tabPlanning(b); };
+  $('#clAdd').onclick = async () => { const r = await ask('Checklist item', [{ k: 't', label: 'Task', full: true, req: true }, { k: 'd', label: 'Due date (optional)', type: 'date' }], 'Add'); if (!r) return; const t = r.t, d = r.d; cl.push({ t, due: d || '', done: false }); await saveCl(cl); tabPlanning(b); };
   $('#clRe') && ($('#clRe').onclick = async () => { const fresh = defaultChecklist(o.arrival); cl.forEach(c => { const f = fresh.find(x => x.t === c.t); if (f) c.due = f.due; }); await saveCl(cl); tabPlanning(b); });
 }
 const pax0 = (r, pr) => (r.L.find(x => x[0] === 'Flights')?.[1] || 0) + (pr.extras || []).reduce((s, e) => s + (e.act ? (+e.ppc || 0) * (+pr.pax || 0) : (+e.c || 0)), 0);
@@ -1718,11 +1734,11 @@ async function tabHub(b) {
   <div class="form"><label class="full">Welcome message<textarea id="hbIntro" rows="3" placeholder="Welcome to your retreat page. Everything you need is here and updates live.">${esc(H.intro)}</textarea></label></div>
   <h3 class="mini">Programme</h3><div id="hbDays">${H.days.map((d, i) => dayHtml(d, i)).join('')}</div><button class="btn alt small" id="hbDay">+ Day</button>
   <h3 class="mini">Practical information</h3><div id="hbInfo">${H.info.map((x, i) => `<div class="hrow" data-info="${i}"><input data-k="t" value="${esc(x.t)}" placeholder="Title (Getting there, Weather, Dress code…)"><textarea data-k="b" rows="2" placeholder="Details">${esc(x.b)}</textarea><button class="rm" data-rmi="${i}">✕</button></div>`).join('')}</div><button class="btn alt small" id="hbInf">+ Info block</button>
-  <h3 class="mini">Contacts on site</h3><div id="hbCt">${H.contacts.map((x, i) => `<div class="hrow" data-ctc="${i}"><input data-k="n" value="${esc(x.n)}" placeholder="Name"><input data-k="r" value="${esc(x.r)}" placeholder="Role"><input data-k="p" value="${esc(x.p)}" placeholder="Phone / WhatsApp"><button class="rm" data-rmc="${i}">✕</button></div>`).join('')}</div><button class="btn alt small" id="hbAddCt">+ Contact</button>
+  <h3 class="mini">Contacts on site</h3><div id="hbCt">${H.contacts.map((x, i) => `<div class="hrow" data-ctc="${i}"><input data-k="n" value="${esc(x.n)}" placeholder="Name"><input data-k="r" value="${esc(x.r)}" placeholder="Role"><input data-k="p" value="${esc(x.p)}" placeholder="Phone / WhatsApp"><input data-k="e" value="${esc(x.e || '')}" placeholder="Email"><button class="rm" data-rmc="${i}">✕</button></div>`).join('')}</div><button class="btn alt small" id="hbAddCt">+ Contact</button>
   <h3 class="mini">Documents (links)</h3><div id="hbDocs">${H.docs.map((x, i) => `<div class="hrow" data-doc="${i}"><input data-k="n" value="${esc(x.n)}" placeholder="Name (Contract, Hotel confirmation…)"><input data-k="u" value="${esc(x.u)}" placeholder="https://…"><button class="rm" data-rmd="${i}">✕</button></div>`).join('')}</div><button class="btn alt small" id="hbAddD">+ Document</button>
   <h3 class="mini">Rooming list (${(rm || []).length} guests${o.pax ? ' of ' + o.pax : ''})</h3>
   ${(rm || []).length ? `<table class="list"><tr><th>Guest</th><th>Email</th><th>Shares with</th><th>Room</th><th>Diet</th><th>Arrival</th><th>Departure</th><th></th></tr>${rm.map(g => `<tr><td>${esc(g.guest)}</td><td>${esc(g.email || '')}</td><td>${esc(g.room_with || '')}</td><td>${esc(g.room_type || '')}</td><td>${esc(g.diet || '')}</td><td>${esc(g.arrival || '')}</td><td>${esc(g.departure || '')}</td><td><button class="rm" data-rmg="${g.id}">✕</button></td></tr>`).join('')}</table><div class="btnrow"><button class="btn alt small" id="hbCsv">Download CSV</button></div>` : '<div class="note">Guests fill the rooming list themselves on the hub page.</div>'}`;
-  const read = () => { H.intro = $('#hbIntro').value; H.published = $('#hbPub').checked; H.days = $$('#hbDays .day').map(dEl => ({ date: $('[data-k="date"]', dEl).value, title: $('[data-k="title"]', dEl).value, items: $$('.it', dEl).map(r => ({ time: $('[data-k="time"]', r).value, what: $('[data-k="what"]', r).value, where: $('[data-k="where"]', r).value, note: $('[data-k="note"]', r).value })) })); H.info = $$('[data-info]').map(r => ({ t: $('[data-k="t"]', r).value, b: $('[data-k="b"]', r).value })); H.contacts = $$('[data-ctc]').map(r => ({ n: $('[data-k="n"]', r).value, r: $('[data-k="r"]', r).value, p: $('[data-k="p"]', r).value })); H.docs = $$('[data-doc]').map(r => ({ n: $('[data-k="n"]', r).value, u: $('[data-k="u"]', r).value })); };
+  const read = () => { H.intro = $('#hbIntro').value; H.published = $('#hbPub').checked; H.days = $$('#hbDays .day').map(dEl => ({ date: $('[data-k="date"]', dEl).value, title: $('[data-k="title"]', dEl).value, items: $$('.it', dEl).map(r => ({ time: $('[data-k="time"]', r).value, what: $('[data-k="what"]', r).value, where: $('[data-k="where"]', r).value, note: $('[data-k="note"]', r).value })) })); H.info = $$('[data-info]').map(r => ({ t: $('[data-k="t"]', r).value, b: $('[data-k="b"]', r).value })); H.contacts = $$('[data-ctc]').map(r => ({ n: $('[data-k="n"]', r).value, r: $('[data-k="r"]', r).value, p: $('[data-k="p"]', r).value, e: $('[data-k="e"]', r).value })); H.docs = $$('[data-doc]').map(r => ({ n: $('[data-k="n"]', r).value, u: $('[data-k="u"]', r).value })); };
   const save = async msg => { read(); await saveDeal({ hub: H }, msg); };
   $('#hbSave').onclick = () => save('Hub saved');
   $('#hbPub').onchange = () => save(H.published ? 'Hub published' : 'Hub hidden').then(() => tabHub(b));
@@ -1730,7 +1746,7 @@ async function tabHub(b) {
   $('#hbSend').onclick = async () => { if (!$('#hbPub').checked) { $('#hbPub').checked = true; } await save(); openClientMailerTpl('c_hub'); };
   $('#hbDay').onclick = async () => { read(); const last = H.days[H.days.length - 1]; H.days.push({ date: last?.date ? dIso(addDays(last.date + 'T12:00', 1)) : (o.arrival || ''), title: '', items: [{ time: '', what: '', where: '', note: '' }] }); await saveDeal({ hub: H }); tabHub(b); };
   $('#hbInf').onclick = async () => { read(); H.info.push({ t: '', b: '' }); await saveDeal({ hub: H }); tabHub(b); };
-  $('#hbAddCt').onclick = async () => { read(); H.contacts.push({ n: S.me.full_name || '', r: 'Your planner', p: S.me.phone || '' }); await saveDeal({ hub: H }); tabHub(b); };
+  $('#hbAddCt').onclick = async () => { read(); H.contacts.push({ n: S.me.full_name || '', r: 'Your planner', p: S.me.phone || '', e: S.me.sig_email || S.me.email || '' }); await saveDeal({ hub: H }); tabHub(b); };
   $('#hbAddD').onclick = async () => { read(); H.docs.push({ n: '', u: '' }); await saveDeal({ hub: H }); tabHub(b); };
   $$('[data-additem]', b).forEach(x => x.onclick = async () => { read(); H.days[+x.dataset.additem].items.push({ time: '', what: '', where: '', note: '' }); await saveDeal({ hub: H }); tabHub(b); });
   $$('[data-rmday]', b).forEach(x => x.onclick = async () => { read(); H.days.splice(+x.dataset.rmday, 1); await saveDeal({ hub: H }); tabHub(b); });
@@ -1807,7 +1823,7 @@ async function adminExtras(root) {
   <label class="full">Contract template (English, HTML with {{placeholders}})<textarea id="stCtEn" rows="6" style="font-family:monospace;font-size:11.5px">${esc(SET.contract_en || CONTRACT_TPL.en)}</textarea></label>
   <label class="full">Contract template (French)<textarea id="stCtFr" rows="6" style="font-family:monospace;font-size:11.5px">${esc(SET.contract_fr || CONTRACT_TPL.fr)}</textarea></label></div>
   <div class="btnrow"><button class="btn sea" id="stSave">Save settings</button></div>`);
-  $$('[data-pay]', root).forEach(x => x.onclick = async () => { const a = prompt('Amount paid €', x.dataset.amt); if (!num(a)) return; const ref = prompt('Reference (freelancer invoice no.)', ''); const { error } = await sb.from('commission_payouts').insert({ freelancer: x.dataset.fl, offer_id: x.dataset.pay, amount: +a, ref }); if (error) return toast(errMsg(error)); toast('Payout recorded'); viewAdmin(); });
+  $$('[data-pay]', root).forEach(x => x.onclick = async () => { const r = await ask('Record commission payout', [{ k: 'a', label: 'Amount paid €', type: 'number', value: x.dataset.amt, req: true }, { k: 'ref', label: 'Reference (freelancer invoice no.)' }], 'Record'); if (!r || !num(r.a)) return; const a = r.a, ref = r.ref; const { error } = await sb.from('commission_payouts').insert({ freelancer: x.dataset.fl, offer_id: x.dataset.pay, amount: +a, ref }); if (error) return toast(errMsg(error)); toast('Payout recorded'); viewAdmin(); });
   $$('[data-sok]', root).forEach(x => x.onclick = async () => { const s = sug.find(y => y.id == x.dataset.sok); const h = await getHotel(s.hotel_k); if (!h) return; const data = { ...h, ...s.changes, vfd: dIso(new Date()) }; delete data.k; const { error } = await sb.from('hotels').update({ data }).eq('k', s.hotel_k); if (error) return toast(errMsg(error)); await sb.from('hotel_suggestions').update({ status: 'applied', decided_by: S.me.id, decided_at: new Date().toISOString() }).eq('id', s.id); delete cache.h[s.hotel_k]; toast('Applied'); viewAdmin(); });
   $$('[data-sno]', root).forEach(x => x.onclick = async () => { await sb.from('hotel_suggestions').update({ status: 'rejected', decided_by: S.me.id, decided_at: new Date().toISOString() }).eq('id', x.dataset.sno); viewAdmin(); });
   $$('[data-sopen]', root).forEach(x => x.onclick = () => openHotel(x.dataset.sopen));
