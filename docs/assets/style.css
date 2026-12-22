@@ -930,3 +930,11 @@ header.site{transform:translateZ(0)}
 .plp .form input,.plp .form select,.plp .form textarea{background:#fbf9f6;color:var(--ink);border:1px solid var(--line);border-radius:12px;font-family:var(--head)}
 .plp .form .field > span{font:600 12px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:900px){.plp-hgrid,.plp-offer,.plp-about,.plp-faq,.plp-apply{grid-template-columns:1fr}.plp-full-grid{grid-template-columns:1fr}.plp-cards{grid-template-columns:1fr}.plp-hero{padding-top:36px}.plp-stats{grid-template-columns:1fr 1fr 1fr}.plp-stats b{font-size:22px}.plp-trust{gap:10px 22px}}
+
+.plp-remote{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.plp-rphoto{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}.plp-rphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.plp-rlist{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.plp-rlist div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px;display:grid;gap:6px;transition:transform .35s ease,box-shadow .35s ease}
+.plp-rlist b{font:700 18px var(--head)}.plp-rlist span{color:var(--muted);font-size:15px;line-height:1.5}
+@media (hover:hover){.plp-rlist div:hover{transform:translateY(-5px);box-shadow:0 20px 40px -28px rgba(13,77,73,.5)}}
+@media (max-width:900px){.plp-remote{grid-template-columns:1fr}.plp-rphoto{aspect-ratio:4/3}.plp-rlist{grid-template-columns:1fr}}

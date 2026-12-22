@@ -91,9 +91,9 @@ function meta(key, lg) {
   else if (key === "comment") { title = L("Comment ça marche : séminaires d'entreprise avec vols de groupe", "How it works: company retreats with group flights");
     desc = L("Un échange avec notre expert, des propositions sur mesure, vols de chaque participant réservés et coordonnés, assistance 7j/7 pendant le séminaire.",
              "A call with our expert, tailored proposals, every participant's flights booked and coordinated, 7-day support during the retreat."); image = "team_sail"; }
-  else if (key === "planners") { title = L("Devenir planner indépendant de séminaires d'entreprise", "Become an independent company retreat planner");
-    desc = L("Vendez des séminaires d'entreprise en indépendant : 40 % de notre marge sur chaque séminaire signé, payé dès l'acompte du client, sans plafond. Base de 2 500+ lieux incluse.",
-             "Sell company retreats as an independent planner: 40% of our margin on every retreat you sign, paid when the client's deposit lands, no cap. 2,500+ venue database included."); }
+  else if (key === "planners") { title = L("Devenir planner indépendant de séminaires d'entreprise, 100 % à distance", "Become an independent company retreat planner, fully remote");
+    desc = L("Vendez des séminaires d'entreprise depuis n'importe où : commission attractive sans plafond, payée dès l'acompte du client. Base de 2 500+ lieux incluse, nous organisons chaque événement.",
+             "Sell company retreats from anywhere: an attractive commission with no cap, paid when the client's deposit lands. 2,500+ venue database included, and we run every event."); }
   else if (key === "partenaires") { title = L("Proposer votre lieu pour des séminaires d'entreprise", "List your venue for company retreats");
     desc = L("Hôtels, villas, domaines : accueillez des séminaires d'entreprise en semaine. Rejoignez plus de 2 500 lieux partenaires dans plus de 70 pays. Groupes de 10 à 150 personnes, réservés à l’avance. Inscription gratuite.",
              "Hotels, villas, estates: host company retreats on weekdays. Join 2,500+ partner venues in 70+ countries. Groups of 10 to 150, booked well ahead. Free listing."); image = "venue_manor"; }
