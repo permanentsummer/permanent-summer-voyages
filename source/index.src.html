@@ -987,6 +987,22 @@ select.wz-in{cursor:pointer;-webkit-appearance:none;appearance:none;background:u
 .wz-tiles input:checked + span{background:#0d4d49;border-color:#0d4d49;color:#fff}
 .wz-tiles input:focus-visible + span{outline:2px solid #0d4d49;outline-offset:2px}
 @media (max-width:640px){.wz-tiles{grid-template-columns:1fr}}
+
+.wz-done{position:relative;overflow:hidden;justify-content:center;animation:wzin .6s cubic-bezier(.2,.7,.2,1)}
+.wz-badge{width:84px;height:84px;border-radius:50%;background:#dcece7;display:grid;place-items:center;margin-bottom:20px;animation:wzpop .7s cubic-bezier(.2,1.6,.4,1) both}
+.wz-badge path{stroke-dasharray:40;stroke-dashoffset:40;animation:wzdraw .6s .35s ease forwards}
+@keyframes wzpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes wzdraw{to{stroke-dashoffset:0}}
+.wz-done .tag{align-self:flex-start}
+.wz-next{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.wz-next li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;background:#f7faf8;border-radius:16px;padding:14px 16px;animation:wzin .5s both}
+.wz-next li:nth-child(2){animation-delay:.12s}.wz-next li:nth-child(3){animation-delay:.24s}
+.wz-next b{width:36px;height:36px;border-radius:50%;background:#0d4d49;color:#fff;display:grid;place-items:center;font:700 15px var(--head)}
+.wz-next strong{display:block;font:700 16px var(--head);color:#16201e}.wz-next span{font:400 14px/1.45 var(--head);color:#5b6461}
+.wz-conf{position:absolute;inset:0;pointer-events:none}
+.wz-conf i{position:absolute;top:-12px;left:var(--x);width:9px;height:14px;background:var(--c);border-radius:2px;transform:rotate(var(--r));opacity:0;animation:wzfall 2.4s var(--d) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes wzfall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:0;transform:translateY(560px) rotate(calc(var(--r) + 540deg))}}
+@media (prefers-reduced-motion:reduce){.wz-conf{display:none}.wz-badge,.wz-badge path,.wz-next li,.wz-done{animation:none;stroke-dashoffset:0}}
 </style>
 
 <div id="app"></div>
@@ -1079,6 +1095,7 @@ function header(){
         <button data-mega="ret" aria-expanded="${state.megaOpen==='ret'}">${t(U.dest)}</button>
         <button data-mega="res" aria-expanded="${state.megaOpen==='res'}">${t(U.res)}</button>
         <a href="#offres">${t(U.offers)}</a>
+        <a href="#planners">${t({fr:"Devenir planner",en:"Become a planner"})}</a>
         <a href="#a-propos">${t(U.about)}</a>`;
   return `
   <div class="util"><div class="wrap">
@@ -2704,6 +2721,24 @@ document.addEventListener("keydown", e => {
   const ta = e.target.closest && e.target.closest("form.wz textarea"); if (!ta || e.key !== "Enter" || e.shiftKey) return;
   e.preventDefault(); ta.form.requestSubmit ? ta.form.requestSubmit() : ta.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
 });
+function plannerDone(d){
+  const nm = esc((d.name||"").trim().split(/\s+/)[0] || "");
+  const spot = {beach:{fr:"depuis la plage",en:"from the beach"},mountains:{fr:"depuis la montagne",en:"from the mountains"},cafe:{fr:"depuis un café de Lisbonne",en:"from a café in Lisbon"},home:{fr:"depuis votre canapé",en:"from your sofa"}}[d.works_from];
+  const conf = Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*0.12}s;--r:${(i*53)%360}deg;--c:${["#0d4d49","#f2c879","#dcece7","#e86f4c"][i%4]}"></i>`).join("");
+  return `<div class="wz wz-done" role="status">
+    <div class="wz-conf" aria-hidden="true">${conf}</div>
+    <div class="wz-badge" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#0d4d49" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#0d4d49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span class="tag">${t({fr:"Candidature envoyée",en:"Application sent"})}</span>
+    <p class="wz-q" style="margin-top:14px">${t({fr:"Bienvenue à bord",en:"Welcome aboard"})}${nm ? ", " + nm : ""} ✈</p>
+    <p class="wz-sub">${t({fr:"Votre candidature est bien arrivée. Nous lisons chacune d'entre elles avec attention.",en:"Your application has landed safely. We read every single one carefully."})}${spot ? " " + t({fr:"On a hâte de vous imaginer travailler ",en:"We already like the idea of you working "}) + t(spot) + "." : ""}</p>
+    <ol class="wz-next">
+      <li><b>1</b><span><strong>${t({fr:"On lit votre réponse",en:"We read your answers"})}</strong>${t({fr:"Surtout vos dix premiers clients.",en:"Especially your first ten clients."})}</span></li>
+      <li><b>2</b><span><strong>${t({fr:"Un premier appel",en:"A first call"})}</strong>${t({fr:"Pour faire connaissance et parler de la commission.",en:"To get to know you and talk commission."})}</span></li>
+      <li><b>3</b><span><strong>${t({fr:"Prise en main",en:"Onboarding"})}</strong>${t({fr:"Accès à la base de lieux, et c'est parti.",en:"Access to the venue database, and off you go."})}</span></li>
+    </ol>
+    <div class="wz-foot" style="margin-top:28px"><a class="btn accent" href="#retraites">${t({fr:"Découvrir nos destinations",en:"Explore our destinations"})}</a><a class="wz-back" style="margin-left:0" href="#home">${t({fr:"Retour à l'accueil",en:"Back to home"})} →</a></div>
+  </div>`;
+}
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;
@@ -2804,7 +2839,7 @@ function sendForm(f, data, msg, okText){
   if (!C.formEndpoint || !C.formKey) { fallback(); return; }
   const btn = f.querySelector("button[type=submit]"); if (btn) { btn.disabled = true; btn.textContent = L ? "Envoi…" : "Sending…"; }
   fetch(C.formEndpoint, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(Object.assign({ access_key: C.formKey || undefined, subject: "Website · " + (data.form||"form") + " · " + (data.company || data.venue || data.name || ""), from_name: "Permanent Summer Voyages website", replyto: data.email || undefined, message: msg, botcheck: "" }, data)) })
-    .then(r => { if (!r.ok) throw new Error(r.status); f.outerHTML = withCall ? callNext(data) : `<div class="sent"><b style="font-weight:400;font-size:22px">${L?"Merci !":"Thank you!"}</b><p>${esc(okText)}</p><a class="btn ghost" href="${urlFor('appel')}" style="align-self:flex-start">${t(U.book)}</a></div>`; })
+    .then(r => { if (!r.ok) throw new Error(r.status); if (f.dataset.form === "planner") { f.outerHTML = plannerDone(data); return; } f.outerHTML = withCall ? callNext(data) : `<div class="sent"><b style="font-weight:400;font-size:22px">${L?"Merci !":"Thank you!"}</b><p>${esc(okText)}</p><a class="btn ghost" href="${urlFor('appel')}" style="align-self:flex-start">${t(U.book)}</a></div>`; })
     .catch(() => fallback(L ? "L'envoi n'a pas abouti. Envoyez votre demande sur WhatsApp ou par email à "+esc(C.email)+"." : "Sending failed. Send your request on WhatsApp or by email to "+esc(C.email)+"."));
 }
 function toast(msg){ const d=document.createElement("div"); d.className="toast"; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }

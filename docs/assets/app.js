@@ -82,6 +82,7 @@ function header(){
         <button data-mega="ret" aria-expanded="${state.megaOpen==='ret'}">${t(U.dest)}</button>
         <button data-mega="res" aria-expanded="${state.megaOpen==='res'}">${t(U.res)}</button>
         <a href="#offres">${t(U.offers)}</a>
+        <a href="#planners">${t({fr:"Devenir planner",en:"Become a planner"})}</a>
         <a href="#a-propos">${t(U.about)}</a>`;
   return `
   <div class="util"><div class="wrap">
@@ -1707,6 +1708,24 @@ document.addEventListener("keydown", e => {
   const ta = e.target.closest && e.target.closest("form.wz textarea"); if (!ta || e.key !== "Enter" || e.shiftKey) return;
   e.preventDefault(); ta.form.requestSubmit ? ta.form.requestSubmit() : ta.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
 });
+function plannerDone(d){
+  const nm = esc((d.name||"").trim().split(/\s+/)[0] || "");
+  const spot = {beach:{fr:"depuis la plage",en:"from the beach"},mountains:{fr:"depuis la montagne",en:"from the mountains"},cafe:{fr:"depuis un café de Lisbonne",en:"from a café in Lisbon"},home:{fr:"depuis votre canapé",en:"from your sofa"}}[d.works_from];
+  const conf = Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*0.12}s;--r:${(i*53)%360}deg;--c:${["#0d4d49","#f2c879","#dcece7","#e86f4c"][i%4]}"></i>`).join("");
+  return `<div class="wz wz-done" role="status">
+    <div class="wz-conf" aria-hidden="true">${conf}</div>
+    <div class="wz-badge" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#0d4d49" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="#0d4d49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span class="tag">${t({fr:"Candidature envoyée",en:"Application sent"})}</span>
+    <p class="wz-q" style="margin-top:14px">${t({fr:"Bienvenue à bord",en:"Welcome aboard"})}${nm ? ", " + nm : ""} ✈</p>
+    <p class="wz-sub">${t({fr:"Votre candidature est bien arrivée. Nous lisons chacune d'entre elles avec attention.",en:"Your application has landed safely. We read every single one carefully."})}${spot ? " " + t({fr:"On a hâte de vous imaginer travailler ",en:"We already like the idea of you working "}) + t(spot) + "." : ""}</p>
+    <ol class="wz-next">
+      <li><b>1</b><span><strong>${t({fr:"On lit votre réponse",en:"We read your answers"})}</strong>${t({fr:"Surtout vos dix premiers clients.",en:"Especially your first ten clients."})}</span></li>
+      <li><b>2</b><span><strong>${t({fr:"Un premier appel",en:"A first call"})}</strong>${t({fr:"Pour faire connaissance et parler de la commission.",en:"To get to know you and talk commission."})}</span></li>
+      <li><b>3</b><span><strong>${t({fr:"Prise en main",en:"Onboarding"})}</strong>${t({fr:"Accès à la base de lieux, et c'est parti.",en:"Access to the venue database, and off you go."})}</span></li>
+    </ol>
+    <div class="wz-foot" style="margin-top:28px"><a class="btn accent" href="#retraites">${t({fr:"Découvrir nos destinations",en:"Explore our destinations"})}</a><a class="wz-back" style="margin-left:0" href="#home">${t({fr:"Retour à l'accueil",en:"Back to home"})} →</a></div>
+  </div>`;
+}
 function render(keepScroll){
   const r = route();
   document.documentElement.lang = lang;
@@ -1807,7 +1826,7 @@ function sendForm(f, data, msg, okText){
   if (!C.formEndpoint || !C.formKey) { fallback(); return; }
   const btn = f.querySelector("button[type=submit]"); if (btn) { btn.disabled = true; btn.textContent = L ? "Envoi…" : "Sending…"; }
   fetch(C.formEndpoint, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(Object.assign({ access_key: C.formKey || undefined, subject: "Website · " + (data.form||"form") + " · " + (data.company || data.venue || data.name || ""), from_name: "Permanent Summer Voyages website", replyto: data.email || undefined, message: msg, botcheck: "" }, data)) })
-    .then(r => { if (!r.ok) throw new Error(r.status); f.outerHTML = withCall ? callNext(data) : `<div class="sent"><b style="font-weight:400;font-size:22px">${L?"Merci !":"Thank you!"}</b><p>${esc(okText)}</p><a class="btn ghost" href="${urlFor('appel')}" style="align-self:flex-start">${t(U.book)}</a></div>`; })
+    .then(r => { if (!r.ok) throw new Error(r.status); if (f.dataset.form === "planner") { f.outerHTML = plannerDone(data); return; } f.outerHTML = withCall ? callNext(data) : `<div class="sent"><b style="font-weight:400;font-size:22px">${L?"Merci !":"Thank you!"}</b><p>${esc(okText)}</p><a class="btn ghost" href="${urlFor('appel')}" style="align-self:flex-start">${t(U.book)}</a></div>`; })
     .catch(() => fallback(L ? "L'envoi n'a pas abouti. Envoyez votre demande sur WhatsApp ou par email à "+esc(C.email)+"." : "Sending failed. Send your request on WhatsApp or by email to "+esc(C.email)+"."));
 }
 function toast(msg){ const d=document.createElement("div"); d.className="toast"; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
