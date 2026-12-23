@@ -283,6 +283,11 @@ function videoSection(){
     </figure>
   </div></section>`;
 }
+const CLIENTS = ["Accenture","Coca-Cola","Orange","Lime","Tapni","Nestenn","StackOne","Jack’s Flight Club","Neuromatch","Frontier AI Lab","IPS AG","Data Innovations","Gypsum Technologies","Freizehn","BEDA","Amna","Marketingog","Smooth Sailing","Temporales"];
+function clientStrip(label){
+  return `<div class="clients"><span class="clients-l">${t(label || {fr:"Ils nous ont fait confiance pour leurs équipes",en:"Teams that have trusted us"})}</span><ul>${CLIENTS.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;
+}
+
 function home(){
   const featured = ["algarve","lisbonne","ericeira","majorque","athenes","toscane","marrakech","cracovie"].map(byR).filter(Boolean);
   return `
@@ -314,6 +319,8 @@ function home(){
       </form>
     </div>
   </section>
+
+  <section class="tone-light clients-sec"><div class="wrap">${clientStrip()}</div></section>
 
   <section class="sx tone-light"><div class="wrap">
     <div class="sx-head center"><span class="eyebrow">${t({fr:"Qui organise votre séminaire",en:"Who plans your retreat"})}</span><h2 class="hx-h2">${t({fr:"Expertise voyage.<br>Culture hôtelière.",en:"Travel expertise.<br>Hospitality DNA."})}</h2></div>
@@ -584,6 +591,7 @@ function plannersPage(){
     <div class="plp-hphoto">${img("pl_beachlaptop", t({fr:"Un planner travaille sur son ordinateur depuis une plage",en:"A planner working on a laptop from the beach"}), true)}</div>
   </div>
   <div class="wrap plp-trust"><span>${t({fr:"Un réseau à votre disposition",en:"A network at your fingertips"})}</span><div><b>2,500+</b> ${t({fr:"lieux",en:"venues"})}</div><div><b>200+</b> destinations</div><div><b>35</b> ${t({fr:"ans d'expertise voyage",en:"years of travel expertise"})}</div><div><b>10–300+</b> ${t({fr:"participants",en:"people per event"})}</div></div>
+  <div class="wrap">${clientStrip({fr:"Des équipes qui nous ont déjà fait confiance",en:"Teams that have already trusted us"})}</div>
   </section>
 
   <section class="plp-sec white" id="pl-offer"><div class="wrap">
@@ -636,7 +644,7 @@ function plannersPage(){
     </div>
     <div>
       <div class="plp-aphoto">${img("pl_stringlights", t({fr:"Un dîner d'équipe sous les guirlandes lumineuses",en:"A team dinner under string lights"}))}</div>
-      <blockquote class="plp-quote">${t({fr:"J'ai passé des années dans de grands hôtels, là où l'on travaille les week-ends, les nuits et les jours fériés. Les meilleurs talents de l'hôtellerie méritent mieux qu'un planning. Nous ne voulions pas proposer un simple poste, mais une autre façon de travailler : votre expérience paie, et c'est vous qui choisissez où et quand.",en:"I spent years in luxury hotels, where you work weekends, nights and holidays. The best people in hospitality deserve better than a rota. We didn't want to offer just another job, but a different way of working: your experience pays, and you choose where and when."})}<cite><b>Christopher Kwo</b>, ${t({fr:"co-fondateur, Permanent Summer Voyages",en:"co-founder, Permanent Summer Voyages"})}</cite></blockquote>
+      <blockquote class="plp-quote">${t({fr:"J'ai passé des années dans de grands hôtels, là où l'on travaille les week-ends, les nuits et les jours fériés. Les meilleurs talents de l'hôtellerie méritent mieux qu'un planning. Nous ne voulions pas proposer un simple poste, mais une autre façon de travailler : votre expérience paie, et c'est vous qui choisissez où et quand.",en:"I spent years in luxury hotels, where you work weekends, nights and holidays. The best people in hospitality deserve better than a rota. We didn't want to offer just another job, but a different way of working: your experience pays, and you choose where and when."})}<cite><b>${t({fr:"Co-fondateur",en:"Co-founder"})}</b>, Permanent Summer Voyages</cite></blockquote>
     </div>
   </div></section>
 
@@ -792,7 +800,7 @@ function hubsList(slug){
     ${road ? `<p class="note" style="margin-top:8px">${t({fr:`Puis environ ${road} min de route depuis l'aéroport.`,en:`Then about ${road} min by road from the airport.`})}</p>` : ""}`;
 }
 function advisor(){
-  return `<div class="advisor"><div class="ph">${img("team","Jennifer & Christopher Kwo")}</div><div><b style="font-weight:400">Jennifer & Christopher Kwo</b><p class="note">${t({fr:"Votre contact unique pour le lieu, les vols et le programme, avant, pendant et après le voyage.",en:"Your single point of contact for venue, flights and programme, before, during and after the trip."})}</p></div></div>`;
+  return `<div class="advisor"><div class="ph adv-ic" aria-hidden="true">✈</div><div><b style="font-weight:400">${t({fr:"Votre équipe dédiée",en:"Your dedicated team"})}</b><p class="note">${t({fr:"Votre contact unique pour le lieu, les vols et le programme, avant, pendant et après le voyage.",en:"Your single point of contact for venue, flights and programme, before, during and after the trip."})}</p></div></div>`;
 }
 function retreatPage(sl){
   const r = byR(sl); if (!r) return notFound();
@@ -1051,22 +1059,21 @@ function corporate(){
 
 function about(){
   const J = {fr:[
-      "Je m'appelle Jennifer Kwo. Depuis trente-cinq ans, j'organise des voyages pour des groupes internationaux, des entreprises partenaires et des voyageurs loisirs : billets d'avion, hôtels, groupes, voyages d'affaires, et surtout les imprévus.",
+      "Depuis trente-cinq ans, j'organise des voyages pour des groupes internationaux, des entreprises partenaires et des voyageurs loisirs : billets d'avion, hôtels, groupes, voyages d'affaires, et surtout les imprévus.",
       "Après des décennies au sein de grandes agences, j'ai choisi l'indépendance pour revenir à l'essentiel : connaître chaque client, répondre moi-même au téléphone et suivre chaque dossier jusqu'au retour."],
     en:[
-      "My name is Jennifer Kwo. For thirty-five years I've organised travel for international corporations, B2B partners and leisure travellers: flights, hotels, groups, business trips and, above all, the unexpected.",
+      "For thirty-five years I've organised travel for international corporations, B2B partners and leisure travellers: flights, hotels, groups, business trips and, above all, the unexpected.",
       "After decades inside large agencies, I chose independence to get back to what matters: knowing every client, answering the phone myself and following every booking until you're home."]};
   const K = {fr:[
-      "Je suis Christopher. J'ai fait mes armes dans l'hôtellerie internationale, dans certains des établissements les plus prestigieux de Hong Kong et de Suisse. J'ai ensuite travaillé avec des startups et des entreprises internationales. Aujourd'hui, je suis spécialiste des séminaires d'entreprise, voyageur et digital nomad : je sais ce qu'une équipe attend d'un lieu pour travailler, décrocher et se retrouver.",
+      "J'ai fait mes armes dans l'hôtellerie internationale, dans certains des établissements les plus prestigieux de Hong Kong et de Suisse. J'ai ensuite travaillé avec des startups et des entreprises internationales. Aujourd'hui, je suis spécialiste des séminaires d'entreprise, voyageur et digital nomad : je sais ce qu'une équipe attend d'un lieu pour travailler, décrocher et se retrouver.",
       "Voyageur dans l'âme, je cherche toujours les adresses confidentielles : la table que personne ne connaît, la plage au bout du chemin, l'hôtel qui fait la différence. Ces pépites, je les partage avec nos clients.",
       "De l'hôtellerie, je garde un regard de l'intérieur sur ce qui fait un séjour réussi, et je l'apporte à chaque voyage que nous organisons."],
     en:[
-      "I'm Christopher. I trained in international hospitality, in some of the most prestigious establishments in Hong Kong and Switzerland, then worked with startups and international companies. Today I'm a company retreat specialist, a traveller and a digital nomad: I know what a team needs from a place to work, switch off and reconnect.",
+      "I trained in international hospitality, in some of the most prestigious establishments in Hong Kong and Switzerland, then worked with startups and international companies. Today I'm a company retreat specialist, a traveller and a digital nomad: I know what a team needs from a place to work, switch off and reconnect.",
       "A traveller at heart, I'm always looking for the places that don't make the guidebooks: the table nobody knows, the beach at the end of the path, the hotel that makes the difference. I share those hidden gems with our clients.",
       "Hospitality taught me what makes a stay work from the inside, and I bring that eye to every trip we plan."]};
-  const profile = (k, name, role, paras, extra="") => `<article class="profile">
-      <div class="ph">${img(k, name)}</div>
-      <div class="pbody"><h2 class="display" style="font-size:clamp(30px,3.2vw,40px)">${name}</h2><span class="eyebrow">${t(role)}</span>
+  const profile = (k, name, role, paras, extra="") => `<article class="profile noph">
+      <div class="pbody"><h2 class="display" style="font-size:clamp(30px,3.2vw,40px)">${t(name)}</h2><span class="eyebrow">${t(role)}</span>
         <div class="prose" style="font-size:17px;gap:14px">${paras[lang].map(x=>`<p>${esc(x)}</p>`).join("")}${extra}</div></div>
     </article>`;
   return `
@@ -1077,12 +1084,12 @@ function about(){
       <p class="lede">${t({fr:"Trente-cinq ans d'agence de voyage d'un côté, l'hôtellerie internationale et les séminaires d'entreprise de l'autre, et la même envie : que chaque voyage se passe comme prévu, ou mieux.",en:"Thirty-five years in travel agencies on one side, international hospitality and company retreats on the other, and the same goal: that every trip goes to plan, or better."})}</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#appel" class="btn accent">${t(U.book)}</a><a href="${wa()}" target="_blank" rel="noopener" class="btn ghost">${t(U.whatsapp)}</a></div>
     </div>
-    <figure class="pisa"><div class="ph">${img("team","Jennifer & Christopher Kwo",true)}</div><figcaption>${t({fr:"Pise. La tour penche depuis plus de 800 ans. Nous, on a tenu trois secondes.",en:"Pisa. The tower has been leaning for over 800 years. We managed about three seconds."})}</figcaption></figure>
+    <div class="about-facts"><div><b>35</b><span>${t({fr:"ans en agence de voyage",en:"years in travel agencies"})}</span></div><div><b>2,500+</b><span>${t({fr:"lieux dans notre réseau",en:"venues in our network"})}</span></div><div><b>1</b><span>${t({fr:"seul interlocuteur, du lieu aux vols",en:"contact, from venue to flights"})}</span></div></div>
   </div></section>
   <section class="section surface"><div class="wrap team">
-    ${profile("jennifer","Jennifer Kwo",{fr:"Fondatrice & conseillère voyage",en:"Founder & travel advisor"},J,
+    ${profile("jennifer",{fr:"L'experte voyage",en:"The travel expert"},{fr:"Co-fondatrice · 35 ans d'agence",en:"Co-founder · 35 years in travel"},J,
       `<p class="it" style="font-size:21px;color:var(--ink)">${t({fr:"« Un voyage réussi, c'est souvent celui où l'on n'a pas eu à penser aux détails. »",en:"“A good trip is often one where you never had to think about the details.”"})}</p>`)}
-    ${profile("christopher","Christopher Kwo",{fr:"Co-fondateur · Séminaires d'entreprise",en:"Co-founder · Company retreats"},K)}
+    ${profile("christopher",{fr:"Le spécialiste des séminaires",en:"The retreat specialist"},{fr:"Co-fondateur · Hôtellerie internationale",en:"Co-founder · International hospitality"},K)}
   </div></section>
   <section class="section tight"><div class="wrap">
     <dl class="facts">
@@ -1304,7 +1311,7 @@ function postPage(slug){
     <nav class="crumbs note"><a href="#blog">Blog</a> · <span>${BLOGCAT[meta.cat]}</span></nav>
     <h1 class="display">${esc(meta.title)}</h1>
     <p class="lede pdesc">${esc(meta.desc)}</p>
-    <div class="pmeta note">By Christopher Kwo · ${fmtDate(meta.date)} · ${meta.minutes} min read</div>
+    <div class="pmeta note">By the Permanent Summer Voyages team · ${fmtDate(meta.date)} · ${meta.minutes} min read</div>
     <div class="ph pcover">${img(meta.cover, meta.coverAlt || meta.title, true)}</div>
     <div class="pbody"><div class="prose">${body}</div>
       <aside class="pside"><div class="pbox"><span class="eyebrow">Planning a retreat?</span><b>A call with our expert, then tailored proposals, flights included.</b><a class="btn accent" href="#appel">${t(U.book)}</a><a class="btn ghost" href="#budget">${t(U.calc)}</a></div></aside>

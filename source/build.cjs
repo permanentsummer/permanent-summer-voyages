@@ -148,9 +148,9 @@ function meta(key, lg) {
   else if (key === "entreprises") { title = L("Voyages d'affaires pour PME et équipes internationales", "Business travel for SMEs and international teams");
     desc = L("Billets, hôtels, factures et assistance 7j/7 pour les PME, startups et équipes internationales, avec un interlocuteur unique qui connaît vos voyageurs.",
              "Tickets, hotels, invoices and 7-day support for SMEs, startups and international teams, with one contact who knows your travellers."); image = "plane"; }
-  else if (key === "a-propos") { title = L("À propos : Jennifer & Christopher Kwo", "About us: Jennifer & Christopher Kwo");
+  else if (key === "a-propos") { title = L("À propos : notre histoire et notre équipe", "About us: our story and our team");
     desc = L("Deux experts, un seul interlocuteur : 35 ans d'expérience en agence de voyage, l'hôtellerie internationale et les séminaires d'entreprise, au service des équipes et des groupes.",
-             "Two experts, one point of contact: 35 years in travel agencies plus international hospitality and company retreats, serving teams and groups."); image = "team"; }
+             "Two experts, one point of contact: 35 years in travel agencies plus international hospitality and company retreats, serving teams and groups."); image = "hero_sandboard"; }
   else if (key === "appel") { title = L("Réserver un appel", "Book a call");
     desc = L("Choisissez un créneau pour parler avec notre expert de votre séminaire ou de votre voyage de groupe : dates, budget, envies.",
              "Pick a slot to talk with our expert about your retreat or group trip: dates, budget, wishes."); image = "plane2"; }
@@ -167,11 +167,10 @@ function meta(key, lg) {
 const abs = (key, lg) => SITE_URL + PSV.pathFor(key, lg);
 const agency = {
   "@context": "https://schema.org", "@type": "TravelAgency", "@id": SITE_URL + "#agency",
-  name: BRAND, url: SITE_URL, logo: SITE_URL + "icon-512.png", image: SITE_URL + "img/team.jpg",
+  name: BRAND, url: SITE_URL, logo: SITE_URL + "icon-512.png", image: SITE_URL + "img/hero_sandboard.jpg",
   telephone: CONFIG.phone.replace(/\s/g, ""), email: CONFIG.email, areaServed: "Worldwide",
   description: "Permanent Summer Voyages is an international company retreat planning business based in Portugal. It organises corporate retreats, team offsites, leadership retreats and incentive trips around the world, coordinating venues, accommodation, activities, transport and flights for participants departing from different cities.",
   knowsLanguage: ["fr", "en"], parentOrganization: { "@type": "Organization", name: "Permanent Summer Lda", url: "https://permanentsummer.co/" },
-  founder: [{ "@type": "Person", name: "Jennifer Kwo" }, { "@type": "Person", name: "Christopher Kwo" }],
   contactPoint: { "@type": "ContactPoint", telephone: CONFIG.phone.replace(/\s/g, ""), contactType: "customer service", availableLanguage: ["French", "English"] },
   sameAs: Object.values(CONFIG.social || {}).filter(Boolean),
   alternateName: "permanentsummervoyages.com", slogan: "Company retreats, flights included.",
@@ -186,7 +185,7 @@ function head(key, lg, root, m, theme = "dark") {
   const post = postOf(key);
   if (post) {
     ld.push({ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.desc, image: [SITE_URL + "img/" + post.cover + ".jpg"], datePublished: post.date, dateModified: post.updated || post.date,
-      author: { "@type": "Person", name: "Christopher Kwo", url: SITE_URL + PSV.pathFor("a-propos", "en") }, publisher: { "@id": SITE_URL + "#agency" }, mainEntityOfPage: canonical, keywords: post.keyword, inLanguage: "en" });
+      author: { "@type": "Organization", name: "Permanent Summer Voyages", url: SITE_URL + PSV.pathFor("a-propos", "en") }, publisher: { "@id": SITE_URL + "#agency" }, mainEntityOfPage: canonical, keywords: post.keyword, inLanguage: "en" });
     if (post.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: post.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_]/g, "") } })) });
   }
   if (key === "home" && (ref.HOMEFAQ || []).length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: ref.HOMEFAQ.map(([q, a]) => ({ "@type": "Question", name: q[lg], acceptedAnswer: { "@type": "Answer", text: a[lg] } })) });
