@@ -238,7 +238,7 @@ const body = (key, lg, root, r) => `
 /* ---------- write ---------- */
 /* clean previous build but keep photos, the custom-domain file, and pages this build does not generate
    (venue proposal pages in docs/venues and docs/proposal are published by a separate process: never delete them) */
-const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest", "videos", "explorer", "offer"];
+const KEEP = ["img", "CNAME", "venues", "proposal", "assets/dest", "videos", "explorer", "offer", "contract", "hub"];
 const cleanDir = (rel) => {
   const dir = path.join(OUT, rel);
   for (const f of fs.readdirSync(dir)) {
@@ -354,5 +354,8 @@ fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="U
 ${urls.join("\n")}
 </urlset>
 `);
+/* IndexNow (Bing, Yandex…): key file at the site root, read from source/indexnow-key.txt. Works on any domain. */
+{ const kf = path.join(SRC, "indexnow-key.txt");
+  if (fs.existsSync(kf)) { const key = fs.readFileSync(kf, "utf8").trim(); fs.writeFileSync(path.join(OUT, key + ".txt"), key); } }
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
 console.log(`built ${count} pages + 404 → ${OUT} (${SITE_URL})`);

@@ -1,0 +1,39 @@
+# Tells Bing (and other IndexNow engines) which pages changed, after every push to main.
+# The domain is read from docs/CNAME, so a future domain change needs no edit here.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Notify IndexNow
+        run: |
+          set -e
+          HOST=$(tr -d ' \n\r' < docs/CNAME)
+          KEY=$(tr -d ' \n\r' < source/indexnow-key.txt)
+          # wait for GitHub Pages to publish the new version
+          sleep 90
+          # changed public pages only (no venues, proposals, explorer, redirect stubs)
+          git diff --name-only HEAD~1 HEAD -- docs | grep '/index.html$' \
+            | grep -vE '^docs/(venues|proposal|explorer|offer)/' \
+            | sed -e 's#^docs/##' -e 's#index.html$##' > paths.txt || true
+          # drop redirect stubs (noindex)
+          : > urls.txt
+          while read -r p; do
+            f="docs/${p}index.html"
+            [ -f "$f" ] && ! grep -q 'name="robots" content="noindex"' "$f" && echo "https://$HOST/$p" >> urls.txt
+          done < paths.txt
+          N=$(wc -l < urls.txt)
+          echo "Changed pages: $N"
+          [ "$N" -eq 0 ] && exit 0
+          head -n 10000 urls.txt | python3 -c "import json,sys; print(json.dumps({'host':'$HOST','key':'$KEY','keyLocation':'https://$HOST/$KEY.txt','urlList':[l.strip() for l in sys.stdin if l.strip()]}))" > body.json
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json
