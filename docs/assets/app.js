@@ -283,9 +283,9 @@ function videoSection(){
     </figure>
   </div></section>`;
 }
-const CLIENTS = ["Accenture","Coca-Cola","Orange","Lime","Tapni","Nestenn","StackOne","Jack’s Flight Club","Neuromatch","Frontier AI Lab","IPS AG","Data Innovations","Gypsum Technologies","Freizehn","BEDA","Amna","Marketingog","Smooth Sailing","Temporales"];
+const CLIENTS = [["coca-cola","Coca-Cola",124,40],["accenture","Accenture",137,36],["orange","Orange",44,44],["lime","Lime",39,44],["jacks-flight-club","Jack’s Flight Club",129,39],["black-forest-labs","Black Forest Labs",123,41],["stackone","StackOne",200,25],["neuromatch","Neuromatch",117,43],["data-innovations","Data Innovations",196,26],["ips","IPS",107,46],["gyptech","Gyptech",144,35],["freizehn","Freizehn",86,56],["beda","BEDA",132,38],["amna","Amna",96,52],["marketingog","Marketingog",115,43],["smooth-sailing","Smooth Sailing",127,39],["temporales","Temporales",44,44]];
 function clientStrip(label){
-  return `<div class="clients"><span class="clients-l">${t(label || {fr:"Ils nous ont fait confiance pour leurs équipes",en:"Teams that have trusted us"})}</span><ul>${CLIENTS.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;
+  return `<div class="clients"><span class="clients-l">${t({fr:"Ils ont voyagé avec nos fondateurs",en:"Our founders have run retreats for"})}</span><ul>${CLIENTS.map(([k,n,w,h])=>`<li><img src="${ROOT}img/clients/${k}.png" alt="${esc(n)}" width="${w}" height="${h}" style="--w:${w}px" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
 }
 
 function home(){
@@ -591,7 +591,7 @@ function plannersPage(){
     <div class="plp-hphoto">${img("pl_beachlaptop", t({fr:"Un planner travaille sur son ordinateur depuis une plage",en:"A planner working on a laptop from the beach"}), true)}</div>
   </div>
   <div class="wrap plp-trust"><span>${t({fr:"Un réseau à votre disposition",en:"A network at your fingertips"})}</span><div><b>2,500+</b> ${t({fr:"lieux",en:"venues"})}</div><div><b>200+</b> destinations</div><div><b>35</b> ${t({fr:"ans d'expertise voyage",en:"years of travel expertise"})}</div><div><b>10–300+</b> ${t({fr:"participants",en:"people per event"})}</div></div>
-  <div class="wrap">${clientStrip({fr:"Des équipes qui nous ont déjà fait confiance",en:"Teams that have already trusted us"})}</div>
+  <div class="wrap">${clientStrip()}</div>
   </section>
 
   <section class="plp-sec white" id="pl-offer"><div class="wrap">
