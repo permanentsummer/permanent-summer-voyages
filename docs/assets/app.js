@@ -285,8 +285,10 @@ function videoSection(){
 }
 const CLIENTS = [["coca-cola","Coca-Cola",124,40],["accenture","Accenture",137,36],["orange","Orange",44,44],["lime","Lime",39,44],["jacks-flight-club","Jack’s Flight Club",129,39],["black-forest-labs","Black Forest Labs",123,41],["stackone","StackOne",200,25],["neuromatch","Neuromatch",117,43],["data-innovations","Data Innovations",196,26],["ips","IPS",107,46],["gyptech","Gyptech",144,35],["freizehn","Freizehn",86,56],["beda","BEDA",132,38],["amna","Amna",96,52],["marketingog","Marketingog",115,43],["smooth-sailing","Smooth Sailing",127,39],["temporales","Temporales",44,44]];
 function clientStrip(label){
-  return `<div class="clients"><span class="clients-l">${t({fr:"Ils ont voyagé avec nos fondateurs",en:"Our founders have run retreats for"})}</span><ul>${CLIENTS.map(([k,n,w,h])=>`<li><img src="${ROOT}img/clients/${k}.png" alt="${esc(n)}" width="${w}" height="${h}" style="--w:${w}px" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
+  const li=(aria)=>CLIENTS.map(([k,n,w,h])=>`<li${aria}><img src="${ROOT}img/clients/${k}.png" alt="${aria?"":esc(n)}" width="${w}" height="${h}" style="--w:${w}px" loading="lazy" decoding="async"></li>`).join("");
+  return `<div class="clients"><span class="clients-l">${t({fr:"Ils ont voyagé avec nos fondateurs",en:"Our founders have run retreats for"})}</span><div class="clients-rail"><ul class="clients-track">${li("")}${li(' aria-hidden="true"')}</ul></div></div>`;
 }
+
 
 function home(){
   const featured = ["algarve","lisbonne","ericeira","majorque","athenes","toscane","marrakech","cracovie"].map(byR).filter(Boolean);
