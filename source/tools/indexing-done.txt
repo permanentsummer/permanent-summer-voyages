@@ -175,3 +175,13 @@
 2026-12-22	https://permanentsummervoyages.com/offsite-planning-guide/
 2026-12-22	https://permanentsummervoyages.com/fr/destinations/
 2026-12-22	https://permanentsummervoyages.com/destinations/
+2026-12-23	https://permanentsummervoyages.com/fr/destinations/portugal/
+2026-12-23	https://permanentsummervoyages.com/destinations/lisbon-algarve/
+2026-12-23	https://permanentsummervoyages.com/fr/destinations/paris/
+2026-12-23	https://permanentsummervoyages.com/destinations/paris/
+2026-12-23	https://permanentsummervoyages.com/fr/destinations/londres/
+2026-12-23	https://permanentsummervoyages.com/destinations/london/
+2026-12-23	https://permanentsummervoyages.com/fr/destinations/italie/
+2026-12-23	https://permanentsummervoyages.com/destinations/amalfi-coast/
+2026-12-23	https://permanentsummervoyages.com/fr/destinations/santorin/
+2026-12-23	https://permanentsummervoyages.com/destinations/santorini-cyclades/
