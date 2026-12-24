@@ -185,3 +185,13 @@
 2026-12-23	https://permanentsummervoyages.com/destinations/amalfi-coast/
 2026-12-23	https://permanentsummervoyages.com/fr/destinations/santorin/
 2026-12-23	https://permanentsummervoyages.com/destinations/santorini-cyclades/
+2026-12-24	https://permanentsummervoyages.com/fr/destinations/rome/
+2026-12-24	https://permanentsummervoyages.com/destinations/rome-the-vatican/
+2026-12-24	https://permanentsummervoyages.com/fr/destinations/lourdes/
+2026-12-24	https://permanentsummervoyages.com/destinations/lourdes/
+2026-12-24	https://permanentsummervoyages.com/fr/destinations/alpes/
+2026-12-24	https://permanentsummervoyages.com/destinations/the-alps/
+2026-12-24	https://permanentsummervoyages.com/fr/destinations/barcelone/
+2026-12-24	https://permanentsummervoyages.com/destinations/barcelona/
+2026-12-24	https://permanentsummervoyages.com/fr/destinations/marrakech/
+2026-12-24	https://permanentsummervoyages.com/destinations/marrakech/
