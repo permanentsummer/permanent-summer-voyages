@@ -195,3 +195,13 @@
 2026-12-24	https://permanentsummervoyages.com/destinations/barcelona/
 2026-12-24	https://permanentsummervoyages.com/fr/destinations/marrakech/
 2026-12-24	https://permanentsummervoyages.com/destinations/marrakech/
+2026-12-26	https://permanentsummervoyages.com/fr/destinations/cape-town/
+2026-12-26	https://permanentsummervoyages.com/destinations/cape-town/
+2026-12-26	https://permanentsummervoyages.com/fr/destinations/kruger/
+2026-12-26	https://permanentsummervoyages.com/destinations/kruger-sabi-sand/
+2026-12-26	https://permanentsummervoyages.com/fr/destinations/kenya/
+2026-12-26	https://permanentsummervoyages.com/destinations/kenya/
+2026-12-26	https://permanentsummervoyages.com/fr/destinations/zanzibar/
+2026-12-26	https://permanentsummervoyages.com/destinations/zanzibar/
+2026-12-26	https://permanentsummervoyages.com/fr/destinations/dubai/
+2026-12-26	https://permanentsummervoyages.com/destinations/dubai/
